@@ -9,6 +9,7 @@ retrospective prediction or silently turn an unverified reference into kickoff p
 from __future__ import annotations
 import concurrent.futures, hashlib, hmac, json, math, os, re, sys, threading, time
 from datetime import datetime, timedelta, timezone
+from functools import cache
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
@@ -207,6 +208,8 @@ def collect(days=None,fetch=None,at=None):
     provided=days is not None
     days=days or sorted(p.name for p in PRED.glob('20??-??-??') if p.is_dir())
     all_pending=[];saved=[];all_errors=[]
+    # Batches within the same cycle share one successful reading per feed URL.
+    fetch_cycle=cache(fetch or u.read_json_https)
     with LOCK:
         by_day={}
         for day in days:
@@ -227,7 +230,7 @@ def collect(days=None,fetch=None,at=None):
             for start in range(0,len(by_day[day]),15):
                 outstanding=by_day[day][start:start+15]
                 all_pending.extend(outstanding)
-                matched,errors=_provider_matches(outstanding,fetch=fetch,at=at)
+                matched,errors=_provider_matches(outstanding,fetch=fetch_cycle,at=at)
                 all_errors.extend(errors)
                 for p in outstanding:
                     item=matched.get(p['fixture_id'])

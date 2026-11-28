@@ -246,6 +246,8 @@ def main():
             review.daily._COLLECT_TURN = 3 * int(now.timestamp() // 3600)
             result = review.daily.collect(at=now)
             print('Review collection:', {key: result[key] for key in ('new_results', 'attempted', 'pending')}, flush=True)
+            if result['provider_errors']:
+                print('Review provider errors:', result['provider_errors'][:20], flush=True)
         now = datetime.now(timezone.utc)
         if not use_previous_home:
             try:
