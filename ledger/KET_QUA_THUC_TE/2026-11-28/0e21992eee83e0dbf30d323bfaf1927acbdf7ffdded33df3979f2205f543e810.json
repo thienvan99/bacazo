@@ -1,0 +1,31 @@
+{
+  "away": "Virtus Entella",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:0e21992eee83e0dbf30d323bfaf1927acbdf7ffdded33df3979f2205f543e810",
+  "home": "Ascoli",
+  "kickoff_utc": "2026-11-28T14:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899528",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

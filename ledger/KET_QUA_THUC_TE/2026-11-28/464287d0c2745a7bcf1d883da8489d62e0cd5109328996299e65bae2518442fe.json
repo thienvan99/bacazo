@@ -1,0 +1,31 @@
+{
+  "away": "Barnet",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:464287d0c2745a7bcf1d883da8489d62e0cd5109328996299e65bae2518442fe",
+  "home": "Rochdale",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881246",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

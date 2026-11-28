@@ -1,0 +1,80 @@
+{
+  "away": "Hartberg",
+  "computed_utc": "2026-11-28T20:56:55Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-29",
+    "history_age_days": 70,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 725,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      }
+    ]
+  },
+  "day_ict": "2026-11-29",
+  "expected_goals": {
+    "away": 1.231468965227349,
+    "home": 1.5179466928058527
+  },
+  "fixture_id": "r41:f336f38cded1975a5a4917dfaa16df7a8f0bd4232e558207067b810d05d1ae1a",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Ried",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-29T13:30:00Z",
+  "league_code": "at.1",
+  "league_name": "Austrian Bundesliga",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3025103192142025,
+    "draw": 0.2644399151555427,
+    "home_win": 0.43304976563025427
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"at.1\",\"ried\",\"hartberg\"]",
+  "source_revision": {
+    "open_matchday": "bc5162f2cb05b825a46fd2b6371dfb7b2055f421",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12554899543016348,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.09111728248564972,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.0907508011420542,
+      "score": "2-1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "away": "Stoke City FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:4f2d99d8bcabc16eafa91a9f04c13f5890c1470e2b14a48f85a329b4ba8c37ea",
+  "home": "West Ham United FC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880126",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2501454",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

@@ -1,0 +1,30 @@
+{
+  "away": "FC Andorra",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:06a35632d7eece99c07004d9a2e7d809c1293715bd9257777ebcd4e37b7beb0d",
+  "home": "Las Palmas",
+  "kickoff_utc": "2026-11-28T13:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    4,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883101",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2505872",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

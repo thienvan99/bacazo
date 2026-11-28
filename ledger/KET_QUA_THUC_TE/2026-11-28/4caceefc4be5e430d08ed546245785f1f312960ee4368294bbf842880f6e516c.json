@@ -1,0 +1,31 @@
+{
+  "away": "Burton Albion",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:4caceefc4be5e430d08ed546245785f1f312960ee4368294bbf842880f6e516c",
+  "home": "Bromley",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    3
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880729",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

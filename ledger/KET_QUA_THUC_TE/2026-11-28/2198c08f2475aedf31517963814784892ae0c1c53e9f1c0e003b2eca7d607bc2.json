@@ -1,0 +1,31 @@
+{
+  "away": "Sheffield United FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:2198c08f2475aedf31517963814784892ae0c1c53e9f1c0e003b2eca7d607bc2",
+  "home": "Queens Park Rangers FC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-11-28T20:56:55Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880130",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
