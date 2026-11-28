@@ -5,18 +5,23 @@
   const cache = new Map();
   const KEYS = ['home_win', 'draw', 'away_win'];
 
-  function get(name) {
-    if (!cache.has(name)) {
-      const pending = fetch(new URL(name + '.json', base), {cache: 'no-cache'}).then(response => {
+  function get(name, revision) {
+    const now = Date.now();
+    let entry = cache.get(name);
+    if (!entry || entry.revision !== revision || (name === 'index' && now - entry.fetchedAt >= 60000)) {
+      const url = new URL(name + '.json', base);
+      if (revision) url.searchParams.set('v', revision);
+      entry = {revision, fetchedAt: now};
+      entry.pending = fetch(url, {cache: 'no-cache'}).then(response => {
         if (!response.ok) throw Error('Unable to read review data');
         return response.json();
       }).catch(error => {
-        cache.delete(name);
+        if (cache.get(name) === entry) cache.delete(name);
         throw error;
       });
-      cache.set(name, pending);
+      cache.set(name, entry);
     }
-    return cache.get(name);
+    return entry.pending;
   }
 
   function summarize(rows, totalsByDay) {
@@ -85,7 +90,7 @@
     startDate.setUTCDate(startDate.getUTCDate() - duration + 1);
     const start = startDate.toISOString().slice(0, 10);
     const days = index.days.filter(day => day >= start && day <= end);
-    const snapshots = await Promise.all(days.map(get));
+    const snapshots = await Promise.all(days.map(day => get(day, index.published_utc)));
     const league = query.get('league') || 'all';
     const status = query.get('status') || 'all';
     const quality = query.get('quality') || 'all';

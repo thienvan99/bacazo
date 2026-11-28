@@ -44,7 +44,8 @@ jobs:
       - name: Capture, calculate and export
         run: |
           cd "$RUNNER_TEMP"
-          python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist"
+          python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist" \
+            --previous-home-url https://thienvan99.github.io/bacazo/data/state.json
       - name: Save the updated review ledger
         run: |
           state="$RUNNER_TEMP/bacazo-state"

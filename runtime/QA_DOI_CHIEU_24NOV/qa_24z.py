@@ -51,6 +51,40 @@ _CHAMPIONSHIP_ALIASES = {
     for variant in (name, name + (' AFC' if name in ('Swansea City', 'Wrexham') else ' FC'))
 }
 
+# Exact spellings observed in the fixture feed and the result scoreboards.
+_RESULT_NAMES = {
+    'en': (
+        ('Arsenal FC', 'Arsenal'), ('Aston Villa FC', 'Aston Villa'),
+        ('Brentford FC', 'Brentford'), ('Brighton & Hove Albion FC', 'Brighton & Hove Albion'),
+        ('Chelsea FC', 'Chelsea'), ('Coventry City FC', 'Coventry City'),
+        ('Crystal Palace FC', 'Crystal Palace'), ('Everton FC', 'Everton'),
+        ('Fulham FC', 'Fulham'), ('Hull City AFC', 'Hull City'),
+        ('Ipswich Town FC', 'Ipswich Town'), ('Leeds United FC', 'Leeds United'),
+        ('Liverpool FC', 'Liverpool'), ('Manchester City FC', 'Manchester City'),
+        ('Manchester United FC', 'Manchester United'), ('Newcastle United FC', 'Newcastle United'),
+        ('Nottingham Forest FC', 'Nottingham Forest'), ('Sunderland AFC', 'Sunderland'),
+        ('Tottenham Hotspur FC', 'Tottenham Hotspur'),
+    ),
+    'en.3': (('MK Dons', 'Milton Keynes Dons'),),
+    'de': (
+        ('1. FC Köln', 'FC Cologne'), ('SV 07 Elversberg', 'SV Elversberg'),
+        ('1. FSV Mainz 05', 'Mainz'), ('FC Schalke 04', 'Schalke 04'),
+        ('Hamburger SV', 'Hamburg SV'), ('FC Bayern München', 'Bayern Munich'),
+    ),
+    'de.2': (
+        ('FC St. Pauli', 'St. Pauli'), ('1. FC Kaiserslautern', 'Kaiserslautern'),
+        ('Hertha BSC', 'Hertha Berlin'),
+    ),
+    'fr': (('Angers SCO', 'Angers'), ('Racing Club de Lens', 'Lens')),
+    'nl.1': (('Excelsior Rotterdam', 'Excelsior'),),
+    'pt.1': (('Moreirense FC', 'Moreirense'), ('FC Arouca', 'Arouca'), ('Rio Ave FC', 'Rio Ave')),
+    'sco.1': (('St. Mirren', 'St Mirren'), ('St. Johnstone', 'St Johnstone')),
+    'tr.1': (
+        ('Gaziantep', 'Gaziantep FK'), ('Amedspor', 'Amed SFK'),
+        ('Gençlerbirligi', 'Genclerbirligi'),
+    ),
+}
+
 
 def require(x,code): old.require(x,code)
 def load(p):return old.load(p)
@@ -68,11 +102,19 @@ def clean(x):
     require(isinstance(x,str),'INVALID_TEAM_NAME')
     return re.sub(r'\s+',' ',x.strip()).casefold()
 
+
+_RESULT_ALIASES = {
+    league: {clean(name): clean(group[0]) for group in groups for name in group}
+    for league, groups in _RESULT_NAMES.items()
+}
+_RESULT_ALIASES['en.2'] = _CHAMPIONSHIP_ALIASES
+
+
 def name_ok(source,expected,league=None):
     source_name, expected_name = clean(source), clean(expected)
-    if league=='en.2':
-        return (_CHAMPIONSHIP_ALIASES.get(source_name, source_name)
-                == _CHAMPIONSHIP_ALIASES.get(expected_name, expected_name))
+    aliases = _RESULT_ALIASES.get(league, {})
+    if aliases.get(source_name, source_name) == aliases.get(expected_name, expected_name):
+        return True
     return source_name in {clean(a) for a in ALIASES.get(expected,(expected,))}
 
 def create_forecasts(day=DAY, clock=None):

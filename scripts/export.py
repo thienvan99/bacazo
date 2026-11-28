@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / 'runtime'
@@ -26,6 +27,14 @@ PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_sco
 ROW_FIELDS = ('period_id league home away kickoff_utc status reason score90 rank correct_1x2 has_prediction '
               'quality warning_codes prediction_1x2 prediction_probabilities prediction_top3 '
               'result_sources result_verification').split()
+
+
+class LiveCaptureUnavailable(RuntimeError):
+    pass
+
+
+class HomeCoverageUnavailable(RuntimeError):
+    pass
 
 
 def select(obj, fields):
@@ -77,7 +86,7 @@ def read_live(review):
     state = view.projection()
     status = state['automatic_update']
     if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
-        raise RuntimeError(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
+        raise LiveCaptureUnavailable(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
     return review.shared_state(state, persist=False)
 
 
@@ -106,11 +115,27 @@ def write_home(output, state, now):
         if p.get('prematch_forecast') is not False and p.get('fixture'):
             coverage.add(p['fixture']['league_code'])
     if len(coverage) < 48:
-        raise RuntimeError(f'Only {len(coverage)} of 48 competitions have genuine forecasts. '
-                           'Existing Pages deployment is retained.')
+        raise HomeCoverageUnavailable(f'Only {len(coverage)} of 48 competitions have genuine forecasts')
     write_json(output / 'data' / 'state.json', home)
     print(f'{len(coverage)} competitions with genuine pre-match forecasts; '
           f'{len(home["model_predictions"])} display predictions', flush=True)
+
+
+def restore_published_home(output, url, reason):
+    limit = 25 * 1024 * 1024
+    with urlopen(url, timeout=20) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError('Published homepage snapshot is too large')
+    state = json.loads(raw)
+    if (state.get('instance') != 'bacazo-github-pages' or not state.get('published_utc')
+            or not state.get('fixtures') or not state.get('model_predictions')):
+        raise ValueError('Published homepage snapshot is invalid')
+    target = output / 'data' / 'state.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(raw)
+    print(f'{reason}. Keeping homepage from {state["published_utc"]} and updating review separately.', flush=True)
+    return state
 
 
 def write_review(output, review, state, now):
@@ -126,7 +151,9 @@ def write_review(output, review, state, now):
         rows = [select(row, ROW_FIELDS) for row in data['rows']]
         write_json(output / 'data' / 'review' / f'{day}.json',
                    {'rows': rows, 'period': data['periods'][0], 'totals': data['totals']})
-    write_json(output / 'data' / 'review' / 'index.json', {'days': sorted(dates), 'today': today.isoformat()})
+    write_json(output / 'data' / 'review' / 'index.json',
+               {'days': sorted(dates), 'today': today.isoformat(),
+                'published_utc': now.isoformat(timespec='seconds')})
     print(f'{len(dates)} dated review snapshots', flush=True)
 
 
@@ -185,6 +212,7 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'dist')
     parser.add_argument('--state-file', type=Path)
     parser.add_argument('--trace-files', type=Path)
+    parser.add_argument('--previous-home-url')
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -200,18 +228,32 @@ def main():
     import CHAY_WEB_TONG_HOP_23AB as review
 
     try:
+        use_previous_home = False
         if args.state_file:
             state = json.loads(args.state_file.read_text(encoding='utf-8'))
         else:
-            state = read_live(review)
-            print('Review capture:', review.daily.capture(state), flush=True)
+            try:
+                state = read_live(review)
+            except LiveCaptureUnavailable as exc:
+                if not args.previous_home_url:
+                    raise
+                state = restore_published_home(args.output, args.previous_home_url, exc)
+                use_previous_home = True
+            else:
+                print('Review capture:', review.daily.capture(state), flush=True)
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
             review.daily._COLLECT_TURN = 3 * int(now.timestamp() // 3600)
             result = review.daily.collect(at=now)
             print('Review collection:', {key: result[key] for key in ('new_results', 'attempted', 'pending')}, flush=True)
         now = datetime.now(timezone.utc)
-        write_home(args.output, state, now)
+        if not use_previous_home:
+            try:
+                write_home(args.output, state, now)
+            except HomeCoverageUnavailable as exc:
+                if not args.previous_home_url:
+                    raise
+                restore_published_home(args.output, args.previous_home_url, exc)
         write_review(args.output, review, state, now)
         write_templates(args.output, review)
     finally:

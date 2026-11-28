@@ -250,15 +250,24 @@ def collect(days=None,fetch=None,at=None):
 def report_rows(day):
     predicts=rows_for(day);actual={x['fixture_id']:x for x in rows_for(day,'result')}
     need(set(actual).issubset({p['fixture_id'] for p in predicts}),'ORPHAN_RESULTS')
+    now=utcnow()
     rows=[]
     for p in predicts:
-        score=actual.get(p['fixture_id'],{}).get('score90')
+        result=actual.get(p['fixture_id'],{})
+        score=result.get('score90')
         probs=p['probabilities_1x2'];pick=max(probs,key=probs.get)
         actual_1=('home_win' if score[0]>score[1] else 'away_win' if score[0]<score[1] else 'draw') if score else None
         rank=next((i for i,x in enumerate(p['top_scores'],1) if score==[x['home_goals'],x['away_goals']]),0) if score else None
+        overdue=score is None and now>=old.parse_utc(p['kickoff_utc'])+timedelta(minutes=170)
+        reason=('Dự báo đã lưu: '+{'home_win':'1','draw':'X','away_win':'2'}[pick]
+            +' · Top 3: '+', '.join(x['score'] for x in p['top_scores'])+' · '+p['kickoff_status'])
+        if result.get('verification')=='ESPN_FINAL90_SDB_NOT_FOUND_QA':
+            reason+=' · Kết quả ESPN nguồn đơn (QA, chưa nhập B6)'
+        if overdue:
+            reason+=' · Chưa xác minh được tỷ số theo lịch đã lưu'
         rows.append({'period_id':day,'league':p['league_name'],'home':p['home'],'away':p['away'],'kickoff_utc':p['kickoff_utc'],
-            'status':'REVIEWED_FINAL_90' if score else 'WAIT_RESULT',
-            'reason':'Dự báo đã lưu: '+{'home_win':'1','draw':'X','away_win':'2'}[pick]+' · Top 3: '+', '.join(x['score'] for x in p['top_scores'])+' · '+p['kickoff_status']+(' · Kết quả ESPN nguồn đơn (QA, chưa nhập B6)' if p['fixture_id'] in actual and actual[p['fixture_id']].get('verification')=='ESPN_FINAL90_SDB_NOT_FOUND_QA' else ''),
+            'status':'REVIEWED_FINAL_90' if score else 'WAIT_RESULT_VERIFICATION' if overdue else 'WAIT_RESULT',
+            'reason':reason,
             'score90':score,'rank':rank,'correct_1x2':(pick==actual_1) if score else None,'has_prediction':True,
             'quality':p['data_quality'].get('status','UNKNOWN'),
             'warning_codes':[x['code'] for x in p['data_quality'].get('warnings',[]) if isinstance(x,dict) and 'code' in x],
