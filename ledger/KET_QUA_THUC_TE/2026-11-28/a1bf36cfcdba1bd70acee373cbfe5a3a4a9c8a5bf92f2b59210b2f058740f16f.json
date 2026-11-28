@@ -1,0 +1,31 @@
+{
+  "away": "Rio Ave FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:a1bf36cfcdba1bd70acee373cbfe5a3a4a9c8a5bf92f2b59210b2f058740f16f",
+  "home": "FC Arouca",
+  "kickoff_utc": "2026-11-28T15:30:00Z",
+  "league_code": "pt.1",
+  "league_name": "Primeira Liga",
+  "observed_utc": "2026-11-28T23:50:15Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885392",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

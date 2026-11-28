@@ -1,0 +1,30 @@
+{
+  "away": "Brentford FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:dc04af402591c61a9493079c475567bc95bde8a83af0ffac37723fc4726f89b6",
+  "home": "Manchester United FC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-11-28T23:50:15Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    4
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879226",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2494110",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

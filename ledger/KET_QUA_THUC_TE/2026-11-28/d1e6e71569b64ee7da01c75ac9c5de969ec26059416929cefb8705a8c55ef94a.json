@@ -1,0 +1,31 @@
+{
+  "away": "Gençlerbirligi",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:d1e6e71569b64ee7da01c75ac9c5de969ec26059416929cefb8705a8c55ef94a",
+  "home": "Samsunspor",
+  "kickoff_utc": "2026-11-28T13:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-11-28T23:50:15Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401888236",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
