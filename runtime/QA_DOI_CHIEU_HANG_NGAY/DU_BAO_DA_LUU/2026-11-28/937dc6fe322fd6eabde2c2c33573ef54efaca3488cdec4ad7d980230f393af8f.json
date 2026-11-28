@@ -1,0 +1,79 @@
+{
+  "away": "Mansfield Town",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 294,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-02-07",
+    "league_history_matches_before_fixture": 1735,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 294 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-11-28",
+  "expected_goals": {
+    "away": 1.0920549207617634,
+    "home": 1.5969322170236329
+  },
+  "fixture_id": "r41:937dc6fe322fd6eabde2c2c33573ef54efaca3488cdec4ad7d980230f393af8f",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Leicester City",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.2541049777392594,
+    "draw": 0.2611461387407988,
+    "home_win": 0.48474888351994205
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en.3\",\"leicester city\",\"mansfield town\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12442509640574158,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.10258610557606525,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09461830716980961,
+      "score": "2-1"
+    }
+  ]
+}

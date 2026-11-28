@@ -1,0 +1,223 @@
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNTIME = ROOT / 'runtime'
+SOURCE = RUNTIME / 'QA_BACAZO' / 'clone' / 'source'
+WEB = SOURCE / 'web'
+VIETNAM = timezone(timedelta(hours=7))
+HOME_FIELDS = ('scope owner_live_view online version source_kind automatic_update fixtures model_predictions '
+               'model_league_coverage model_status model_errors sources revision received_local_utc season '
+               'calendar_summary team_history history_seasons model_history_quality source_attribution '
+               'source_attribution_url model_live_feed_count model_live_feed_configured_count '
+               'model_live_feed_missing_count model_open_matchday_enabled model_live_feed_network_authorized '
+               'schedule_provider source_build_summary').split()
+FIXTURE_FIELDS = ('candidate_key league home away date season calendar_kind calendar_kickoff_utc '
+                  'calendar_date_ict calendar_time_ict calendar_zone calendar_note source_time_raw source_provider').split()
+PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_scores model '
+                     'prematch_forecast qa_analysis_scope').split()
+ROW_FIELDS = ('period_id league home away kickoff_utc status reason score90 rank correct_1x2 has_prediction '
+              'quality warning_codes prediction_1x2 prediction_probabilities prediction_top3 '
+              'result_sources result_verification').split()
+
+
+def select(obj, fields):
+    return {key: obj[key] for key in fields if key in obj}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False), encoding='utf-8')
+
+
+def text_with_changes(text, changes):
+    for before, after in changes:
+        if text.count(before) != 1:
+            raise ValueError(f'Unexpected page template: {before[:100]}')
+        text = text.replace(before, after)
+    return text
+
+
+def assemble_history():
+    data = SOURCE / 'data'
+    archive = data / 'OPENFOOTBALL_74_20230101_20261127.zip'
+    if archive.is_file():
+        return
+    parts = sorted((data / 'openfootball74_parts').glob('*.part'))
+    if len(parts) != 26:
+        raise RuntimeError('OpenFootball history parts are incomplete')
+    pending = archive.with_suffix('.building')
+    try:
+        with pending.open('wb') as output:
+            for path in parts:
+                with path.open('rb') as part:
+                    shutil.copyfileobj(part, output)
+        pending.replace(archive)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def read_live(review):
+    assemble_history()
+    from candidate.capture_authority_v3 import enable_owner_view
+    from owner_live_view import OwnerLiveView
+
+    os.environ['BALL20V2_QA_REVISION_TRANSPORT'] = 'git_https'
+    os.environ['BALL20V2_QA_RETROSPECTIVE_DISPLAY'] = '1'
+    enable_owner_view()
+    view = OwnerLiveView('2026-27')
+    view.step()
+    state = view.projection()
+    status = state['automatic_update']
+    if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
+        raise RuntimeError(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
+    return review.shared_state(state, persist=False)
+
+
+def write_home(output, state, now):
+    home = select(state, HOME_FIELDS)
+    home['published_utc'] = now.isoformat(timespec='seconds')
+    home['instance'] = 'bacazo-github-pages'
+    home['version'] = home['published_utc']
+    home['source_attribution'] = 'Nguồn lịch: OpenFootball và open-matchday (phi thương mại)'
+    home['source_attribution_url'] = 'https://github.com/oladeeayo/open-matchday'
+    home['automatic_update'] = select(state['automatic_update'], ('status',))
+    home['sources'] = [select(s, ('league', 'sha256', 'rows', 'provider')) for s in state['sources']]
+    home['fixtures'] = [select(f, FIXTURE_FIELDS) for f in state['fixtures']]
+    home['team_history'] = [select(h, ('season', 'league', 'date', 'home', 'away', 'source_score',
+                                      'status', 'state', 'source_kind', 'official90'))
+                            for h in state.get('team_history', [])]
+    home['model_predictions'] = []
+    coverage = set()
+    for p in state['model_predictions']:
+        if p.get('status') != 'PREVIEW_ONLY':
+            continue
+        public = select(p, PREDICTION_FIELDS)
+        warnings = (p.get('data_quality') or {}).get('warnings', [])
+        public['data_quality'] = {'warnings': [select(w, ('message',)) for w in warnings]}
+        home['model_predictions'].append(public)
+        if p.get('prematch_forecast') is not False and p.get('fixture'):
+            coverage.add(p['fixture']['league_code'])
+    if len(coverage) < 48:
+        raise RuntimeError(f'Only {len(coverage)} of 48 competitions have genuine forecasts. '
+                           'Existing Pages deployment is retained.')
+    write_json(output / 'data' / 'state.json', home)
+    print(f'{len(coverage)} competitions with genuine pre-match forecasts; '
+          f'{len(home["model_predictions"])} display predictions', flush=True)
+
+
+def write_review(output, review, state, now):
+    today = now.astimezone(VIETNAM).date()
+    dates = {review.DAY22, review.DAY24, today.isoformat()}
+    dates.update(path.name for path in review.daily.PRED.glob('20??-??-??') if path.is_dir())
+    for fixture in state['fixtures']:
+        day = review.daily.source_date(fixture)
+        if day and (today - timedelta(days=59)).isoformat() <= day <= today.isoformat():
+            dates.add(day)
+    for day in sorted(dates):
+        data = review.aggregate_review(f'end={day}&days=1', state, all_rows=True)
+        rows = [select(row, ROW_FIELDS) for row in data['rows']]
+        write_json(output / 'data' / 'review' / f'{day}.json',
+                   {'rows': rows, 'period': data['periods'][0], 'totals': data['totals']})
+    write_json(output / 'data' / 'review' / 'index.json', {'days': sorted(dates), 'today': today.isoformat()})
+    print(f'{len(dates)} dated review snapshots', flush=True)
+
+
+def write_templates(output, review):
+    (output / 'assets').mkdir(parents=True, exist_ok=True)
+    (output / 'daily-review').mkdir(exist_ok=True)
+    (output / '.nojekyll').touch()
+    src = WEB / 'assets'
+    shutil.copyfile(src / 'styles.css', output / 'assets' / 'styles.css')
+    for path in (ROOT / 'pages').glob('*.js'):
+        shutil.copyfile(path, output / 'assets' / path.name)
+    shutil.copyfile(review.REVIEW_CSS, output / 'assets' / 'daily-review-compact.css')
+
+    html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
+        ('href="/daily-review" hidden', 'href="./daily-review/"'),
+        ('BACAZO V1 | Ứng viên ngoại tuyến', 'BACAZO V1 | Dự báo bóng đá'),
+        ('PC · TEST_ONLY', 'GITHUB PAGES'),
+        ('BACAZO V1 – Bản công thức sạch, chưa nạp trận đấu.', 'BACAZO V1 – Dự báo và đối chiếu bóng đá.'),
+    ))
+    (output / 'index.html').write_text(html, encoding='utf-8')
+    app = text_with_changes((src / 'app.js').read_text(encoding='utf-8'), (
+        ("request('/api/state')", "request(new URL('data/state.json',location.href))"),
+        ("route==='ket-qua'?'#ket-qua':'/'", "route==='ket-qua'?'#ket-qua':location.pathname"),
+        ("textContent='PC · AUTO ONLINE'", "textContent='GITHUB PAGES · AUTO'"),
+        ("Chưa kết nối backend cục bộ.", "Đang tải dữ liệu BACAZO…"),
+        ("},5000);", "},300000);"),
+    ))
+    (output / 'assets' / 'app.js').write_text(app, encoding='utf-8')
+    html = review.review_html().decode('utf-8')
+    html = text_with_changes(html, (
+        ('href="/assets/styles.css"', 'href="../assets/styles.css"'),
+        ('href="/assets/daily-review-compact.css"', 'href="../assets/daily-review-compact.css"'),
+        ('<script defer src="/assets/daily-review.js"></script>',
+         '<script defer src="../assets/pages-review.js"></script><script defer src="../assets/daily-review.js"></script>'),
+        ('href="/"', 'href="../"'),
+        ('href="/daily-review"', 'href="./"'),
+        ('href="/#ket-qua"', 'href="../#ket-qua"'),
+        ('PC · OWNER LIVE', 'GITHUB PAGES · AUTO'),
+        ('Thống kê đối chiếu cục bộ', 'Thống kê đối chiếu'),
+    ))
+    (output / 'daily-review' / 'index.html').write_text(html, encoding='utf-8')
+    js = review.review_js().decode('utf-8')
+    js = text_with_changes(js, (
+        ("const r=await fetch('/api/daily-review?'+q,{headers:{'X-Bacazo-Token':t},cache:'no-store'});if(!r.ok)throw Error('READ_FAILED');return r.json();",
+         'return window.bacazoReview.read(q);'),
+        ("const state=await fetch('/api/daily-review/session',{cache:'no-store'});if(!state.ok)throw Error();const s=await state.json();if(!s.online||!s.instance)throw Error();",
+         "const s={instance:'pages'};"),
+        ('Không thể đọc DAILY REVIEW: kiểm tra quyền Owner, kho SQLite và tình trạng WebApp.',
+         'Không thể tải dữ liệu Đối chiếu. Anh thử tải lại trang.'),
+    ))
+    (output / 'assets' / 'daily-review.js').write_text(js, encoding='utf-8')
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--state-file', type=Path)
+    parser.add_argument('--trace-files', type=Path)
+    args = parser.parse_args()
+    files = set()
+    if args.trace_files:
+        def record(event, event_args):
+            if event != 'open' or not isinstance(event_args[0], str):
+                return
+            path = Path(event_args[0]).absolute()
+            if path.is_relative_to(RUNTIME) and path.is_file() and '__pycache__' not in path.parts:
+                files.add(path.relative_to(RUNTIME).as_posix())
+
+        sys.addaudithook(record)
+    sys.path[:0] = [str(RUNTIME), str(SOURCE), str(SOURCE / 'baseline')]
+    import CHAY_WEB_TONG_HOP_23AB as review
+
+    try:
+        if args.state_file:
+            state = json.loads(args.state_file.read_text(encoding='utf-8'))
+        else:
+            state = read_live(review)
+            print('Review capture:', review.daily.capture(state), flush=True)
+            # The cloud process starts fresh each hour, so rotate the pending date window by time.
+            now = datetime.now(timezone.utc)
+            review.daily._COLLECT_TURN = 3 * int(now.timestamp() // 3600)
+            result = review.daily.collect(at=now)
+            print('Review collection:', {key: result[key] for key in ('new_results', 'attempted', 'pending')}, flush=True)
+        now = datetime.now(timezone.utc)
+        write_home(args.output, state, now)
+        write_review(args.output, review, state, now)
+        write_templates(args.output, review)
+    finally:
+        if args.trace_files:
+            args.trace_files.write_text('\n'.join(sorted(files)) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

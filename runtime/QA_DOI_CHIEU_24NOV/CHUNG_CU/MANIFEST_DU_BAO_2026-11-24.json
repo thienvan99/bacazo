@@ -1,0 +1,8 @@
+{
+  "captured_utc": "2026-11-23T09:46:52Z",
+  "count": 6,
+  "day_ict": "2026-11-24",
+  "fixture_input_sha256": "e70a015996bf23817d46aac9096f699e3b81a1ea919dc53b7815fdd7ee90b883",
+  "forecast_sha256": "23258edf9c59fd8cc22b559d55fa6b47e78bb102e68994b69361b5d5acbe8ec1",
+  "schema": "BALL20V2_FORECAST_CAPTURE_SHA256_V1"
+}

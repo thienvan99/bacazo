@@ -1,0 +1,72 @@
+name: Refresh BACAZO website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+concurrency:
+  group: bacazo-github-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Restore saved predictions and results
+        run: |
+          state="$RUNNER_TEMP/bacazo-state"
+          ledger="runtime/QA_DOI_CHIEU_HANG_NGAY"
+          rc=0
+          git ls-remote --exit-code origin refs/heads/bacazo-state >/dev/null || rc=$?
+          case "$rc" in
+            0)
+              git fetch --no-tags origin refs/heads/bacazo-state:refs/remotes/origin/bacazo-state
+              git worktree add -b bacazo-state "$state" refs/remotes/origin/bacazo-state
+              rsync -a "$state/ledger/" "$ledger/"
+              ;;
+            2)
+              git worktree add --detach "$state"
+              git -C "$state" switch --orphan bacazo-state
+              ;;
+            *) exit "$rc" ;;
+          esac
+      - name: Capture, calculate and export
+        run: |
+          cd "$RUNNER_TEMP"
+          python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist"
+      - name: Save the updated review ledger
+        run: |
+          state="$RUNNER_TEMP/bacazo-state"
+          mkdir -p "$state/ledger"
+          rsync -a runtime/QA_DOI_CHIEU_HANG_NGAY/ "$state/ledger/"
+          git -C "$state" add -- ledger
+          if ! git -C "$state" diff --cached --quiet; then
+            git -C "$state" -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Save BACAZO forecasts and verified results"
+            git -C "$state" push origin HEAD:refs/heads/bacazo-state
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

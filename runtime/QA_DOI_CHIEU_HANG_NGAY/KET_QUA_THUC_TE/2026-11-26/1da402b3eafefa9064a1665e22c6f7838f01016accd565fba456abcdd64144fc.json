@@ -1,0 +1,31 @@
+{
+  "away": "Arezzo",
+  "day_ict": "2026-11-26",
+  "fixture_id": "r41:1da402b3eafefa9064a1665e22c6f7838f01016accd565fba456abcdd64144fc",
+  "home": "Mantova",
+  "kickoff_utc": "2026-11-25T19:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-11-28T08:58:21Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899534",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261125"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

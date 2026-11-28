@@ -1,0 +1,31 @@
+{
+  "away": "Huddersfield Town",
+  "day_ict": "2026-11-27",
+  "fixture_id": "r41:b9566a9890994b5a5a1f9e091f13ee127439b19c8cc4fe2f70c78d22bbee9fb1",
+  "home": "Doncaster Rovers",
+  "kickoff_utc": "2026-11-26T20:00:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "observed_utc": "2026-11-28T08:58:21Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    3
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880728",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard?dates=20261126"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

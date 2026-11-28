@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+*.py[cod]
+
+/runtime/QA_BACAZO/clone/source/data/OPENFOOTBALL_74_20230101_20261127.zip

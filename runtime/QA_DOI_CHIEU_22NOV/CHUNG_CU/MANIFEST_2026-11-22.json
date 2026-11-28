@@ -1,0 +1,18 @@
+{
+  "day_ict": "2026-11-22",
+  "files": {
+    "forecast": {
+      "relative_path": "DU_BAO_GIA_DINH/2026-11-22.json",
+      "sha256": "df34762289165b66b32950d6ad9a8eab1ec4403e8c3f7f84718c6b67128a83c0"
+    },
+    "result": {
+      "relative_path": "KET_QUA_THUC_TE/2026-11-22.json",
+      "sha256": "8567114d2a39ff637999773a85b0e6fcd11f0d08ea2a547f8e78de48e61ef885"
+    }
+  },
+  "forecast_rows": 24,
+  "joined_rows": 24,
+  "league_count": 10,
+  "result_rows": 24,
+  "schema": "BALL20V2_DAILY_PAIR_SHA256_V1"
+}

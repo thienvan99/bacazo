@@ -1,0 +1,81 @@
+{
+  "away": "Carrarese",
+  "computed_utc": "2026-11-23T23:39:14Z",
+  "data_quality": {
+    "history_age_days": 252,
+    "history_sha256": {
+      "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-03-17",
+    "league_history_matches_before_fixture": 1259,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 252 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-11-25",
+  "expected_goals": {
+    "away": 1.1431836058276574,
+    "home": 1.466816392829832
+  },
+  "fixture_id": "r41:b223fedea98a2645e4fbe0813720fb9abb83a46b6ddba2edae7d87445e47090d",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Vicenza",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-24T19:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "model": {
+    "distribution": "INDEPENDENT_POISSON",
+    "half_life_days": 540,
+    "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+    "model_version": "1.0.0",
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.29501991897722263,
+    "draw": 0.2592423767571936,
+    "home_win": 0.44573770426558396
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"it.2\",\"vicenza\",\"carrarese\"]",
+  "source_revision": {
+    "open_matchday": "c4e41f8d5b12b41ddf0a0be955e7d644e2122c0e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12330569785411313,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.10786167438505262,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09043340947086768,
+      "score": "2-1"
+    }
+  ]
+}

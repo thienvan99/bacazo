@@ -1,0 +1,31 @@
+{
+  "away": "Aberdeen",
+  "day_ict": "2026-11-25",
+  "fixture_id": "r41:a4eb550174815ad847423b040a855b0236111086058ecd10730b6dafac3cc330",
+  "home": "Rangers",
+  "kickoff_utc": "2026-11-24T20:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-11-28T08:58:21Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878345",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261124"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

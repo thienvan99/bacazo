@@ -1,0 +1,31 @@
+{
+  "away": "Fiorentina",
+  "day_ict": "2026-11-24",
+  "fixture_id": "r41:ae9d4e6192de4f9407ab2c756dece43a47196268d1dfc6882569047397398fe6",
+  "home": "Monza",
+  "kickoff_utc": "2026-11-23T19:45:00Z",
+  "league_code": "it",
+  "league_name": "Serie A",
+  "observed_utc": "2026-11-23T23:29:04Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875009",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261123"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

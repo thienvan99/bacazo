@@ -1,0 +1,31 @@
+{
+  "away": "Dundee",
+  "day_ict": "2026-11-25",
+  "fixture_id": "r41:6133e918fd28192a9148a11b0fe6b6ef63ec157557811d33681c5a4596be4558",
+  "home": "Hibernian",
+  "kickoff_utc": "2026-11-24T19:45:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-11-28T08:58:21Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878348",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261124"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

@@ -1,0 +1,254 @@
+{
+  "gr.1": {
+    "AEK Athens": "AEK Athen",
+    "Aris": "Aris Thessaloniki",
+    "Asteras Tripoli": "Asteras Tripolis",
+    "Iraklis": "Iraklis 1908",
+    "OFI Crete": "OFI Heraklion",
+    "Olympiacos": "Olympiakos Piraeus"
+  },
+  "dk.1": {
+    "Aarhus": "Aarhus GF",
+    "Brondby": "Brøndby IF",
+    "FC Copenhagen": "FC København",
+    "Lyngby": "Lyngby BK",
+    "Midtjylland": "FC Midtjylland",
+    "Nordsjaelland": "FC Nordsjælland",
+    "Odense": "Odense BK",
+    "Silkeborg": "Silkeborg IF",
+    "Sonderjyske": "SønderjyskE",
+    "Viborg": "Viborg FF"
+  },
+  "se.1": {
+    "AIK": "AIK Solna",
+    "Brommapojkarna": "IF Brommapojkarna",
+    "Degerfors": "Degerfors IF",
+    "Djurgarden": "Djurgårdens IF",
+    "Elfsborg": "IF Elfsborg",
+    "GAIS": "GAIS Göteborg",
+    "Goteborg": "IFK Göteborg",
+    "Hacken": "BK Häcken",
+    "Halmstad": "Halmstads BK",
+    "Hammarby": "Hammarby IF",
+    "Kalmar": "Kalmar FF",
+    "Malmo FF": "Malmö FF",
+    "Mjallby": "Mjällby AIF",
+    "Sirius": "IK Sirius",
+    "Varberg": "Varbergs BoIS",
+    "Vasteras SK": "Västerås SK"
+  },
+  "no.1": {
+    "Aalesund": "Aalesunds FK",
+    "Bodo/Glimt": "FK Bodø/Glimt",
+    "Brann": "SK Brann",
+    "Fredrikstad": "Fredrikstad FK",
+    "HamKam": "Hamarkameratene",
+    "Kristiansund": "Kristiansund BK",
+    "Lillestrom": "Lillestrøm SK",
+    "Molde": "Molde FK",
+    "Rosenborg": "Rosenborg BK",
+    "Sandefjord": "Sandefjord Fotball",
+    "Tromso": "Tromsø IL",
+    "Valerenga": "Vålerenga IF",
+    "Viking": "Viking FK"
+  },
+  "ro.1": {
+    "Dinamo Bucuresti": "Dinamo Bucureşti",
+    "FC Botosani": "FC Botoşani",
+    "FC Rapid Bucuresti": "Rapid Bucureşti",
+    "Farul Constanta": "Farul Constanța",
+    "Otelul": "Oţelul Galaţi",
+    "Petrolul": "Petrolul Ploieşti",
+    "Sepsi Sf. Gheorghe": "Sepsi OSK",
+    "U. Cluj": "Universitatea Cluj",
+    "Univ. Craiova": "CS Universitatea Craiova"
+  },
+  "ru.1": {
+    "Akron Togliatti": "Akron Tolyatti",
+    "Baltika": "Baltika Kaliningrad",
+    "CSKA Moscow": "CSKA Moskva",
+    "Dynamo Makhachkala": "FK Dinamo Makhachkala",
+    "Dynamo Moscow": "Dinamo Moskva",
+    "Krasnodar": "FK Krasnodar",
+    "Orenburg": "FK Orenburg",
+    "Lokomotiv Moscow": "Lokomotiv Moskva",
+    "Spartak Moscow": "Spartak Moskva",
+    "Zenit": "Zenit St. Petersburg"
+  },
+  "pl.1": {
+    "Cracovia": "KS Cracovia",
+    "Gornik Zabrze": "Górnik Zabrze",
+    "Jagiellonia": "Jagiellonia Białystok",
+    "Lech Poznan": "Lech Poznań",
+    "Legia": "Legia Warszawa",
+    "Pogon Szczecin": "Pogoń Szczecin",
+    "Rakow": "Raków Częstochowa",
+    "Slask Wroclaw": "Śląsk Wrocław",
+    "Widzew Lodz": "Widzew Łódź",
+    "Zaglebie": "Zagłębie Lubin"
+  },
+  "pl.2": {
+    "Chrobry Glogow": "Chrobry Głogów",
+    "LKS Lodz": "ŁKS Łódź",
+    "Legnica": "Miedź Legnica",
+    "Pogon Siedlce": "Pogoń Siedlce",
+    "Ruch Chorzow": "Ruch Chorzów",
+    "S. Rzeszow": "Stal Rzeszow",
+    "Termalica B-B.": "Bruk-Bet Termalica Nieciecza",
+    "Warta Poznan": "Warta Poznań"
+  },
+  "wal.1": {
+    "Barry": "Barry Town United",
+    "Briton Ferry": "Briton Ferry Llansawel AFC",
+    "Caernarfon": "Caernarfon Town",
+    "Colwyn Bay": "Colwyn Bay FC",
+    "Connahs Q.": "Connah's Quay Nomads",
+    "Flint": "Flint Town United",
+    "Haverfordwest": "Haverfordwest County",
+    "Penybont": "Penybont FC",
+    "TNS": "The New Saints"
+  },
+  "hr.1": {
+    "Din. Zagreb": "Dinamo Zagreb",
+    "Gorica": "HNK Gorica",
+    "Istra 1961": "NK Istra 1961",
+    "Lok. Zagreb": "Lokomotiva Zagreb",
+    "Osijek": "NK Osijek",
+    "Rijeka": "HNK Rijeka",
+    "Rudes": "NK Rudeš",
+    "Varazdin": "NK Varaždin"
+  },
+  "cz.1": {
+    "Bohemians": "Bohemians Praha 1905",
+    "Jablonec": "FK Jablonec",
+    "Liberec": "Slovan Liberec",
+    "Mlada Boleslav": "FK Mladá Boleslav",
+    "Ostrava": "Baník Ostrava",
+    "Plzen": "Viktoria Plzeň",
+    "Slavia Prague": "Slavia Praha",
+    "Slovacko": "1. FC Slovácko",
+    "Sparta Prague": "AC Sparta Praha",
+    "Teplice": "FK Teplice",
+    "Zlin": "FC Zlín"
+  },
+  "ua.1": {
+    "Ch. Odesa": "Chernomorets Odessa",
+    "Dyn. Kyiv": "Dinamo Kiev",
+    "FK Zorya Luhansk": "Zorya Lugansk",
+    "Kryvbas": "Kryvbas Kryvyi Rih",
+    "LNZ Cherkasy": "FC LNZ Cherkasy",
+    "Livyi Bereg": "Livyi Bereh",
+    "Obolon": "FK Obolon",
+    "Veres-Rivne": "NK Veres"
+  },
+  "cy.1": {
+    "APOEL": "APOEL Nikosia",
+    "Anorthosis": "Anorthosis Famagusta",
+    "Apollon": "Apollon Limassol",
+    "Aris": "Aris Limassol",
+    "Karmiotissa": "Karmiotissa Polemidion",
+    "Nea Salamis": "Nea Salamina",
+    "Omonia": "Omonia Nikosia",
+    "Omonia 29th May": "Omonia 29is Maiou",
+    "Pafos": "Paphos FC"
+  },
+  "sk.1": {
+    "Banska Bystrica": "Dukla Banská Bystrica",
+    "Dun. Streda": "FC DAC 1904",
+    "Komarno": "KFC Komárno",
+    "Kosice": "FC Košice",
+    "Michalovce": "MFK Zemplín Michalovce",
+    "Podbrezova": "FK Železiarne Podbrezová",
+    "Ruzomberok": "MFK Ružomberok",
+    "Skalica": "MFK Skalica",
+    "Trencin": "AS Trenčín",
+    "Trnava": "Spartak Trnava",
+    "Zilina": "MŠK Žilina"
+  },
+  "si.1": {
+    "Aluminij": "NK Aluminij",
+    "Bravo": "NK Bravo",
+    "Celje": "NK Celje",
+    "Koper": "FC Koper",
+    "Maribor": "NK Maribor",
+    "Mura": "NŠ Mura",
+    "Nafta": "NK Nafta",
+    "O. Ljubljana": "Olimpija Ljubljana",
+    "Radomlje": "NK Radomlje"
+  },
+  "nl.2": {
+    "Almere City": "Almere City FC",
+    "Jong AZ": "AZ Alkmaar J",
+    "Jong FC Utrecht": "FC Utrecht J",
+    "MVV Maastricht": "MVV"
+  },
+  "en.5": {
+    "Altrincham": "Altrincham FC",
+    "Eastleigh": "Eastleigh FC",
+    "FC Halifax Town": "Halifax Town",
+    "Gateshead": "Gateshead FC",
+    "Tamworth": "Tamworth FC",
+    "Wealdstone": "Wealdstone FC",
+    "Woking": "Woking FC"
+  },
+  "br.1": {
+    "Athletico-PR": "CA Paranaense",
+    "Atlético-MG": "CA Mineiro",
+    "Bahia": "EC Bahia",
+    "Botafogo": "Botafogo FR",
+    "Chapecoense": "Chapecoense AF",
+    "Corinthians": "SC Corinthians Paulista",
+    "Coritiba": "Coritiba FBC",
+    "Cruzeiro": "Cruzeiro EC",
+    "Flamengo": "CR Flamengo",
+    "Fluminense": "Fluminense FC",
+    "Grêmio": "Grêmio FBPA",
+    "Internacional": "SC Internacional",
+    "Mirassol": "Mirassol FC",
+    "Palmeiras": "SE Palmeiras",
+    "Red Bull Bragantino": "RB Bragantino",
+    "Remo": "Clube do Remo",
+    "Santos": "Santos FC",
+    "São Paulo": "São Paulo FC",
+    "Vasco da Gama": "CR Vasco da Gama",
+    "Vitória": "EC Vitória"
+  },
+  "br.2": {
+    "Criciúma": "Criciúma SC"
+  },
+  "ar.1": {
+    "Gimnasia La Plata": "Gimnasia de La Plata",
+    "Instituto (Córdoba)": "Instituto de Córdoba"
+  },
+  "mls": {
+    "Chicago Fire FC": "Chicago Fire",
+    "Houston Dynamo FC": "Houston Dynamo",
+    "LAFC": "Los Angeles FC"
+  },
+  "mx.1": {
+    "América": "CF América",
+    "Atlas": "Atlas Guadalajara",
+    "Guadalajara": "Deportivo Guadalajara",
+    "León": "Club León",
+    "Monterrey": "CF Monterrey",
+    "Pachuca": "CF Pachuca",
+    "Toluca": "Deportivo Toluca"
+  },
+  "mx.2": {
+    "Club Atlético La Paz": "Atlético La Paz",
+    "Club Atlético Morelia": "Atlético Morelia"
+  },
+  "jp.1": {
+    "Kyoto Sanga": "Kyoto Sanga FC",
+    "Machida Zelvia": "FC Machida Zelvia",
+    "Tokyo Verdy 1969": "Tokyo Verdy"
+  },
+  "au.1": {
+    "Adelaide United FC": "Adelaide United",
+    "Brisbane Roar FC": "Brisbane Roar",
+    "Central Coast Mariners FC": "Central Coast Mariners",
+    "Newcastle Jets": "Newcastle United Jets",
+    "Perth Glory FC": "Perth Glory",
+    "Western Sydney Wanderers FC": "Western Sydney Wanderers"
+  }
+}

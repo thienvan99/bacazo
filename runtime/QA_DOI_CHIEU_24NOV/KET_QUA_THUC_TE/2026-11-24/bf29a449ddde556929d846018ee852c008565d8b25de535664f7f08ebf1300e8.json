@@ -1,0 +1,31 @@
+{
+  "away": "Elche",
+  "day_ict": "2026-11-24",
+  "fixture_id": "r41:bf29a449ddde556929d846018ee852c008565d8b25de535664f7f08ebf1300e8",
+  "home": "Levante",
+  "kickoff_utc": "2026-11-23T20:00:00Z",
+  "league_code": "es",
+  "league_name": "La Liga",
+  "observed_utc": "2026-11-23T23:29:04Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401882802",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261123"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

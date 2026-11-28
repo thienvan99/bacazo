@@ -1,0 +1,68 @@
+{
+  "away": "Lincoln City FC",
+  "computed_utc": "2026-11-23T23:39:14Z",
+  "data_quality": {
+    "history_age_days": 65,
+    "history_sha256": {
+      "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 3565,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-11-25",
+  "expected_goals": {
+    "away": 1.1055328214581972,
+    "home": 1.1424005489178295
+  },
+  "fixture_id": "r41:678c556f45084249e2888f5022f9528bc6822887aeec82e362c8d0e044fd3cf4",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Charlton Athletic FC",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-24T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "model": {
+    "distribution": "INDEPENDENT_POISSON",
+    "half_life_days": 540,
+    "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+    "model_version": "1.0.0",
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.34704212503848036,
+    "draw": 0.28752570959075935,
+    "home_win": 0.3654321653707603
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en.2\",\"Charlton Athletic FC\",\"Lincoln City FC\"]",
+  "source_revision": {
+    "open_matchday": "c4e41f8d5b12b41ddf0a0be955e7d644e2122c0e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.13339052605270826,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.1206572283188899,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 0,
+      "probability": 0.11676335955813932,
+      "score": "0-1"
+    }
+  ]
+}

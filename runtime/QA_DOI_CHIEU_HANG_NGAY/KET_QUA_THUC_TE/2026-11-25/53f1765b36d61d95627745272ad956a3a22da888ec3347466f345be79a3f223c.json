@@ -1,0 +1,30 @@
+{
+  "away": "Derby County FC",
+  "day_ict": "2026-11-25",
+  "fixture_id": "r41:53f1765b36d61d95627745272ad956a3a22da888ec3347466f345be79a3f223c",
+  "home": "Wolverhampton Wanderers FC",
+  "kickoff_utc": "2026-11-24T20:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-11-28T09:09:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880141",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261124"
+    },
+    {
+      "event_id": "2501441",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-24&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

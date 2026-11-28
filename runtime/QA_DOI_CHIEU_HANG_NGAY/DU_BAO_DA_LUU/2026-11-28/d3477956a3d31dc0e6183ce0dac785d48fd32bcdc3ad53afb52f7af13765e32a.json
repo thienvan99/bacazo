@@ -1,0 +1,75 @@
+{
+  "away": "Tottenham Hotspur FC",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 69,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 1406,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_LOW_HISTORY",
+        "message": "Lịch sử có trọng số của đội chủ nhà còn ít."
+      }
+    ]
+  },
+  "day_ict": "2026-11-28",
+  "expected_goals": {
+    "away": 1.5761113793754273,
+    "home": 1.6974819139179191
+  },
+  "fixture_id": "r41:d3477956a3d31dc0e6183ce0dac785d48fd32bcdc3ad53afb52f7af13765e32a",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Sunderland AFC",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3538564766191971,
+    "draw": 0.24099025977286237,
+    "home_win": 0.40515326360793974
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en\",\"Sunderland AFC\",\"Tottenham Hotspur FC\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.10638437736481514,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.08599312214294882,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 2,
+      "home_goals": 1,
+      "probability": 0.07984458464402609,
+      "score": "1-2"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "away": "Wrexham AFC",
+  "computed_utc": "2026-11-23T23:39:14Z",
+  "data_quality": {
+    "history_age_days": 65,
+    "history_sha256": {
+      "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 3565,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-11-25",
+  "expected_goals": {
+    "away": 1.336227164172806,
+    "home": 1.5938096867589167
+  },
+  "fixture_id": "r41:5309cba4cf988aa5db3321ff1bc83510e1d1cdf9e8b51b3754fd36d621ef45e2",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Bristol City FC",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-24T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "model": {
+    "distribution": "INDEPENDENT_POISSON",
+    "half_life_days": 540,
+    "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+    "model_version": "1.0.0",
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.32087345477901846,
+    "draw": 0.2440608758011368,
+    "home_win": 0.43506566941984537
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en.2\",\"Bristol City FC\",\"Wrexham AFC\"]",
+  "source_revision": {
+    "open_matchday": "c4e41f8d5b12b41ddf0a0be955e7d644e2122c0e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.11371504359518278,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09062006900610742,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.08510158051275532,
+      "score": "1-0"
+    }
+  ]
+}

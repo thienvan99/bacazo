@@ -1,0 +1,706 @@
+{
+  "count": 24,
+  "day_ict": "2026-11-22",
+  "observed_utc": "2026-11-23T09:11:53Z",
+  "result_input_sha256": "b6b2abb5d6da250a6efefa0b68eb4191eb3f3d0f6bc7854b3ab1e8ea25196dbd",
+  "rows": [
+    {
+      "away": "Brighton & Hove Albion",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:7de94d4428720161e8480f8a13dd7a656b7e5167e022fe9d71232d44f612add2",
+      "home": "Hull City",
+      "kickoff_utc": "2026-11-22T14:00:00Z",
+      "league_code": "en",
+      "league_name": "Premier League",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Manchester United",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:6c7518c40c3aa14cf6136e1e0d9957fb99ad48cbbd28671fc6408dcea938ba9c",
+      "home": "Liverpool",
+      "kickoff_utc": "2026-11-22T16:30:00Z",
+      "league_code": "en",
+      "league_name": "Premier League",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        4,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Blackburn Rovers",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:45e97ce26954d81863ab1562360ae2d8e5d72c99049830aa8d87e3bb0434bd18",
+      "home": "Burnley",
+      "kickoff_utc": "2026-11-22T12:00:00Z",
+      "league_code": "en.2",
+      "league_name": "Championship",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Villarreal",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:0ac704324afa1539377d3abe5edb5f179bb5206b106e86a04b988429530265e6",
+      "home": "Barcelona",
+      "kickoff_utc": "2026-11-22T13:00:00Z",
+      "league_code": "es",
+      "league_name": "La Liga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        3,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Real Sociedad",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:91aac767aa4bbdb2f11b14adb77ecf017f825564e1290bd29ce19a2156c59ebb",
+      "home": "Racing Santander",
+      "kickoff_utc": "2026-11-22T15:15:00Z",
+      "league_code": "es",
+      "league_name": "La Liga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        3,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "FSV Mainz 05",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:25401cb2e9c5746d7e5573e5c07ac0c9714802cf904f133fe6d81060f5339fb2",
+      "home": "FC Augsburg",
+      "kickoff_utc": "2026-11-22T14:30:00Z",
+      "league_code": "de",
+      "league_name": "Bundesliga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        3,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Hamburger SV",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:80977f1897da6d54e1b49a47b6ce61fbf95962ec06bd043f6de08d1c4003385b",
+      "home": "Werder Bremen",
+      "kickoff_utc": "2026-11-22T16:30:00Z",
+      "league_code": "de",
+      "league_name": "Bundesliga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        4,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Venezia",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:e387c2dd971492b856a14d38d14ad81d8035f7e5f0a585f5c6ab6dfe8f462c2c",
+      "home": "Juventus",
+      "kickoff_utc": "2026-11-22T11:30:00Z",
+      "league_code": "it",
+      "league_name": "Serie A",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        4,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Udinese",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:90a4ea7b016b606a9627517bc169320ce80e33a866b5c09702de52ea4fbf0681",
+      "home": "Bologna",
+      "kickoff_utc": "2026-11-22T14:00:00Z",
+      "league_code": "it",
+      "league_name": "Serie A",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        1,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Genoa",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:a7e11642571ded67bfbf740a8e3284eb0c3a7daf244516d260d27d68aafb370e",
+      "home": "Sassuolo",
+      "kickoff_utc": "2026-11-22T14:00:00Z",
+      "league_code": "it",
+      "league_name": "Serie A",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        0,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Angers",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:b855ec83f3f52b307632d8392c83e0c8fd6fd74c1408328c9068e20080416e21",
+      "home": "Paris FC",
+      "kickoff_utc": "2026-11-22T14:00:00Z",
+      "league_code": "fr",
+      "league_name": "Ligue 1",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        4,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Rennes",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:101f515b33d32e8db36f5c670851197c84152e112ad080f47db3d17d052d6a9d",
+      "home": "Lorient",
+      "kickoff_utc": "2026-11-22T16:15:00Z",
+      "league_code": "fr",
+      "league_name": "Ligue 1",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        1,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Real Oviedo",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:45bbd030fa777ca65536d853b46259c869765d67b4ff91035c636bb24a98baf3",
+      "home": "Cordoba",
+      "kickoff_utc": "2026-11-22T13:00:00Z",
+      "league_code": "es.2",
+      "league_name": "Segunda División",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        3,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Las Palmas",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:611787ca21ef3e940530d69ab146b8d576ce78288712b1a3e831958b5aca5429",
+      "home": "Sporting Gijon",
+      "kickoff_utc": "2026-11-22T15:15:00Z",
+      "league_code": "es.2",
+      "league_name": "Segunda División",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        0,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "VfL Osnabruck",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:cd3980a6e2ca4daa7db4fbeba97f5458981d6c95ae87aca552efb7436446d82f",
+      "home": "Karlsruher SC",
+      "kickoff_utc": "2026-11-22T12:30:00Z",
+      "league_code": "de.2",
+      "league_name": "2. Bundesliga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        0,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Dynamo Dresden",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:bd18c9caa94027a329f8d0e62972baaaccdbe55ef59b75b1344c6be46381879e",
+      "home": "1. FC Kaiserslautern",
+      "kickoff_utc": "2026-11-22T12:30:00Z",
+      "league_code": "de.2",
+      "league_name": "2. Bundesliga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        2
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Hertha BSC",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:72b4932e1c087ef1dd678b88813e78b95414594f61ec174df7238327d85eebf1",
+      "home": "Energie Cottbus",
+      "kickoff_utc": "2026-11-22T12:30:00Z",
+      "league_code": "de.2",
+      "league_name": "2. Bundesliga",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        0,
+        4
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Willem II",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:2b158411ff400e33216f40e5bb371a7e013f3d80a9bd6630b181b523dcaae313",
+      "home": "Twente",
+      "kickoff_utc": "2026-11-22T11:15:00Z",
+      "league_code": "nl.1",
+      "league_name": "Eredivisie",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "ADO Den Haag",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:4897d92088511676bc338eecdf616ecfb7651254a8b2994d581df9c706ee6a8c",
+      "home": "Ajax",
+      "kickoff_utc": "2026-11-22T13:30:00Z",
+      "league_code": "nl.1",
+      "league_name": "Eredivisie",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        3,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "AZ Alkmaar",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:38bcca783ec0692d2e9216bfb48a213405c13708ee343f60d331189f50193566",
+      "home": "Sparta Rotterdam",
+      "kickoff_utc": "2026-11-22T13:30:00Z",
+      "league_code": "nl.1",
+      "league_name": "Eredivisie",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        1,
+        5
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Fortuna Sittard",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:89262de0b9c8052c74b8b190e70a1590560dc9fd020e5c386cc2df1d2ff0d98e",
+      "home": "Go Ahead Eagles",
+      "kickoff_utc": "2026-11-22T15:45:00Z",
+      "league_code": "nl.1",
+      "league_name": "Eredivisie",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        0,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Alanyaspor",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:60ba3df81835f9e15176c4d5962f25340e1209ff587edc354b796a3a59d3455d",
+      "home": "Kasımpaşa",
+      "kickoff_utc": "2026-11-22T13:00:00Z",
+      "league_code": "tr.1",
+      "league_name": "Süper Lig",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        1
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Beşiktaş",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:6174b650f0efd99cec7d29f27c6755a9b10d26f378b90880e9bbc5b06fd4836f",
+      "home": "Konyaspor",
+      "kickoff_utc": "2026-11-22T13:00:00Z",
+      "league_code": "tr.1",
+      "league_name": "Süper Lig",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        2,
+        4
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    },
+    {
+      "away": "Eyüpspor",
+      "day_ict": "2026-11-22",
+      "fixture_id": "r41:80116eb1e0d7b243a16803681c94edef9370e5941c303b079d6d1038281f4263",
+      "home": "Trabzonspor",
+      "kickoff_utc": "2026-11-22T16:00:00Z",
+      "league_code": "tr.1",
+      "league_name": "Süper Lig",
+      "observed_utc": "2026-11-23T09:11:53Z",
+      "score90": [
+        1,
+        0
+      ],
+      "season": "2026-27",
+      "source_refs": [
+        {
+          "name": "ONTOUR",
+          "role": "kickoff_utc_and_final_score",
+          "url": "https://ontourfootball.com/fixtures/2026-11-22"
+        },
+        {
+          "name": "LiveScore",
+          "role": "final_score_crosscheck",
+          "url": "https://www.livescores.com/football/2026-11-22/?tz=0"
+        }
+      ],
+      "status": "FINAL_90",
+      "verification": "PUBLIC_SOURCE_CROSSCHECK"
+    }
+  ],
+  "schema": "BALL20V2_ACTUAL_DAILY_V1",
+  "timezone": "Asia/Ho_Chi_Minh"
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Đối chiếu · BALL20V2 DAILY REVIEW</title><link rel="stylesheet" href="/assets/styles.css"><script defer src="/assets/daily-review.js"></script></head>
+<body class="dr-page">
+<header class="site-header dr-site-header">
+  <div class="brand" aria-label="BACAZO V1"><span class="brand-ball" aria-hidden="true">⚽</span><span>BACAZO</span><small>V1</small></div>
+  <div class="nav-divider"></div>
+  <nav class="primary-nav" aria-label="Điều hướng chính">
+    <a class="nav-button" href="/">Trang chủ (Dự báo)</a>
+    <a class="nav-button active" href="/daily-review" aria-current="page">Đối chiếu</a>
+    <a class="nav-button" href="/#ket-qua">Kết quả</a>
+  </nav>
+  <div class="header-right"><span class="header-date">◫ <span>PC · OWNER LIVE</span></span></div>
+</header>
+<div class="demo-banner"><b>BALL20V2 · DAILY REVIEW</b><span>Đối chiếu dự báo và kết quả · PREVIEW_ONLY · official=false</span><span class="banner-status">Chỉ đọc</span></div>
+<main class="dr-main">
+<header class="dr-header"><h1>BALL20V2 / DAILY REVIEW</h1></header>
+<p class="dr-muted dr-kicker">Thống kê đối chiếu cục bộ · PREVIEW_ONLY · official=false</p>
+<form id="filters" class="dr-filters">
+<div class="dr-pills" role="group" aria-label="Khoảng thời gian"><button type="button" data-days="1" aria-pressed="true">Theo ngày</button><button type="button" data-days="7" aria-pressed="false">7 ngày</button><button type="button" data-days="30" aria-pressed="false">30 ngày</button></div><input type="hidden" id="days" value="1">
+<div class="dr-filter-grid"><label>Ngày kết thúc kỳ<input type="date" id="end"></label><label>Giải đấu<select id="league"><option value="all">Tất cả giải</option></select></label></div>
+<p id="period-label" class="dr-muted"></p>
+<label class="dr-sr" for="quality">Chất lượng dữ liệu</label><select id="quality"><option value="all">Tất cả chất lượng dữ liệu</option><option>OK</option><option>WARNING</option><option>UNKNOWN</option></select>
+</form>
+<p id="notice" class="dr-muted" role="status">Đang kiểm tra quyền...</p>
+<section id="result" hidden>
+<div id="summary" class="dr-summary"></div><div id="metrics" class="dr-metrics"></div><p id="extra-metrics" class="dr-muted"></p>
+<div class="dr-detail-head"><div class="dr-pills" role="group" aria-label="Cách xem"><button type="button" id="match-tab" aria-pressed="true">Chi tiết trận</button><button type="button" id="league-tab" aria-pressed="false">Theo giải</button></div><label class="dr-sr" for="status">Trạng thái</label><select id="status"><option value="all">Tất cả trạng thái</option></select></div>
+<div id="match-panel"><div id="rows" class="dr-rows"></div><div class="dr-pagination"><button type="button" id="previous">Trang trước</button><span id="page"></span><button type="button" id="next">Trang sau</button></div></div>
+<div id="league-panel" hidden><p class="dr-muted">Tổng hợp toàn bộ kỳ và bộ lọc đã chọn.</p><div id="league-rows" class="dr-rows"></div></div>
+<details class="dr-details"><summary>Kỳ khóa</summary><div id="periods" class="dr-table-wrap"></div></details><details class="dr-details"><summary>Nhật ký gần nhất</summary><div id="audit" class="dr-table-wrap"></div></details>
+</section></main></body></html>

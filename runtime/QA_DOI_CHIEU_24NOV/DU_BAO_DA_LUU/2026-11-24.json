@@ -1,0 +1,438 @@
+{
+  "count": 6,
+  "day_ict": "2026-11-24",
+  "fixture_input_sha256": "e70a015996bf23817d46aac9096f699e3b81a1ea919dc53b7815fdd7ee90b883",
+  "generated_utc": "2026-11-23T09:46:52Z",
+  "history_sha256": {
+    "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+    "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+  },
+  "mode": "CAPTURED_PRE_KICKOFF",
+  "model_source": "QA_BACAZO/clone/source/bacazo_scoreline/engine.py",
+  "rows": [
+    {
+      "away": "Corum FK",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 386,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2025-11-03",
+        "league_history_matches_before_fixture": 1001,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "HOME_TEAM_NO_HISTORY",
+            "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "STALE_LEAGUE_HISTORY",
+            "message": "Kết quả mới nhất của giải cách ngày dự báo 386 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.2912955358168592,
+        "home": 1.5801520118462566
+      },
+      "fixture_id": "r41:17f328738fb9ace6d4b31e0171765b0db72f6645de232b8febb52e6e33ec85a0",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "Istanbul Basaksehir",
+      "kickoff_utc": "2026-11-23T17:00:00Z",
+      "league_code": "tr.1",
+      "league_name": "Süper Lig",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.31229880237067875,
+        "draw": 0.24628176599622698,
+        "home_win": 0.44141943163309433
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.11552359438944962,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 2,
+          "probability": 0.09127242004509986,
+          "score": "2-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.08946332670186975,
+          "score": "1-0"
+        }
+      ]
+    },
+    {
+      "away": "UD Almeria",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 386,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2025-11-03",
+        "league_history_matches_before_fixture": 1262,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "STALE_LEAGUE_HISTORY",
+            "message": "Kết quả mới nhất của giải cách ngày dự báo 386 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.1251377966093967,
+        "home": 1.3774262924254976
+      },
+      "fixture_id": "r41:2e26f6c3d6b60d185e5a410cc48c2acd8270e73cfc12dc93bcc092b1f21d564d",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "AD Ceuta FC",
+      "kickoff_utc": "2026-11-23T19:30:00Z",
+      "league_code": "es.2",
+      "league_name": "Segunda División",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.30643571413673226,
+        "draw": 0.26726584652689395,
+        "home_win": 0.4262984393363738
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.126889097435653,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.11277649530398264,
+          "score": "1-0"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 0,
+          "probability": 0.09212042643110518,
+          "score": "0-1"
+        }
+      ]
+    },
+    {
+      "away": "Fiorentina",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 65,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2026-09-20",
+        "league_history_matches_before_fixture": 2495,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "HOME_TEAM_NO_HISTORY",
+            "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.2539934426241381,
+        "home": 1.4180944239347324
+      },
+      "fixture_id": "r41:ae9d4e6192de4f9407ab2c756dece43a47196268d1dfc6882569047397398fe6",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "Monza",
+      "kickoff_utc": "2026-11-23T19:45:00Z",
+      "league_code": "it",
+      "league_name": "Serie A",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.33269435987014867,
+        "draw": 0.25872005017138866,
+        "home_win": 0.40858558995846267
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.1228930716357603,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.0980013670395207,
+          "score": "1-0"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 2,
+          "probability": 0.08713698981344166,
+          "score": "2-1"
+        }
+      ]
+    },
+    {
+      "away": "Dunkerque",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 386,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2025-11-03",
+        "league_history_matches_before_fixture": 883,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "HOME_TEAM_NO_HISTORY",
+            "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "STALE_LEAGUE_HISTORY",
+            "message": "Kết quả mới nhất của giải cách ngày dự báo 386 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.142722404745336,
+        "home": 1.478933155041463
+      },
+      "fixture_id": "r41:ab093796ce84c1394efef3adf1d8c58c16711ac1d96a484b0304294bb366073f",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "Sochaux",
+      "kickoff_utc": "2026-11-23T19:45:00Z",
+      "league_code": "fr.2",
+      "league_name": "Ligue 2",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.29276029624965755,
+        "draw": 0.2582617777161334,
+        "home_win": 0.44897792603420905
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.12283404242899484,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.10749246004008235,
+          "score": "1-0"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 2,
+          "probability": 0.09083166895800515,
+          "score": "2-1"
+        }
+      ]
+    },
+    {
+      "away": "Everton",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 65,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2026-09-20",
+        "league_history_matches_before_fixture": 2413,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "HOME_TEAM_NO_HISTORY",
+            "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.3638193200380646,
+        "home": 1.617794410095551
+      },
+      "fixture_id": "r41:fd5bd96b3b519006093a7ea39c4d18c36fa9d5fa8770e846a76721b7eb39d0fb",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "Brentford",
+      "kickoff_utc": "2026-11-23T20:00:00Z",
+      "league_code": "en",
+      "league_name": "Premier League",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.32327105180494825,
+        "draw": 0.24172746542715112,
+        "home_win": 0.43500148276790057
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.1118875537478716,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 2,
+          "probability": 0.09050552950628611,
+          "score": "2-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.08203986562145842,
+          "score": "1-0"
+        }
+      ]
+    },
+    {
+      "away": "Elche",
+      "computed_utc": "2026-11-23T09:46:52Z",
+      "data_quality": {
+        "history_age_days": 65,
+        "history_sha256": {
+          "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+          "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+        },
+        "latest_history_date": "2026-09-20",
+        "league_history_matches_before_fixture": 2519,
+        "status": "WARNING",
+        "warnings": [
+          {
+            "code": "HOME_TEAM_NO_HISTORY",
+            "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          },
+          {
+            "code": "AWAY_TEAM_NO_HISTORY",
+            "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+          }
+        ]
+      },
+      "day_ict": "2026-11-24",
+      "expected_goals": {
+        "away": 1.1703956170099552,
+        "home": 1.5529607823516445
+      },
+      "fixture_id": "r41:bf29a449ddde556929d846018ee852c008565d8b25de535664f7f08ebf1300e8",
+      "forecast_origin": "CAPTURED_PRE_KICKOFF",
+      "home": "Levante",
+      "kickoff_utc": "2026-11-23T20:00:00Z",
+      "league_code": "es",
+      "league_name": "La Liga",
+      "model": {
+        "distribution": "INDEPENDENT_POISSON",
+        "half_life_days": 540,
+        "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+        "model_version": "1.0.0",
+        "smoothing_matches": 10.0
+      },
+      "probabilities_1x2": {
+        "away_win": 0.2869561803244918,
+        "draw": 0.25149865038637087,
+        "home_win": 0.46154516928913736
+      },
+      "season": "2026-27",
+      "status": "PREVIEW_ONLY",
+      "top_scores": [
+        {
+          "away_goals": 1,
+          "home_goals": 1,
+          "probability": 0.1193313403404488,
+          "score": "1-1"
+        },
+        {
+          "away_goals": 0,
+          "home_goals": 1,
+          "probability": 0.10195812305356043,
+          "score": "1-0"
+        },
+        {
+          "away_goals": 1,
+          "home_goals": 2,
+          "probability": 0.09265844582708686,
+          "score": "2-1"
+        }
+      ]
+    }
+  ],
+  "schema": "BALL20V2_FORECAST_DAILY_V1",
+  "timezone": "Asia/Ho_Chi_Minh"
+}

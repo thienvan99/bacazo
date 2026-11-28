@@ -1,0 +1,16 @@
+{
+  "schema": "BALL20V2_OPEN_MATCHDAY_SOURCE_CONFIG_V1",
+  "enabled": true,
+  "noncommercial_use_acknowledged": true,
+  "license_class": "NON_COMMERCIAL_ONLY",
+  "license_reference": "https://github.com/oladeeayo/open-matchday",
+  "max_build_age_hours": 48,
+  "attribution": "Source: open-matchday (https://github.com/oladeeayo/open-matchday)",
+  "reason_disabled": null,
+  "owner_scope": "PERSONAL_INFORMATIONAL_USE_ONLY",
+  "results_staging_enabled": false,
+  "results_source_review_completed": false,
+  "results_attribution_required": true,
+  "results_retention_approved": false,
+  "results_staging_note": "Disabled by default. Enable only after Owner reviews the upstream provider terms and authorizes RAM-only result capture. No long-term retention is implied."
+}

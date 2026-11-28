@@ -1,0 +1,16 @@
+/* Match review mirrors the homepage's two-row forecast layout. */
+.dr-main{max-width:1200px}
+.dr-forecast-scroll{overflow-x:auto;max-width:100%;border:1px solid #e2e9f0;border-radius:7px}
+.dr-forecast-table{width:100%;min-width:790px;border-collapse:collapse;table-layout:auto}
+.dr-forecast-table th{background:#eff4fa;color:#344c68;font-size:12px;text-align:left}
+.dr-forecast-table td,.dr-forecast-table th{padding:6px 8px;vertical-align:middle}
+.dr-forecast-table td:nth-child(2){white-space:nowrap}
+.dr-forecast-table .dr-fixture-name{font-weight:650;min-width:170px}
+.dr-forecast-table .dr-forecast-main{background:#f5f9fd}
+.dr-forecast-table tbody{border-bottom:1px solid #aebbc8}
+.dr-forecast-table th:last-child,.dr-forecast-table .dr-result-cell{border-left:2px solid #dfe7ef;background:#fff;text-align:left;min-width:165px;white-space:normal;font-weight:650}
+.dr-forecast-table .owner-scoreline-row td{background:#f7fafc}
+.dr-forecast-table .owner-scoreline-row .dr-result-cell{background:#fff}
+.dr-real-score{font-size:15px;font-variant-numeric:tabular-nums;color:#17202b}
+.dr-result-source{display:block;font-size:10px;font-weight:400;color:#667589;margin-top:3px}
+@media(max-width:700px){.dr-main{padding:12px 8px}.dr-forecast-table{min-width:760px}}
