@@ -1,0 +1,31 @@
+{
+  "away": "Real Sociedad II",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:5cb013b4ec38b673654704e86db0d40b30361353a177a14b6fb2b8e4a0cd8886",
+  "home": "Real Valladolid",
+  "kickoff_utc": "2026-11-28T20:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-11-28T23:47:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401883100",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

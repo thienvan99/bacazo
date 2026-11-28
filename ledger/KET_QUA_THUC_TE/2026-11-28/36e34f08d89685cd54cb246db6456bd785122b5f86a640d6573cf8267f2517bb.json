@@ -1,0 +1,30 @@
+{
+  "away": "Racing Club de Lens",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:36e34f08d89685cd54cb246db6456bd785122b5f86a640d6573cf8267f2517bb",
+  "home": "Angers SCO",
+  "kickoff_utc": "2026-11-28T16:15:00Z",
+  "league_code": "fr",
+  "league_name": "Ligue 1",
+  "observed_utc": "2026-11-28T23:47:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    5
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401876394",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2489561",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4334"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

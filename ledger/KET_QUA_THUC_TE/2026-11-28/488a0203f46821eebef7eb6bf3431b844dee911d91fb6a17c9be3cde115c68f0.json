@@ -1,0 +1,30 @@
+{
+  "away": "Coventry City FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:488a0203f46821eebef7eb6bf3431b844dee911d91fb6a17c9be3cde115c68f0",
+  "home": "Leeds United FC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-11-28T23:47:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879227",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2494117",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

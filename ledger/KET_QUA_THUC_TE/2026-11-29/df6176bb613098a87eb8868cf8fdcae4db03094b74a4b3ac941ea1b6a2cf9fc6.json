@@ -1,0 +1,30 @@
+{
+  "away": "Burgos",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:df6176bb613098a87eb8868cf8fdcae4db03094b74a4b3ac941ea1b6a2cf9fc6",
+  "home": "Eibar",
+  "kickoff_utc": "2026-11-28T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-11-28T23:47:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883104",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2505874",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
