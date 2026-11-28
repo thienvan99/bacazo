@@ -1,0 +1,83 @@
+{
+  "away": "Ceuta",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 391,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2025-11-03",
+    "league_history_matches_before_fixture": 1277,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 391 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-11-29",
+  "expected_goals": {
+    "away": 1.0170951179201408,
+    "home": 1.3800436206401154
+  },
+  "fixture_id": "r41:5a8dab7790e31c4eecbc4c42f5d224c40cc98495e442cff04b8bc13028689e17",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Granada",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-29T13:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.2704885515809527,
+    "draw": 0.2838962927320039,
+    "home_win": 0.4456151556870438
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"es.2\",\"granada\",\"ceuta\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.13408480233916165,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.11916846995081773,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 0,
+      "probability": 0.09736288335893985,
+      "score": "0-0"
+    }
+  ]
+}

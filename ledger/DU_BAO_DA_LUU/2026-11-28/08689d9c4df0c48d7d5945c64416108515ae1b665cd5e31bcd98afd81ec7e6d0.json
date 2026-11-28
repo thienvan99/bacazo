@@ -1,0 +1,70 @@
+{
+  "away": "1. FC Kaiserslautern",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 83,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-06",
+    "league_history_matches_before_fixture": 1107,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-11-28",
+  "expected_goals": {
+    "away": 1.327300460416217,
+    "home": 1.60034321069525
+  },
+  "fixture_id": "r41:08689d9c4df0c48d7d5945c64416108515ae1b665cd5e31bcd98afd81ec7e6d0",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Holstein Kiel",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-28T12:00:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.31184119091715606,
+    "draw": 0.2552668752802287,
+    "home_win": 0.43289193380261565
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"de.2\",\"holstein kiel\",\"1. fc kaiserslautern\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.11937467013164801,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09097163946388949,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.0799706735402516,
+      "score": "1-0"
+    }
+  ]
+}

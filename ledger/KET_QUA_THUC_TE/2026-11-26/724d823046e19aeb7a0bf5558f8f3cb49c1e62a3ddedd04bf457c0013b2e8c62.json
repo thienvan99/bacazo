@@ -1,0 +1,30 @@
+{
+  "away": "Blackburn Rovers FC",
+  "day_ict": "2026-11-26",
+  "fixture_id": "r41:724d823046e19aeb7a0bf5558f8f3cb49c1e62a3ddedd04bf457c0013b2e8c62",
+  "home": "Watford FC",
+  "kickoff_utc": "2026-11-25T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-11-28T09:09:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880137",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261125"
+    },
+    {
+      "event_id": "2501449",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-25&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

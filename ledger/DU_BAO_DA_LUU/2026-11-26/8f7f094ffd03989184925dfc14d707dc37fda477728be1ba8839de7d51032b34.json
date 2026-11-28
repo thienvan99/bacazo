@@ -1,0 +1,77 @@
+{
+  "away": "Sampdoria",
+  "computed_utc": "2026-11-23T23:39:14Z",
+  "data_quality": {
+    "history_age_days": 253,
+    "history_sha256": {
+      "history10giai.zip": "18cdd20a1b771fd5ca30158c34ddae3159e39331c4269b3605c84b7b232b6d45",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-03-17",
+    "league_history_matches_before_fixture": 1259,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 253 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-11-26",
+  "expected_goals": {
+    "away": 0.9414585946994894,
+    "home": 1.5396951323517905
+  },
+  "fixture_id": "r41:8f7f094ffd03989184925dfc14d707dc37fda477728be1ba8839de7d51032b34",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Padova",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-25T19:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "model": {
+    "distribution": "INDEPENDENT_POISSON",
+    "half_life_days": 540,
+    "model_id": "BACAZO_WEIGHTED_ATTACK_DEFENCE_POISSON",
+    "model_version": "1.0.0",
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.2308826958954495,
+    "draw": 0.25659447130743507,
+    "home_win": 0.5125228327971155
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"it.2\",\"padova\",\"sampdoria\"]",
+  "source_revision": {
+    "open_matchday": "c4e41f8d5b12b41ddf0a0be955e7d644e2122c0e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.128790362143888,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12125079335482312,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 2,
+      "probability": 0.09914894684338434,
+      "score": "2-0"
+    }
+  ]
+}

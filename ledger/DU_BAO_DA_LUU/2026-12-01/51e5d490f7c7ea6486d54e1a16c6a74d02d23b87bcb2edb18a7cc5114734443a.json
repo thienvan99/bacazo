@@ -1,0 +1,75 @@
+{
+  "away": "Galatasaray",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 84,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-07",
+    "league_history_matches_before_fixture": 851,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      }
+    ]
+  },
+  "day_ict": "2026-12-01",
+  "expected_goals": {
+    "away": 2.0071511650734966,
+    "home": 1.0454750040179694
+  },
+  "fixture_id": "r41:51e5d490f7c7ea6486d54e1a16c6a74d02d23b87bcb2edb18a7cc5114734443a",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Besiktas",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-30T18:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.5914785967452948,
+    "draw": 0.22211888468312901,
+    "home_win": 0.18640251857157553
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"tr.1\",\"besiktas\",\"galatasaray\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.10407450026622277,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 2,
+      "home_goals": 1,
+      "probability": 0.09947297831609092,
+      "score": "1-2"
+    },
+    {
+      "away_goals": 2,
+      "home_goals": 0,
+      "probability": 0.09514620429354731,
+      "score": "0-2"
+    }
+  ]
+}

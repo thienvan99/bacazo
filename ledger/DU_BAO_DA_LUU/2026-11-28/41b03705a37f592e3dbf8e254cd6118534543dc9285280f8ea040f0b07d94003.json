@@ -1,0 +1,70 @@
+{
+  "away": "Dundee",
+  "computed_utc": "2026-11-28T09:08:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-11-28",
+    "history_age_days": 69,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 561,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-11-28",
+  "expected_goals": {
+    "away": 1.1323286630225016,
+    "home": 1.2311833232648886
+  },
+  "fixture_id": "r41:41b03705a37f592e3dbf8e254cd6118534543dc9285280f8ea040f0b07d94003",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Aberdeen",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "probabilities_1x2": {
+    "away_win": 0.32996168791446584,
+    "draw": 0.2918268386041308,
+    "home_win": 0.3782114734814027
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"sco.1\",\"aberdeen\",\"dundee\"]",
+  "source_revision": {
+    "open_matchday": "f1005488f2c74ec578dbddb943befb1ef723037b",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.13772865635143686,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.10928254929876685,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 0,
+      "probability": 0.1006477097233902,
+      "score": "0-0"
+    }
+  ]
+}
