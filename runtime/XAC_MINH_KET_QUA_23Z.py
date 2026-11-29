@@ -129,7 +129,9 @@ def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
         for task,key in tasks.items():
             try:
                 data=task.result()
-                if not isinstance(data,dict) or not isinstance(data.get('events'),(list,type(None))):
+                if (not isinstance(data,dict) or 'events' not in data
+                        or not isinstance(data['events'],(list,type(None)))
+                        or any(not isinstance(event,dict) for event in (data['events'] or []))):
                     raise ValueError('INVALID_PROVIDER_JSON')
                 outputs[key]=data
             except (OSError,ValueError,TimeoutError,TypeError,KeyError) as exc:
@@ -153,7 +155,7 @@ def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
                 matches.append((score,str(event.get('id',''))))
         if len(matches)!=1:continue  # require uniquely identifiable ESPN fixture
         score,event_id=matches[0]
-        others=[];seen_ids=set();successful_sdb=0;unresolved_sdb_identity=False
+        others=[];seen_scores=set();successful_sdb=0;unresolved_sdb_identity=False
         offsets=[0]
         if kick.hour<3:offsets.append(-1)
         if kick.hour>=21:offsets.append(1)
@@ -166,6 +168,12 @@ def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
                 if resp is None:continue
                 successful_sdb+=1
                 for event in resp.get('events') or []:
+                    expected_league = SDB_LEAGUES.get(p['league_code'])
+                    provider_league = event.get('idLeague')
+                    if expected_league and provider_league and str(provider_league) != expected_league:
+                        continue
+                    if event.get('strSport') not in (None,'Soccer'):
+                        continue
                     # If SDB recognizes the same fixture but has not confirmed
                     # FINAL, we must NOT label it 'fixture not found'.
                     try:
@@ -177,10 +185,11 @@ def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
                     except (TypeError,ValueError,KeyError):
                         pass
                     s=qa.guess_sdb(p,event)
-                    if s is None:continue
+                    if s is None or (expected_league and not provider_league):continue
                     identifier=str(event.get('idEvent') or '') or (event.get('strHomeTeam',''),event.get('strAwayTeam',''),event.get('strTimestamp',''))
-                    if identifier in seen_ids:continue
-                    seen_ids.add(identifier)
+                    reading = (identifier, tuple(s))
+                    if reading in seen_scores:continue
+                    seen_scores.add(reading)
                     others.append((s,urls[k],str(event.get('idEvent',''))))
         espn_ref={'name':'ESPN','url':urls[key],'event_id':event_id}
         if others:

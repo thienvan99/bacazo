@@ -5,7 +5,7 @@ This is NOT a B6 lock or admission. Does not touch production, B6 SQLite or code
 in SCORELINE-01. An auto lookup can be held if two sources do not agree.
 """
 from __future__ import annotations
-import argparse, concurrent.futures, hashlib, hmac, json, math, os, re, secrets, sys, threading, time, urllib.request, webbrowser
+import argparse, concurrent.futures, hashlib, hmac, json, math, os, re, secrets, sys, threading, time, unicodedata, urllib.request, webbrowser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -75,11 +75,21 @@ _RESULT_NAMES = {
     ),
     'de.2': (
         ('FC St. Pauli', 'St. Pauli'), ('1. FC Kaiserslautern', 'Kaiserslautern'),
-        ('Hertha BSC', 'Hertha Berlin'),
+        ('Hertha BSC', 'Hertha Berlin'), ('VfL Osnabrück', 'VfL Osnabruck'),
     ),
-    'fr': (('Angers SCO', 'Angers'), ('Racing Club de Lens', 'Lens')),
-    'nl.1': (('Excelsior Rotterdam', 'Excelsior'),),
-    'pt.1': (('Moreirense FC', 'Moreirense'), ('FC Arouca', 'Arouca'), ('Rio Ave FC', 'Rio Ave')),
+    'fr': (
+        ('Angers SCO', 'Angers'), ('Racing Club de Lens', 'Lens'),
+        ('Le Mans FC', 'Le Mans'), ('Lille OSC', 'Lille'),
+        ('OGC Nice', 'Nice'), ('ES Troyes AC', 'Troyes'),
+        ('Paris Saint-Germain FC', 'Paris Saint-Germain'), ('FC Lorient', 'Lorient'),
+        ('RC Strasbourg Alsace', 'Strasbourg'),
+    ),
+    'nl.1': (('Excelsior Rotterdam', 'Excelsior'), ('PSV', 'PSV Eindhoven')),
+    'pt.1': (
+        ('Moreirense FC', 'Moreirense'), ('FC Arouca', 'Arouca'), ('Rio Ave FC', 'Rio Ave'),
+        ('Académico', 'Académico de Viseu'), ('FC Alverca', 'Alverca'),
+        ('Vitória SC', 'Vitória de Guimaraes'), ('Estrela Amadora', 'Estrela'),
+    ),
     'sco.1': (('St. Mirren', 'St Mirren'), ('St. Johnstone', 'St Johnstone')),
     'tr.1': (
         ('Gaziantep', 'Gaziantep FK'), ('Amedspor', 'Amed SFK'),
@@ -102,7 +112,7 @@ def write_once(path,payload):
 
 def clean(x):
     require(isinstance(x,str),'INVALID_TEAM_NAME')
-    return re.sub(r'\s+',' ',x.strip()).casefold()
+    return unicodedata.normalize('NFC', ' '.join(x.split())).casefold()
 
 
 _RESULT_ALIASES = {
@@ -239,7 +249,7 @@ def espn_fixture(p,event):
         def team(c):return c['team'].get('displayName') or c['team'].get('name')
         if not name_ok(team(by_side['home']),p['home'],p.get('league_code')) or not name_ok(team(by_side['away']),p['away'],p.get('league_code')):return None
         return date,by_side
-    except (KeyError,IndexError,TypeError,ValueError,OverflowError):return None
+    except (AttributeError,KeyError,IndexError,TypeError,ValueError,OverflowError):return None
 
 
 def guess_espn(p,event):
@@ -252,13 +262,13 @@ def guess_espn(p,event):
         st=event['status']['type']
         if st.get('completed') is not True:return None
         kind=str(st.get('name','')).upper()
-        if not (kind in ('STATUS_FINAL','STATUS_FULL_TIME','STATUS_FINAL_TIME') or kind.endswith('_FINAL')):return None
+        if kind not in ('STATUS_FINAL','STATUS_FULL_TIME','STATUS_FINAL_TIME'):return None
         detail=(' '.join(str(st.get(x,'')) for x in ('description','shortDetail','detail'))).upper()
         if any(x in detail for x in ('PENALT','EXTRA TIME','AFTER EXTRA','AET','SHOOTOUT')):return None
         score=[int(by_side[x]['score']) for x in ('home','away')]
         if any(str(score[i])!=str(by_side[k]['score']) or not 0<=score[i]<=100 for i,k in enumerate(('home','away'))):return None
         return score
-    except (KeyError,IndexError,TypeError,ValueError,OverflowError):return None
+    except (AttributeError,KeyError,IndexError,TypeError,ValueError,OverflowError):return None
 
 
 def sdb_kickoff(event):
@@ -267,16 +277,18 @@ def sdb_kickoff(event):
     if not isinstance(raw,str) or 'T' not in raw:
         return None
     try:
-        if raw.endswith('Z') or raw.endswith('+00:00'):
-            return datetime.fromisoformat(raw.replace('Z','+00:00'))
+        reported = datetime.fromisoformat(raw.replace('Z', '+00:00'))
+        if raw.endswith('-00:00'):
+            return None
+        if reported.utcoffset() is not None:
+            return reported.astimezone(timezone.utc)
         day, clock = event.get('dateEvent'), event.get('strTime')
         if not (isinstance(day,str) and isinstance(clock,str)
                 and re.fullmatch(r'20\d{2}-\d{2}-\d{2}',day)
                 and re.fullmatch(r'\d{2}:\d{2}(?::\d{2})?',clock)):
             return None
-        reported=datetime.fromisoformat(raw)
         utc_fields=datetime.fromisoformat(day+'T'+clock)
-        if reported.tzinfo is None and reported==utc_fields:
+        if reported==utc_fields:
             return utc_fields.replace(tzinfo=timezone.utc)
     except (ValueError,OverflowError):
         return None

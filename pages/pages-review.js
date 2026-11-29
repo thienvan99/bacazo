@@ -32,10 +32,10 @@
       excluded: rows.filter(row => row.status === 'EXCLUDED').length,
       pending: rows.filter(row => row.has_prediction && !['REVIEWED_FINAL_90', 'EXCLUDED'].includes(row.status)).length,
       no_prediction: rows.length - locked,
-      correct_1x2: rows.filter(row => row.correct_1x2 === true).length,
-      top1: rows.filter(row => row.rank === 1).length,
-      top2: rows.filter(row => [1, 2].includes(row.rank)).length,
-      top3: rows.filter(row => [1, 2, 3].includes(row.rank)).length
+      correct_1x2: verified.filter(row => row.correct_1x2 === true).length,
+      top1: verified.filter(row => row.rank === 1).length,
+      top2: verified.filter(row => [1, 2].includes(row.rank)).length,
+      top3: verified.filter(row => [1, 2, 3].includes(row.rank)).length
     };
     let n = 0;
     let brier = 0;
@@ -91,7 +91,9 @@
     const start = startDate.toISOString().slice(0, 10);
     const days = index.days.filter(day => day >= start && day <= end);
     const snapshots = await Promise.all(days.map(day => get(day, index.published_utc)));
-    const league = query.get('league') || 'all';
+    const leagues = [...new Set(snapshots.flatMap(day => day.rows.map(row => row.league)))].sort();
+    const selectedLeague = query.get('league');
+    const league = leagues.includes(selectedLeague) ? selectedLeague : 'all';
     const status = query.get('status') || 'all';
     const quality = query.get('quality') || 'all';
     const selects = row => (league === 'all' || row.league === league)
@@ -113,7 +115,6 @@
       periods.unshift({period_id: end, status: 'SUMMARY', locked_count: 0, unknown_time_count: 0, source_count: 0});
     }
     const page = Math.max(Number(query.get('page')) || 1, 1);
-    const leagues = [...new Set(snapshots.flatMap(day => day.rows.map(row => row.league)))].sort();
     const orderedRows = ordered(rows, query.get('sort') || 'home_desc');
     return {
       totals: stats, periods, leagues, page, page_size: 100, row_count: rows.length,

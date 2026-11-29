@@ -237,11 +237,32 @@ def write_templates(output, review):
          "(state.model_public_leagues?state.model_public_leagues.includes(code):(coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0))"),
         ("Nguồn lịch sử được pin SHA-256 theo hai ZIP gốc; dữ liệu lịch sử không đồng nghĩa lịch thi đấu live.",
          "Lịch sử gốc được kiểm tra SHA-256 và bổ sung kết quả đã kết thúc từ nguồn được ghi bên dưới."),
+        ("'BACAZO SCORELINE-01 · Phạm vi lịch sử 20 giải'",
+         "'BACAZO SCORELINE-01 · Phạm vi '+(state.model_public_leagues?.length||20)+' giải'"),
         (" const coverageRows=Object.entries(coverage)",
          " const historySources=new Map(Object.values(state.model_history_updates||{}).map(item=>[item.source,item]));\n"
          " for(const {source,license,url} of historySources.values()){"
          "const credit=e('a','Lịch sử: '+source+' ('+license+')',e('p',null,scorelineCard));"
-         "credit.href=url;credit.target='_blank';credit.rel='noopener noreferrer';}\n const coverageRows=Object.entries(coverage)"),
+         "credit.href=url;credit.target='_blank';credit.rel='noopener noreferrer';}\n const coverageRows=Object.entries(coverage)"
+         ".filter(([code])=>!state.model_public_leagues||state.model_public_leagues.includes(code))"),
+        ("function ownerBottomInfo(target,range,panel,hs){",
+         "function pagesLeagueCoverage(){"
+         "const codes=state.model_public_leagues||Object.keys(state.model_league_coverage||{});"
+         "const coverage=codes.map(code=>state.model_league_coverage?.[code]||{});"
+         "const available=coverage.filter(item=>item.live_fixture_feed).length;"
+         "const configured=coverage.filter(item=>item.feed_configured).length;"
+         "return {available,configured,total:codes.length};}\n"
+         "function ownerBottomInfo(target,range,panel,hs){"),
+        (" e('p','Route đang bật: '+(state.model_live_feed_count||0)+'/20 · Có nguồn được cấu hình: '+(state.model_live_feed_configured_count||0)+'/20 · Chưa có nguồn: '+(state.model_live_feed_missing_count||0)+' · '+(state.model_status||'WAIT_LIVE_SOURCE'),scorelineCard);",
+         " const feeds=pagesLeagueCoverage();"
+         "e('p','Có lịch: '+feeds.available+'/'+feeds.total+' giải · Có nguồn được cấu hình: '+feeds.configured+'/'+feeds.total+' giải',scorelineCard);"),
+        ("e('h3','Nguồn lịch: '+(state.model_live_feed_count||0)+'/20 route bật · '+(state.model_live_feed_configured_count||0)+'/20 có cấu hình — mùa '+state.season,panel);",
+         "e('h3','Nguồn lịch · Mùa '+state.season,panel);"),
+        (" const configured=(Array.isArray(u?.configured_leagues)?u.configured_leagues.length:(state.model_live_feed_configured_count||0));\n"
+         " const liveCount=state.source_kind==='LIVE_CAPTURE'?sourceRows.length:0;\n"
+         " e('p','Độ phủ lịch thực nhận: '+liveCount+'/'+configured+' giải nguồn đã cấu hình'+(archive?' · bản ZIP dự phòng: '+sourceRows.length+' giải (không phải live)':'')+'. Không quy đổi số giải thành số trận; trận phải lấy từ batch nguồn.',panel);",
+         " const feeds=pagesLeagueCoverage();"
+         "e('p','Độ phủ lịch thực nhận: '+feeds.available+'/'+feeds.configured+' giải đã cấu hình.',panel);"),
         ("},5000);", "},300000);"),
     ))
     (output / 'assets' / 'app.js').write_text(app, encoding='utf-8')

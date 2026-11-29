@@ -254,7 +254,8 @@ def collect(days=None,fetch=None,at=None):
     global _COLLECT_TURN
     at=at or utcnow()
     provided=days is not None
-    days=days or sorted(p.name for p in PRED.glob('20??-??-??') if p.is_dir())
+    if not provided:
+        days=sorted(p.name for p in PRED.glob('20??-??-??') if p.is_dir())
     all_pending=[];saved=[];all_errors=[]
     # Batches within the same cycle share one successful reading per feed URL.
     fetch_cycle=cache(fetch or u.read_json_https)
