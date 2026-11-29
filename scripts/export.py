@@ -217,7 +217,9 @@ def write_templates(output, review):
     html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
         ('<script src="assets/app.js" defer></script>',
          '<link rel="stylesheet" href="assets/score-analysis.css">\n'
-         '  <script src="assets/goal-margin.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
+         '  <link rel="stylesheet" href="assets/forecast-column.css">\n'
+         '  <script src="assets/goal-margin.js" defer></script>\n'
+         '  <script src="assets/poisson-forecast.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
         ('href="/daily-review" hidden', 'href="./daily-review/"'),
         ('BACAZO V1 | Ứng viên ngoại tuyến', 'BACAZO V1 | Dự báo bóng đá'),
         ('PC · TEST_ONLY', 'GITHUB PAGES'),
@@ -229,10 +231,50 @@ def write_templates(output, review):
         ("route==='ket-qua'?'#ket-qua':'/'", "route==='ket-qua'?'#ket-qua':location.pathname"),
         ("textContent='PC · AUTO ONLINE'", "textContent='GITHUB PAGES · AUTO'"),
         ("Chưa kết nối backend cục bộ.", "Đang tải dữ liệu BACAZO…"),
+        (" e('p','Giờ nguồn: '+(f.source_time_raw||'Chưa có')+' · '+timeLabel(f),panel,'owner-time-note');",
+         " const notes=e('details',null,null,'forecast-disclosure');"
+         "e('summary','Giờ nguồn và dữ liệu dự báo',notes);"
+         "e('p','Giờ nguồn: '+(f.source_time_raw||'Chưa có')+' · '+timeLabel(f),notes,'owner-time-note');"),
         ("  const warnings=prediction.data_quality?.warnings||[];",
-         "  window.bacazoScoreAnalysis?.(panel,prediction,e);\n  const warnings=prediction.data_quality?.warnings||[];"),
-        ("Một mô hình Poisson độc lập tạo đồng thời xác suất 1X2 và Top 3 tỷ số.",
-         "Xác suất chủ thắng, hòa, khách thắng và ba tỷ số đều lấy từ cùng phân phối tỷ số."),
+         "  const analysis=e('details',null,panel,'forecast-disclosure');"
+         "e('summary','Phân tích tỷ số sau 90 phút',analysis);"
+         "analysis.addEventListener('toggle',()=>{"
+         "if(analysis.open&&!analysis.querySelector('.score-analysis'))window.bacazoScoreAnalysis?.(analysis,prediction,e);});\n"
+         "  const warnings=prediction.data_quality?.warnings||[];"),
+        ("warnings.map(x=>x.message).join(' '),panel,'muted'",
+         "warnings.map(x=>x.message).join(' '),notes,'muted'"),
+        ("+' trận.',panel,'muted');",
+         "+' trận.',notes,'muted');"),
+        (" e('p','Một mô hình Poisson độc lập tạo đồng thời xác suất 1X2 và Top 3 tỷ số. Đây là dự báo xem trước, chưa khóa chính thức.',panel,'muted');",
+         " panel.append(notes);"),
+        ("const reason=e('div',null,panel,'reason-box')",
+         "const reason=e('div',null,notes,'reason-box')"),
+        (" const form=e('section',null,panel,'owner-form');e('h2','Phong độ 5 trận gần nhất',form);",
+         " const formDetails=e('details',null,panel,'forecast-disclosure');"
+         "e('summary','Phong độ 5 trận gần nhất',formDetails);"
+         "const form=e('section',null,formDetails,'owner-form');"),
+        ("right=e('div',null,grid);",
+         "comparison=e('section',null,grid,'panel poisson-forecast'),right=e('div',null,grid,'owner-match-detail');"),
+        ("  const body=e('tbody',null,t);\n  for(const f of rows){",
+         "  const body=e('tbody',null,t),rowViews=new Map();\n"
+         "  let activeRow=selected;\n"
+         "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
+         "window.bacazoPoissonForecast?.(comparison,fixture,fixture?lookup(fixture):null,e);"
+         "ownerHistoryDetail(right,fixture,ictDay());};\n"
+         "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
+         "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
+         "row.scoreRow.classList.toggle('owner-scoreline-row-selected',active);"
+         "row.button.setAttribute('aria-pressed',String(active));};\n"
+         "  for(const f of rows){"),
+        ("const update=(focusKey=null)=>{left.replaceChildren();right.replaceChildren();",
+         "const update=(focusKey=null)=>{left.replaceChildren();"),
+        ("b.onclick=()=>{ownerFixture=f.candidate_key;update();};",
+         "b.onclick=()=>{if(activeRow===f)return;setSelected(activeRow,false);"
+         "ownerFixture=f.candidate_key;activeRow=f;setSelected(f,true);renderSelection(f);};"),
+        ("scoreCell.colSpan=6;\n   const scoreSummary",
+         "scoreCell.colSpan=6;rowViews.set(f,{tr,scoreRow,button:b});\n   const scoreSummary"),
+        ("ownerHistoryDetail(right,selected,ictDay());if(focus)focus.focus();",
+         "renderSelection(selected);if(focus)focus.focus();"),
         ("coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0",
          "(state.model_public_leagues?state.model_public_leagues.includes(code):(coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0))"),
         ("Nguồn lịch sử được pin SHA-256 theo hai ZIP gốc; dữ liệu lịch sử không đồng nghĩa lịch thi đấu live.",

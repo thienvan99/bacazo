@@ -1,0 +1,64 @@
+.owner-compact .owner-match-layout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(188px, 14%) minmax(0, 1fr);
+  grid-template-areas: "matches forecast detail";
+}
+
+.owner-match-layout > .owner-match-list { grid-area: matches; min-width: 0; }
+.owner-match-layout > .poisson-forecast { grid-area: forecast; min-width: 0; }
+.owner-match-layout > .owner-match-detail { grid-area: detail; min-width: 0; }
+.poisson-forecast {
+  background: #f6faf8;
+  border-color: #d5e6de;
+  padding: 13px;
+  border-radius: 14px;
+  color: #192c26;
+}
+.poisson-forecast h2 { margin: 0 0 5px; font-size: 17px; color: #134b35; }
+.poisson-forecast h3 { margin: 12px 0 4px; font-size: 12px; color: #345447; }
+.poisson-forecast-meta { margin: 0; line-height: 1.4; font-size: 11px; color: #4b6559; }
+.poisson-forecast-match { margin: 10px 0 6px; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+.poisson-forecast dl { margin: 0; }
+.poisson-forecast dl > div { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; font-size: 12px; line-height: 1.25; }
+.poisson-forecast dl > div + div { border-top: 1px solid #dbe7e1; }
+.poisson-forecast dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.poisson-forecast-scores > div:first-child { color: #16583d; }
+.poisson-forecast-goals > div:last-child { color: #16583d; font-weight: 700; }
+
+.owner-compact .owner-match-detail .owner-team-pair {
+  font-size: 16px;
+  padding: 7px 0;
+}
+.owner-compact .owner-match-detail .owner-section-label { margin: 9px 0 5px; }
+.owner-compact .owner-match-detail .owner-scoreline-card { padding: 6px 4px; }
+.owner-compact .owner-match-detail .owner-scoreline-card strong { font-size: 17px; }
+.owner-match-detail .forecast-disclosure {
+  margin-top: 8px;
+  border-top: 1px solid #e3eaf3;
+  padding-top: 5px;
+}
+.forecast-disclosure > summary {
+  color: #294d70;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 5px 0;
+}
+.forecast-disclosure > summary:focus-visible { outline: 2px solid #236588; outline-offset: 2px; }
+.forecast-disclosure .owner-form { margin-top: 6px; }
+.forecast-disclosure .score-analysis { margin: 4px 0 0; }
+.owner-match-detail .forecast-disclosure .score-analysis-layout { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 1260px) {
+  .owner-compact .owner-match-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "matches matches" "forecast detail";
+  }
+}
+@media (max-width: 700px) {
+  .owner-compact .owner-match-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "matches" "forecast" "detail";
+  }
+  .owner-compact .owner-fixture-scroll { max-height: min(55vh, 420px) !important; }
+  .poisson-forecast { padding: 10px; }
+}
