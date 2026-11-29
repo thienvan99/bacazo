@@ -36,7 +36,7 @@ SOURCE_MODEL={'en':'en.1','es':'es.1','de':'de.1','it':'it.1','fr':'fr.1',
 TRUSTED={'SOURCE_OFFSET','SUPPLEMENTED'}
 REVIEW_STATUSES=('all','REVIEWED_FINAL_90','WAIT_RESULT','WAIT_RESULT_VERIFICATION','WAIT_RESULT_CONFLICT','NO_PREDICTION','EXCLUDED')
 CURRENT_SCHEMA='BALL20V2_FORECAST_ROW_V1'
-FORECAST2_SCHEMA='BACAZO_FORECAST2_POISSON_V1'
+FORECAST2_SCHEMA='BACAZO_FORECAST2_SHIN_POISSON_V1'
 _COLLECT_TURN=0
 _LAST={'state':'NOT_CHECKED','network':'NOT_CHECKED','captured':0,'verified':0,'errors':[], 'last_cycle_utc':None}
 
@@ -204,7 +204,7 @@ def capture(state,at=None,trial_predict=None):
     return {'captured':count,'eligible':eligible,'missing_preview':missing}
 
 def forecast2_path(day, ident):
-    return rid_path(BASE / 'DU_BAO_2_DA_LUU', day, ident)
+    return rid_path(BASE / 'DU_BAO_2_SHIN', day, ident)
 
 
 def valid_forecast2_scores(top3):
@@ -221,9 +221,11 @@ def read_forecast2(day, ident):
     evidence = old.load(path)
     row = evidence['row']
     need(hmac.compare_digest(evidence['sha256'], old.digest(row)), 'TAMPERED_FORECAST2:' + path.name)
+    saved = old.parse_utc(row['computed_utc'])
     need(row['schema'] == FORECAST2_SCHEMA and row['day_ict'] == day and row['fixture_id'] == ident
-         and valid_forecast2_scores(row['top3'])
-         and old.parse_utc(row['computed_utc']) < old.parse_utc(row['kickoff_utc']), 'INVALID_FORECAST2')
+         and valid_forecast2_scores(row['top3']) and old.parse_utc(row['observed_utc']) <= saved
+         and saved < min(old.parse_utc(row['kickoff_utc']), old.parse_utc(row['source_kickoff_utc'])),
+         'INVALID_FORECAST2')
     return row
 
 
@@ -251,32 +253,36 @@ def forecast2_fixtures(fixtures, at):
         yield fixture, day, kickoff, ident
 
 
-def capture_forecast2(state, top_scores, at=None):
+def capture_forecast2(state, forecasts, at=None):
     """Save a second prediction beside its exact R41 fixture without rewriting R41."""
     at = at or utcnow()
     if state.get('source_kind') != 'LIVE_CAPTURE':
         return 0
-    previews = {p.get('fixture_id'): p for p in state.get('model_predictions', []) if isinstance(p, dict)}
     ledgers = {}
     count = 0
     with LOCK:
         for fixture, day, kickoff, ident in forecast2_fixtures(state['fixtures'], at):
-            buffer = timedelta(hours=2) if fixture['calendar_kind'] == 'LOCAL_ASSUMPTION' else timedelta(0)
-            if kickoff - at <= buffer or forecast2_path(day, ident).is_file():
+            forecast = forecasts.get(fixture['candidate_key'])
+            if not forecast or forecast2_path(day, ident).is_file():
+                continue
+            scores = forecast.get('top3')
+            try:
+                observed = old.parse_utc(forecast['observed_utc'])
+                provider_kickoff = old.parse_utc(forecast['kickoff_utc'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not valid_forecast2_scores(scores) or abs(provider_kickoff - kickoff) > timedelta(minutes=20):
                 continue
             if day not in ledgers:
-                ledgers[day] = {row['fixture_id']: row for row in rows_for(day)}
-            original = ledgers[day].get(ident)
-            preview = previews.get(fixture['candidate_key'])
-            if (original is None or preview is None or preview.get('status') != 'PREVIEW_ONLY'
-                    or preview.get('qa_analysis_scope') or preview.get('prematch_forecast') is False):
+                ledgers[day] = {row['fixture_id'] for row in rows_for(day)}
+            if ident not in ledgers[day]:
                 continue
-            scores = top_scores(fixture, preview, original)
-            saved = utcnow()
-            if not valid_forecast2_scores(scores) or kickoff - saved <= buffer:
+            saved = utcnow().replace(microsecond=0)
+            if not observed <= saved < min(kickoff, provider_kickoff):
                 continue
             row = {'schema': FORECAST2_SCHEMA, 'fixture_id': ident, 'day_ict': day,
-                   'computed_utc': fmt(saved), 'kickoff_utc': fmt(kickoff), 'top3': scores}
+                   'computed_utc': fmt(saved), 'kickoff_utc': fmt(kickoff), 'top3': scores,
+                   'observed_utc': forecast['observed_utc'], 'source_kickoff_utc': forecast['kickoff_utc']}
             count += save_immutable(forecast2_path(day, ident), {'sha256': old.digest(row), 'row': row})
     return count
 
@@ -286,7 +292,10 @@ def forecast2_for_home(fixtures, at):
     for fixture, day, kickoff, ident in forecast2_fixtures(fixtures, at):
         row = read_forecast2(day, ident)
         if row and row['kickoff_utc'] == fmt(kickoff):
-            forecasts[fixture['candidate_key']] = {k: row[k] for k in ('top3', 'kickoff_utc', 'computed_utc')}
+            cutoff = min(kickoff, old.parse_utc(row['source_kickoff_utc']))
+            if at < cutoff:
+                forecasts[fixture['candidate_key']] = {'top3': row['top3'], 'kickoff_utc': fmt(cutoff),
+                                                       'computed_utc': row['computed_utc']}
     return forecasts
 
 

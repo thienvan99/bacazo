@@ -1,17 +1,20 @@
 """Generate score-only football forecasts from market data in the Pages build."""
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
-from itertools import accumulate
 import json
-from math import exp, isfinite, sqrt
+from math import isfinite
 import unicodedata
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 API = 'https://api.the-odds-api.com/v4/sports/'
+FOOTBALL_API = 'https://v3.football.api-sports.io/'
+FOOTBALL_ROUTES = {'en.1': 39, 'es.1': 140, 'uefa.cl': 2}
+ICT = timezone(timedelta(hours=7))
 WEEK = timedelta(days=7)
 CACHE_AGE = timedelta(days=3)
+CACHE_VERSION = 2
 ROUTES = {
     'ar.1': 'argentina_primera_division', 'at.1': 'austria_bundesliga', 'au.1': 'australia_aleague',
     'be.1': 'belgium_first_div', 'br.1': 'brazil_campeonato', 'br.2': 'brazil_serie_b',
@@ -39,7 +42,8 @@ TEAM_ALIASES = {
     'es.1': {'atletico madrid': 'atletico de madrid', 'athletic bilbao': 'athletic club',
              'real betis': 'real betis balompie', 'espanyol': 'rcd espanyol'},
     'fr.1': {'psg': 'paris saint germain', 'paris sg': 'paris saint germain',
-             'marseille': 'olympique de marseille', 'lyon': 'olympique lyonnais'},
+             'marseille': 'olympique de marseille', 'lyon': 'olympique lyonnais',
+             'rennes': 'stade rennais', 'stade rennais fc 1901': 'stade rennais'},
     'it.1': {'inter milan': 'inter', 'internazionale milano': 'inter', 'inter milano': 'inter',
              'milan': 'ac milan'},
 }
@@ -74,50 +78,68 @@ def utc_text(stamp):
 def shin(prices):
     if not all(type(p) in (int, float) and isfinite(p) and p > 1 for p in prices):
         return None
+    import numpy as np
+    from scipy.optimize import root_scalar
+
     raw = [1 / p for p in prices]
     total = sum(raw)
-    if total < 1 - 1e-10:
-        return None
-    if total <= 1:
-        return [p / total for p in raw]
 
     def adjusted(z):
-        # Rationalized form avoids cancellation when z approaches 1.
-        return [2 * q / (sqrt(z * z + 4 * (1 - z) * q) + z)
-                for p in raw if (q := p * p / total) > 0]
+        return [(np.sqrt(z ** 2 + 4 * (1 - z) * (p ** 2 / total)) - z) / (2 * (1 - z))
+                for p in raw]
 
-    lo, hi = 0.0, 1.0
-    for _ in range(48):
-        mid = (lo + hi) / 2
-        if sum(adjusted(mid)) > 1:
-            lo = mid
-        else:
-            hi = mid
-    return adjusted((lo + hi) / 2)
+    def objective(z):
+        return sum(adjusted(z)) - 1
+
+    if objective(0) * objective(0.99) > 0:
+        return None
+    solved = root_scalar(objective, bracket=[0.0, 0.99], method='brentq')
+    return adjusted(solved.root) if solved.converged else None
+
+
+def fit_goals(outcomes, totals, max_goals=12):
+    import numpy as np
+    from scipy.optimize import minimize
+    from scipy.stats import poisson
+
+    goals = np.arange(max_goals)
+    home_win, draw, away_win = outcomes
+    over, under = totals
+
+    def matrix(home, away):
+        return np.outer(poisson.pmf(goals, home), poisson.pmf(goals, away))
+
+    def loss(rates):
+        home, away = rates
+        if home <= 0.01 or away <= 0.01:
+            return 1e6
+        probabilities = matrix(home, away)
+        p_home = np.sum(np.tril(probabilities, -1))
+        p_draw = np.sum(np.diag(probabilities))
+        p_away = np.sum(np.triu(probabilities, 1))
+        p_under = sum(probabilities[h, a] for h, a in ((0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2)))
+        loss_outcomes = (p_home - home_win) ** 2 + (p_draw - draw) ** 2 + (p_away - away_win) ** 2
+        loss_totals = ((1 - p_under) - over) ** 2 + (p_under - under) ** 2
+        return loss_outcomes + loss_totals
+
+    fit = minimize(loss, [1.5, 1.2], method='Nelder-Mead', options={'xatol': 1e-6, 'fatol': 1e-8})
+    if not fit.success or not isfinite(fit.fun) or not all(rate > 0.01 for rate in fit.x):
+        return None
+    return float(fit.x[0]), float(fit.x[1]), float(fit.fun)
 
 
 def fit_scores(outcomes, totals):
-    from scipy.optimize import minimize
-    from bacazo_scoreline.engine import _poisson_distribution, score_matrix
+    from itertools import product
+    from scipy.stats import poisson
 
-    def loss(rates):
-        home, away = map(float, rates)
-        hp = _poisson_distribution(home, 5e-12)
-        ap = _poisson_distribution(away, 5e-12)
-        cdf = tuple(accumulate(ap))
-        mass = sum(hp) * cdf[-1]
-        p_home = sum(p * cdf[min(g - 1, len(cdf) - 1)] for g, p in enumerate(hp) if g) / mass
-        p_draw = sum(h * a for h, a in zip(hp, ap)) / mass
-        total = home + away
-        p_under = exp(-total) * (1 + total + total * total / 2)
-        fitted = (p_home, p_draw, 1 - p_home - p_draw, 1 - p_under, p_under)
-        return sum((pred - target) ** 2 for pred, target in zip(fitted, (*outcomes, *totals), strict=True))
-
-    fit = minimize(loss, (1.5, 1.2), method='L-BFGS-B', bounds=[(0.08, 8.0)] * 2)
-    if not fit.success or not isfinite(fit.fun):
+    fitted = fit_goals(outcomes, totals)
+    if fitted is None:
         return None
-    matrix, _ = score_matrix(*map(float, fit.x), 0.0)
-    return [[home, away] for _, home, away in sorted(matrix, key=lambda row: (-row[0], row[1], row[2]))[:3]]
+    goals = range(12)
+    home = poisson.pmf(goals, fitted[0])
+    away = poisson.pmf(goals, fitted[1])
+    ranked = sorted(product(goals, repeat=2), key=lambda score: -home[score[0]] * away[score[1]])
+    return [list(score) for score in ranked[:3]]
 
 
 def event_scores(event, observed):
@@ -159,6 +181,115 @@ def request_data(path, key, **query):
     return data, remaining
 
 
+def football_request(path, key, **query):
+    url = FOOTBALL_API + path + '?' + urlencode(query)
+    with urlopen(Request(url, headers={'x-apisports-key': key}), timeout=10) as response:
+        raw = response.read(4_000_001)
+    if len(raw) > 4_000_000:
+        raise ValueError('API-Football response is too large')
+    data = json.loads(raw)
+    if data.get('errors') or not isinstance(data.get('response'), list):
+        raise ValueError('API-Football did not return a usable response')
+    return data
+
+
+def football_scores(item, observed):
+    updated = parse_time(item['update'])
+    if not observed - timedelta(days=1) <= updated <= observed:
+        return None
+    priority = {'pinnacle': 0, 'bet365': 1}
+    for book in sorted(item.get('bookmakers', []), key=lambda b: priority.get(b['name'].casefold(), 2)):
+        markets = {}
+        for bet in book.get('bets', []):
+            labels = {1: ('Home', 'Draw', 'Away'), 5: ('Over 2.5', 'Under 2.5')}.get(bet['id'])
+            if labels is None:
+                continue
+            values = [v for v in bet['values'] if v['value'] in labels]
+            if len(values) != len(labels) or {v['value'] for v in values} != set(labels):
+                continue
+            try:
+                prices = {v['value']: float(v['odd']) for v in values}
+            except (TypeError, ValueError):
+                continue
+            markets[bet['id']] = shin([prices[label] for label in labels])
+        if markets.get(1) and markets.get(5):
+            scores = fit_scores(markets[1], markets[5])
+            if scores:
+                return scores
+    return None
+
+
+def with_fixture_reference(fixture, kickoff, observed, top3):
+    return {'top3': top3, 'observed_utc': utc_text(observed), 'kickoff_utc': utc_text(kickoff),
+            'fixture_date': fixture['date'], 'fixture_clock': fixture.get('calendar_kickoff_utc')}
+
+
+def fixture_kickoff(fixture):
+    if fixture.get('calendar_kickoff_utc'):
+        return parse_time(fixture['calendar_kickoff_utc'])
+    day, time = fixture.get('calendar_date_ict'), fixture.get('calendar_time_ict')
+    if day and time:
+        return datetime.fromisoformat(day + 'T' + time).replace(tzinfo=ICT).astimezone(timezone.utc)
+    return datetime.fromisoformat(fixture['date']).replace(tzinfo=timezone.utc)
+
+
+def football_fallback(index, key, scores, attempts, now):
+    today = now.date().isoformat()
+    jobs = defaultdict(set)
+    for code in index.keys() & FOOTBALL_ROUTES.keys():
+        for group in index[code].values():
+            for fixture in group:
+                ident = fixture['candidate_key']
+                day = fixture_kickoff(fixture).date().isoformat()
+                if ident not in scores and today <= day <= (now + timedelta(days=3)).date().isoformat():
+                    jobs[(day, code, fixture['season'][:4])].add(ident)
+    limit = max(0, 3 - len(attempts))
+    available = [job for job in sorted(jobs) if ':'.join(job) not in attempts]
+    for day, code, season in available[:limit]:
+        job = (day, code, season)
+        attempts[':'.join(job)] = today
+        league = FOOTBALL_ROUTES[code]
+        filters = {'date': day, 'league': league, 'season': int(season), 'timezone': 'UTC'}
+        try:
+            listings = football_request('fixtures', key, status='NS', **filters)['response']
+            linked = {}
+            fixture_counts = Counter()
+            for item in listings:
+                meta = item['fixture']
+                event = {'home_team': item['teams']['home']['name'], 'away_team': item['teams']['away']['name'],
+                         'commence_time': meta['date']}
+                when = parse_time(meta['date'])
+                if item['league']['id'] != league or when <= now or meta['status']['short'] != 'NS':
+                    continue
+                fixture = match_fixture(event, code, index[code])
+                if fixture and fixture['candidate_key'] in jobs[job]:
+                    linked[meta['id']] = fixture, when
+                    fixture_counts[fixture['candidate_key']] += 1
+            linked = {remote: (fixture, when) for remote, (fixture, when) in linked.items()
+                      if fixture_counts[fixture['candidate_key']] == 1}
+            if not linked:
+                continue
+            page = 1
+            while page <= 3 and linked:
+                odds = football_request('odds', key, page=page, **filters)
+                observed = datetime.now(timezone.utc)
+                for item in odds['response']:
+                    fitted = linked.pop(item['fixture']['id'], None)
+                    if fitted is None:
+                        continue
+                    fixture, kickoff = fitted
+                    if not observed < kickoff or parse_time(item['fixture']['date']) != kickoff:
+                        continue
+                    top3 = football_scores(item, observed)
+                    if top3:
+                        scores[fixture['candidate_key']] = with_fixture_reference(fixture, kickoff, observed, top3)
+                if page >= odds['paging']['total']:
+                    break
+                page += 1
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, ArithmeticError) as exc:
+            print('API-Football:', code, type(exc).__name__, getattr(exc, 'code', ''), flush=True)
+
+
 def fixture_index(fixtures, now):
     index = defaultdict(lambda: defaultdict(list))
     for fixture in fixtures:
@@ -196,14 +327,14 @@ def load_cache(path):
     if path and path.is_file():
         try:
             value = json.loads(path.read_text(encoding='utf-8'))
-            if value.get('version') == 1:
+            if value.get('version') == CACHE_VERSION:
                 return value
         except (OSError, ValueError, AttributeError):
             pass
-    return {'version': 1, 'attempts': {}, 'scores': {}}
+    return {'version': CACHE_VERSION, 'attempts': {}, 'scores': {}}
 
 
-def refresh(fixtures, key, path, now):
+def refresh(fixtures, key, path, now, *, football_key=None):
     index = fixture_index(fixtures, now)
     data = load_cache(path)
     attempts, scores = data['attempts'], data['scores']
@@ -215,9 +346,14 @@ def refresh(fixtures, key, path, now):
               and row['fixture_clock'] == ids[ident].get('calendar_kickoff_utc')}
     data['scores'] = scores
 
-    if key:
+    if key or football_key:
         try:
             import scipy.optimize  # Keep the regular Pages build usable if trial dependencies fail.
+        except ImportError:
+            print('Score model unavailable: SciPy', flush=True)
+            key = football_key = None
+    if key:
+        try:
             sports, remaining = request_data('', key)
             active = {s['key'] for s in sports if s.get('active') is True}
         except (ImportError, OSError, ValueError, KeyError, TypeError) as exc:
@@ -225,11 +361,11 @@ def refresh(fixtures, key, path, now):
             active, remaining = set(), 0
         today = now.date().isoformat()
         already = sum(day == today for day in attempts.values())
-        bootstrap = not attempts and remaining >= 450
-        limit = len(ROUTES) if bootstrap else max(0, 6 - already)
+        limit = max(0, 6 - already)
         available = sorted((league for league in index if 'soccer_' + ROUTES[league] in active
                             and attempts.get(league) != today),
-                           key=lambda c: (attempts.get(c, ''), min(f['date'] for rows in index[c].values() for f in rows)))
+                           key=lambda c: (min(fixture_kickoff(f) for rows in index[c].values() for f in rows),
+                                          attempts.get(c, '')))
         for league in available[:limit]:
             if remaining < 2:
                 break
@@ -271,9 +407,13 @@ def refresh(fixtures, key, path, now):
                 except (AttributeError, KeyError, TypeError, ValueError, ArithmeticError):
                     continue
                 if top:
-                    scores[ident] = {'top3': top, 'observed_utc': utc_text(observed),
-                                     'kickoff_utc': utc_text(kickoff), 'fixture_date': fixture['date'],
-                                     'fixture_clock': fixture.get('calendar_kickoff_utc')}
+                    scores[ident] = with_fixture_reference(fixture, kickoff, observed, top)
+
+    if football_key:
+        today = now.date().isoformat()
+        football_attempts = {job: stamp for job, stamp in data.get('football_attempts', {}).items() if stamp == today}
+        football_fallback(index, football_key, scores, football_attempts, now)
+        data['football_attempts'] = football_attempts
 
     if path:
         path.parent.mkdir(parents=True, exist_ok=True)

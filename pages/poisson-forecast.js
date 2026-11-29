@@ -4,7 +4,7 @@ window.bacazoPoissonForecast = (panel, fixture, result, element) => {
   const heading = element('h2', 'Dự báo tỷ số thứ hai', panel);
   heading.id = 'poisson-forecast-heading';
   panel.setAttribute('aria-labelledby', heading.id);
-  element('p', 'Poisson độc lập từ lịch sử bàn thắng', panel, 'poisson-forecast-meta');
+  element('p', 'Poisson–Shin từ dữ liệu trước trận', panel, 'poisson-forecast-meta');
 
   if (!fixture) {
     element('p', 'Chọn một trận để xem dự báo.', panel, 'muted');

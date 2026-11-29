@@ -110,22 +110,14 @@ def read_live(review, history_cache=None, *, trial=False):
     return state
 
 
-def capture_forecast2(review, state, trial_predict):
-    from bacazo_scoreline.engine import score_matrix
+def capture_forecast2(review, state, cache_path):
+    from market_scores import refresh
 
-    def top_scores(fixture, preview, original):
-        fitted = original.get('model_trial')
-        if fitted is None and trial_predict is not None:
-            fitted = trial_predict(fixture, preview)
-        rates = (fitted or original).get('expected_goals', {})
-        try:
-            matrix, _ = score_matrix(rates['home'], rates['away'], rho=0)
-        except (KeyError, TypeError, ValueError, ArithmeticError):
-            return None
-        ranked = sorted(matrix, key=lambda item: (-item[0], item[1], item[2]))
-        return [[home, away] for _, home, away in ranked[:3]]
-
-    return review.daily.capture_forecast2(state, top_scores)
+    now = datetime.now(timezone.utc)
+    fixtures = [fixture for fixture, _, _, _ in review.daily.forecast2_fixtures(state['fixtures'], now)]
+    forecasts = refresh(fixtures, os.environ.get('BACAZO_MARKET_KEY'), cache_path, now,
+                        football_key=os.environ.get('BACAZO_API_FOOTBALL_KEY'))
+    return review.daily.capture_forecast2(state, forecasts)
 
 
 def write_home(output, state, now):
@@ -373,6 +365,7 @@ def main():
     parser.add_argument('--previous-home-url')
     parser.add_argument('--history-cache', type=Path)
     parser.add_argument('--trial-model', action='store_true')
+    parser.add_argument('--market-cache', type=Path)
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -401,7 +394,9 @@ def main():
             else:
                 trial_predict = state.pop('_model_trial_predict', None)
                 print('Review capture:', review.daily.capture(state, trial_predict=trial_predict), flush=True)
-                print('Second score predictions saved:', capture_forecast2(review, state, trial_predict), flush=True)
+                if args.market_cache is not None:
+                    print('Second score predictions saved:', capture_forecast2(review, state, args.market_cache),
+                          flush=True)
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
             review.daily._COLLECT_TURN = int(now.timestamp() // 3600)
