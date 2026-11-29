@@ -10,6 +10,20 @@ const metric=(x,n)=>n?`${x}/${n} (${pct(x,n)})`:'Chưa có mẫu';
 function summary(t){const stats=[['Số trận có dự báo lưu',t.locked],['Có dự báo',t.with_prediction],['Đã đối chiếu',t.scored],['Chờ / thiếu dữ liệu',t.pending+t.no_prediction]];$('summary').replaceChildren(...stats.map(([label,value])=>{const s=element('div','','dr-stat');s.append(element('span',label),element('strong',value));return s;}));$('metrics').replaceChildren(...[['Đúng 1X2',t.correct_1x2],['Đúng Top 1',t.top1],['Đúng Top 3',t.top3]].map(([label,value])=>{const m=element('div','','dr-metric'),p=element('progress');p.max=t.scored||1;p.value=t.scored?value:0;p.setAttribute('aria-label',label);m.append(element('span',label),element('strong',pct(value,t.scored)),element('small',`${value}/${t.scored} trận`),p);return m;}));$('extra-metrics').textContent=`Loại: ${t.excluded} · Thiếu dự báo: ${t.no_prediction} · Đúng Top 2: ${metric(t.top2,t.scored)} · Brier: ${t.brier?.toFixed(4)??'—'} · Log Loss: ${t.log_loss?.toFixed(4)??'—'}`;}
 // UTC/offset -> Vietnam date and clock, independent of PC timezone.
 function timeLabel(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.test(s)||s.endsWith('-00:00'))return 'Chưa có giờ đấu xác minh';const d=new Date(s);if(!Number.isFinite(d.getTime()))return 'Chưa có giờ đấu xác minh';const v=new Date(d.getTime()+7*3600000).toISOString();return v.slice(0,10)+' · '+v.slice(11,16);}
+function modelScoreline(name,scores){
+  const box=element('div','','dr-scoreline-model');
+  box.append(element('strong',name,'owner-scoreline-inline-label'));
+  if(!Array.isArray(scores)||!scores.length){
+    box.append(element('span','Chưa có bản lưu','owner-scoreline-inline-empty'));
+    return box;
+  }
+  scores.forEach((score,i)=>{
+    const chip=element('span','','owner-scoreline-inline-chip'+(i===0?' owner-scoreline-inline-top':''));
+    chip.append(element('small','KB '+(i+1)),element('strong',score.replace(/\s*[-–]\s*/g,' – ')));
+    box.append(chip);
+  });
+  return box;
+}
 function matchTable(rows){
   const wrap=element('div','','dr-forecast-scroll');
   const t=element('table','','simple-table owner-fixtures dr-forecast-table');
@@ -37,9 +51,8 @@ function matchTable(rows){
     const verdict=actual&&typeof x.correct_1x2==='boolean'?' – '+(x.correct_1x2?'Đúng':'Sai'):'';
     tr.append(element('td',outcome+verdict,'dr-result-cell '+(verdict?(x.correct_1x2?'dr-good':'dr-bad'):'')));
     const sr=body.insertRow();sr.className='owner-scoreline-row';const sc=sr.insertCell();sc.colSpan=6;
-    const line=element('div','','owner-scoreline-inline');line.append(element('span','Dự báo tỷ số:','owner-scoreline-inline-label'));
-    const scores=Array.isArray(x.prediction_top3)?x.prediction_top3:[];
-    if(scores.length){scores.forEach((score,i)=>{const chip=element('span','','owner-scoreline-inline-chip'+(i===0?' owner-scoreline-inline-top':''));chip.append(element('small','KB '+(i+1)),element('strong',score.replace(/\s*[-–]\s*/g,' – ')));line.append(chip);});}else line.append(element('span','Chưa có dự báo','owner-scoreline-inline-empty'));
+    const line=element('div','','dr-scoreline-models');
+    line.append(modelScoreline('R41',x.prediction_top3),modelScoreline('DựBáo2',x.prediction2_top3));
     sc.append(line);const ac=sr.insertCell();ac.className='dr-result-cell';ac.append(element('strong',actual?actual.join(' – '):'—','dr-real-score'));
     const sources=reviewed&&Array.isArray(x.result_sources)?x.result_sources:[];
     if(sources.length)ac.append(element('small',sources.join(' + ')+(x.result_verification==='ESPN_FINAL90_SDB_NOT_FOUND_QA'?' · 1 nguồn QA':''),'dr-result-source'));

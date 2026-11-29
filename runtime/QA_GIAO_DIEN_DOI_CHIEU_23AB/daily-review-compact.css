@@ -11,6 +11,9 @@
 .dr-forecast-table th:last-child,.dr-forecast-table .dr-result-cell{border-left:2px solid #dfe7ef;background:#fff;text-align:left;min-width:165px;white-space:normal;font-weight:650}
 .dr-forecast-table .owner-scoreline-row td{background:#f7fafc}
 .dr-forecast-table .owner-scoreline-row .dr-result-cell{background:#fff}
+.dr-scoreline-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dr-scoreline-model{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;padding:4px 7px;border:1px solid #dfe7ef;border-radius:6px}
+.dr-scoreline-model .owner-scoreline-inline-label{margin-right:4px;color:#25425c;font-weight:700}
 .dr-real-score{font-size:15px;font-variant-numeric:tabular-nums;color:#17202b}
 .dr-result-source{display:block;font-size:10px;font-weight:400;color:#667589;margin-top:3px}
 @media(max-width:700px){.dr-main{padding:12px 8px}.dr-forecast-table{min-width:760px}}

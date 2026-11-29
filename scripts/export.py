@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -28,7 +29,7 @@ PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_sco
                      'prematch_forecast qa_analysis_scope').split()
 ROW_FIELDS = ('period_id league home away kickoff_utc status reason score90 rank correct_1x2 has_prediction '
               'quality warning_codes prediction_1x2 prediction_probabilities prediction_top3 '
-              'result_sources result_verification').split()
+              'prediction2_top3 result_sources result_verification').split()
 
 
 class LiveCaptureUnavailable(RuntimeError):
@@ -217,7 +218,6 @@ def write_templates(output, review):
         if path.suffix in ('.js', '.css'):
             shutil.copyfile(path, output / 'assets' / path.name)
     shutil.copyfile(ROOT / 'pages' / 'model-evaluation.json', output / 'data' / 'model-evaluation.json')
-    shutil.copyfile(review.REVIEW_CSS, output / 'assets' / 'daily-review-compact.css')
 
     html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
         ('href="/daily-review" hidden', 'href="./daily-review/"'),
@@ -338,7 +338,6 @@ def write_templates(output, review):
         ('PC · OWNER LIVE', 'GITHUB PAGES · AUTO'),
         ('Thống kê đối chiếu cục bộ', 'Thống kê đối chiếu'),
     ))
-    (output / 'daily-review' / 'index.html').write_text(html, encoding='utf-8')
     js = review.review_js().decode('utf-8')
     js = text_with_changes(js, (
         ("const r=await fetch('/api/daily-review?'+q,{headers:{'X-Bacazo-Token':t},cache:'no-store'});if(!r.ok)throw Error('READ_FAILED');return r.json();",
@@ -348,7 +347,16 @@ def write_templates(output, review):
         ('Không thể đọc DAILY REVIEW: kiểm tra quyền Owner, kho SQLite và tình trạng WebApp.',
          'Không thể tải dữ liệu Đối chiếu. Anh thử tải lại trang.'),
     ))
-    (output / 'assets' / 'daily-review.js').write_text(js, encoding='utf-8')
+    # Publish immutable URLs so a previously opened review cannot mix JS and CSS versions.
+    review_assets = {'daily-review.js': js.encode('utf-8'),
+                     'daily-review-compact.css': review.REVIEW_CSS.read_bytes()}
+    for name, content in review_assets.items():
+        original = Path(name)
+        (assets / name).write_bytes(content)
+        versioned = f'{original.stem}-{sha256(content).hexdigest()[:12]}{original.suffix}'
+        (assets / versioned).write_bytes(content)
+        html = text_with_changes(html, ((f'../assets/{name}', f'../assets/{versioned}'),))
+    (output / 'daily-review' / 'index.html').write_text(html, encoding='utf-8')
 
 
 def main():
