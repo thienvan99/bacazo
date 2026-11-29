@@ -72,6 +72,7 @@ _RESULT_NAMES = {
         ('1. FC Köln', 'FC Cologne'), ('SV 07 Elversberg', 'SV Elversberg'),
         ('1. FSV Mainz 05', 'Mainz'), ('FC Schalke 04', 'Schalke 04'),
         ('Hamburger SV', 'Hamburg SV'), ('FC Bayern München', 'Bayern Munich'),
+        ('TSG 1899 Hoffenheim', 'TSG Hoffenheim', 'Hoffenheim'), ('FC Augsburg', 'Augsburg'),
     ),
     'de.2': (
         ('FC St. Pauli', 'St. Pauli'), ('1. FC Kaiserslautern', 'Kaiserslautern'),
@@ -83,6 +84,7 @@ _RESULT_NAMES = {
         ('OGC Nice', 'Nice'), ('ES Troyes AC', 'Troyes'),
         ('Paris Saint-Germain FC', 'Paris Saint-Germain'), ('FC Lorient', 'Lorient'),
         ('RC Strasbourg Alsace', 'Strasbourg'),
+        ('Toulouse FC', 'Toulouse'), ('Stade Rennais FC 1901', 'Stade Rennais FC', 'Stade Rennais', 'Rennes'),
     ),
     'nl.1': (('Excelsior Rotterdam', 'Excelsior'), ('PSV', 'PSV Eindhoven')),
     'pt.1': (
