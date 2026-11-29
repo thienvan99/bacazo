@@ -1,0 +1,31 @@
+{
+  "away": "Tottenham Hotspur FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:d3477956a3d31dc0e6183ce0dac785d48fd32bcdc3ad53afb52f7af13765e32a",
+  "home": "Sunderland AFC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-11-29T19:14:17Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879224",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "120",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-11-29T14:05:00Z"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "Cremonese",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:dc59994ba8b6c04a4f5303d0dd78c043e72da9d010ff5306df3e3ee43a52b631",
+  "home": "Sampdoria",
+  "kickoff_utc": "2026-11-29T16:15:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-11-29T19:14:17Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899521",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261129"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

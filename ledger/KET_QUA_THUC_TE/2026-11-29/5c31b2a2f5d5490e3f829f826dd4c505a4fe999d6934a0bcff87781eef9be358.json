@@ -1,0 +1,30 @@
+{
+  "away": "FC Augsburg",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:5c31b2a2f5d5490e3f829f826dd4c505a4fe999d6934a0bcff87781eef9be358",
+  "home": "TSG 1899 Hoffenheim",
+  "kickoff_utc": "2026-11-29T16:30:00Z",
+  "league_code": "de",
+  "league_name": "Bundesliga",
+  "observed_utc": "2026-11-29T19:14:17Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    4
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401884725",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "2508824",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4331"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

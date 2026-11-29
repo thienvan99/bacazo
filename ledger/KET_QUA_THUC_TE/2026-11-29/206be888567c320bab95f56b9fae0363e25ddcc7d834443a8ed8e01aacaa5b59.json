@@ -1,0 +1,30 @@
+{
+  "away": "Stade Rennais FC 1901",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:206be888567c320bab95f56b9fae0363e25ddcc7d834443a8ed8e01aacaa5b59",
+  "home": "Toulouse FC",
+  "kickoff_utc": "2026-11-29T16:15:00Z",
+  "league_code": "fr",
+  "league_name": "Ligue 1",
+  "observed_utc": "2026-11-29T19:14:17Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401876386",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "2489565",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4334"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "Anderlecht",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:9d6704d135f865de94d2212ae5567ef8f275f5f22b03d5772db90e12ba2635a8",
+  "home": "Antwerp",
+  "kickoff_utc": "2026-11-29T15:00:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-11-29T19:14:17Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878928",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261129"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
