@@ -215,17 +215,11 @@ def write_templates(output, review):
     shutil.copyfile(review.REVIEW_CSS, output / 'assets' / 'daily-review-compact.css')
 
     html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
-        ('<script src="assets/app.js" defer></script>',
-         '<link rel="stylesheet" href="assets/score-analysis.css">\n'
-         '  <link rel="stylesheet" href="assets/forecast-column.css">\n'
-         '  <script src="assets/goal-margin.js" defer></script>\n'
-         '  <script src="assets/poisson-forecast.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
         ('href="/daily-review" hidden', 'href="./daily-review/"'),
         ('BACAZO V1 | Ứng viên ngoại tuyến', 'BACAZO V1 | Dự báo bóng đá'),
         ('PC · TEST_ONLY', 'GITHUB PAGES'),
         ('BACAZO V1 – Bản công thức sạch, chưa nạp trận đấu.', 'BACAZO V1 – Dự báo và đối chiếu bóng đá.'),
     ))
-    (output / 'index.html').write_text(html, encoding='utf-8')
     app = text_with_changes((src / 'app.js').read_text(encoding='utf-8'), (
         ("request('/api/state')", "request(new URL('data/state.json',location.href))"),
         ("route==='ket-qua'?'#ket-qua':'/'", "route==='ket-qua'?'#ket-qua':location.pathname"),
@@ -254,12 +248,15 @@ def write_templates(output, review):
          "e('summary','Phong độ 5 trận gần nhất',formDetails);"
          "const form=e('section',null,formDetails,'owner-form');"),
         ("right=e('div',null,grid);",
-         "comparison=e('section',null,grid,'panel poisson-forecast'),right=e('div',null,grid,'owner-match-detail');"),
+         "comparison=e('section',null,grid,'panel poisson-forecast'),right=e('div',null,grid,'owner-match-detail');\n"
+         " const renderPoisson=window.bacazoPoissonForecast;\n"
+         " comparison.hidden=typeof renderPoisson!=='function';\n"
+         " grid.classList.toggle('has-poisson-forecast',!comparison.hidden);"),
         ("  const body=e('tbody',null,t);\n  for(const f of rows){",
          "  const body=e('tbody',null,t),rowViews=new Map();\n"
          "  let activeRow=selected;\n"
          "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
-         "window.bacazoPoissonForecast?.(comparison,fixture,fixture?lookup(fixture):null,e);"
+         "if(!comparison.hidden)renderPoisson(comparison,fixture,fixture?lookup(fixture):null,e);"
          "ownerHistoryDetail(right,fixture,ictDay());};\n"
          "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
          "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
@@ -307,7 +304,23 @@ def write_templates(output, review):
          "e('p','Độ phủ lịch thực nhận: '+feeds.available+'/'+feeds.configured+' giải đã cấu hình.',panel);"),
         ("},5000);", "},300000);"),
     ))
-    (output / 'assets' / 'app.js').write_text(app, encoding='utf-8')
+    # Keep the original asset URLs for already cached pages. The current home
+    # ships its scripts and styles together so a browser cannot mix UI revisions.
+    assets = output / 'assets'
+    (assets / 'app.js').write_text(app, encoding='utf-8')
+    styles = '\n'.join((assets / name).read_text(encoding='utf-8')
+                       for name in ('styles.css', 'score-analysis.css', 'forecast-column.css'))
+    scripts = '\n;\n'.join((assets / name).read_text(encoding='utf-8')
+                           for name in ('goal-margin.js', 'poisson-forecast.js', 'app.js'))
+    if '</style' in styles.casefold() or '</script' in scripts.casefold():
+        raise ValueError('Homepage asset contains an HTML closing tag')
+    html = text_with_changes(html, (
+        ('<link rel="stylesheet" href="assets/styles.css">', f'<style>\n{styles}\n</style>'),
+        ('  <script src="assets/app.js" defer></script>\n', ''),
+        ('</body>', f'<script>\n{scripts}\n</script>\n</body>'),
+    ))
+    (output / 'index.html').write_text(html, encoding='utf-8')
+
     html = review.review_html().decode('utf-8')
     html = text_with_changes(html, (
         ('href="/assets/styles.css"', 'href="../assets/styles.css"'),

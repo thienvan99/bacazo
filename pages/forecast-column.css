@@ -1,11 +1,12 @@
-.owner-compact .owner-match-layout {
+.owner-compact .owner-match-layout.has-poisson-forecast {
   grid-template-columns: minmax(0, 1.55fr) minmax(188px, 14%) minmax(0, 1fr);
   grid-template-areas: "matches forecast detail";
 }
 
-.owner-match-layout > .owner-match-list { grid-area: matches; min-width: 0; }
-.owner-match-layout > .poisson-forecast { grid-area: forecast; min-width: 0; }
-.owner-match-layout > .owner-match-detail { grid-area: detail; min-width: 0; }
+.has-poisson-forecast > .owner-match-list { grid-area: matches; min-width: 0; }
+.has-poisson-forecast > .poisson-forecast { grid-area: forecast; min-width: 0; }
+.has-poisson-forecast > .owner-match-detail { grid-area: detail; min-width: 0; }
+.poisson-forecast[hidden] { display: none; }
 .poisson-forecast {
   background: #f6faf8;
   border-color: #d5e6de;
@@ -49,13 +50,13 @@
 .owner-match-detail .forecast-disclosure .score-analysis-layout { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 1260px) {
-  .owner-compact .owner-match-layout {
+  .owner-compact .owner-match-layout.has-poisson-forecast {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     grid-template-areas: "matches matches" "forecast detail";
   }
 }
 @media (max-width: 700px) {
-  .owner-compact .owner-match-layout {
+  .owner-compact .owner-match-layout.has-poisson-forecast {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "matches" "forecast" "detail";
   }
