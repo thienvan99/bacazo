@@ -1,0 +1,31 @@
+{
+  "away": "Aston Villa FC",
+  "day_ict": "2026-11-28",
+  "fixture_id": "r41:f3d4301bb8f75858a01db5124365a7cefc7f1407eb40afdd00d7ea6717d95889",
+  "home": "Ipswich Town FC",
+  "kickoff_utc": "2026-11-28T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-11-29T00:02:32Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878752",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2494116",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-11-28T17:30:00Z"
+}
