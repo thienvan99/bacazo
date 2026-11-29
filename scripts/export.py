@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 from urllib.request import urlopen
+from goal_margin import one_goal_win
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / 'runtime'
@@ -109,6 +110,9 @@ def write_home(output, state, now):
         if p.get('status') != 'PREVIEW_ONLY':
             continue
         public = select(p, PREDICTION_FIELDS)
+        margin = one_goal_win(p)
+        if margin is not None:
+            public['one_goal_win'] = margin
         warnings = (p.get('data_quality') or {}).get('warnings', [])
         public['data_quality'] = {'warnings': [select(w, ('message',)) for w in warnings]}
         home['model_predictions'].append(public)
@@ -131,9 +135,19 @@ def restore_published_home(output, url, reason):
     if (state.get('instance') != 'bacazo-github-pages' or not state.get('published_utc')
             or not state.get('fixtures') or not state.get('model_predictions')):
         raise ValueError('Published homepage snapshot is invalid')
+    updated = False
+    for prediction in state['model_predictions']:
+        if 'one_goal_win' not in prediction:
+            margin = one_goal_win(prediction)
+            if margin is not None:
+                prediction['one_goal_win'] = margin
+                updated = True
     target = output / 'data' / 'state.json'
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(raw)
+    if updated:
+        write_json(target, state)
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
     print(f'{reason}. Keeping homepage from {state["published_utc"]} and updating review separately.', flush=True)
     return state
 
@@ -168,6 +182,8 @@ def write_templates(output, review):
     shutil.copyfile(review.REVIEW_CSS, output / 'assets' / 'daily-review-compact.css')
 
     html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
+        ('<script src="assets/app.js" defer></script>',
+         '<script src="assets/goal-margin.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
         ('href="/daily-review" hidden', 'href="./daily-review/"'),
         ('BACAZO V1 | Ứng viên ngoại tuyến', 'BACAZO V1 | Dự báo bóng đá'),
         ('PC · TEST_ONLY', 'GITHUB PAGES'),
@@ -179,6 +195,8 @@ def write_templates(output, review):
         ("route==='ket-qua'?'#ket-qua':'/'", "route==='ket-qua'?'#ket-qua':location.pathname"),
         ("textContent='PC · AUTO ONLINE'", "textContent='GITHUB PAGES · AUTO'"),
         ("Chưa kết nối backend cục bộ.", "Đang tải dữ liệu BACAZO…"),
+        ("  const warnings=prediction.data_quality?.warnings||[];",
+         "  window.bacazoGoalMargin?.(panel,prediction,e);\n  const warnings=prediction.data_quality?.warnings||[];"),
         ("},5000);", "},300000);"),
     ))
     (output / 'assets' / 'app.js').write_text(app, encoding='utf-8')
