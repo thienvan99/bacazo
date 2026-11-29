@@ -102,7 +102,7 @@ def aggregate_review(query, state=None, *, all_rows=False):
         for d in (daily.source_date(f),) if isinstance(d,str) and start<=d<=end
         and f.get('calendar_kind') not in ('INACTIVE','CONFLICT')}
     legacy={d for d in (DAY22,DAY24) if start<=d<=end}
-    known={p.name for p in daily.PRED.glob('20??-??-??') if p.is_dir() and start<=p.name<=end}
+    known={day for day in daily.review_days() if start<=day<=end}
     days_to_show=sorted(source_days|legacy|known|{end})
     include_all_rows=all_rows
     all_rows=[];periods=[];audit=[];leagues=set();storage=[]
@@ -145,6 +145,8 @@ def aggregate_review(query, state=None, *, all_rows=False):
                     continue
                 missing.extend(shared.missing_review_rows([r]));seen_keys.add(key)
         elif day!=DAY22 and (state or {}).get('source_kind')=='LIVE_CAPTURE':
+            seen_keys.update((p['league_name'],p['home'].casefold(),p['away'].casefold())
+                             for p in daily.rows_for(day))
             for f in source:
                 if daily.source_date(f)!=day or f.get('calendar_kind') in ('INACTIVE','CONFLICT'):continue
                 try:
@@ -169,7 +171,7 @@ def aggregate_review(query, state=None, *, all_rows=False):
         for r in candidates:leagues.add(r['league'])
         periods.append({'period_id':day,'status':'SUMMARY','locked_count':sum(r['has_prediction'] for r in candidates),
             'unknown_time_count':sum(r.get('kickoff_utc') is None for r in candidates),
-            'source_count':(2 if any(r['status']=='REVIEWED_FINAL_90' and (day==DAY22 or (day==DAY24 and any(v.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' for v in u.read_results()[1].values())) or (day not in (DAY22,DAY24) and any(v.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' for v in daily.rows_for(day,'result')))) for r in candidates) else 1 if any(r['status']=='REVIEWED_FINAL_90' for r in candidates) else 0)})
+            'source_count':whole['periods'][0]['source_count'] if any(r['status']=='REVIEWED_FINAL_90' for r in candidates) else 0})
         storage.append(day+': '+str(sum(r['status']=='REVIEWED_FINAL_90' for r in candidates))+'/'+
             str(sum(r['has_prediction'] for r in candidates))+' đã đối chiếu')
         # Keep original Brier / LogLoss for existing frozen day-specific statistics.
@@ -196,7 +198,7 @@ def aggregate_review(query, state=None, *, all_rows=False):
       'with_prediction':sum(bool(r['has_prediction']) for r in all_rows),
       'scored':sum(r['status']=='REVIEWED_FINAL_90' for r in all_rows),
       'excluded':sum(r['status']=='EXCLUDED' for r in all_rows),
-      'pending':sum(r['has_prediction'] and r['status']!='REVIEWED_FINAL_90' for r in all_rows),
+      'pending':sum(r['has_prediction'] and r['status'] not in ('REVIEWED_FINAL_90','EXCLUDED') for r in all_rows),
       'no_prediction':sum(not r['has_prediction'] for r in all_rows),
       'correct_1x2':sum(r['correct_1x2'] is True for r in all_rows),
       'top1':sum(r['rank']==1 for r in all_rows),

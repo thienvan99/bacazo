@@ -55,15 +55,17 @@ _CHAMPIONSHIP_ALIASES = {
 _RESULT_NAMES = {
     'en': (
         ('Arsenal FC', 'Arsenal'), ('Aston Villa FC', 'Aston Villa'),
-        ('Brentford FC', 'Brentford'), ('Brighton & Hove Albion FC', 'Brighton & Hove Albion'),
+        ('Brentford FC', 'Brentford'), ('Brighton & Hove Albion FC', 'Brighton & Hove Albion', 'Brighton'),
         ('Chelsea FC', 'Chelsea'), ('Coventry City FC', 'Coventry City'),
         ('Crystal Palace FC', 'Crystal Palace'), ('Everton FC', 'Everton'),
         ('Fulham FC', 'Fulham'), ('Hull City AFC', 'Hull City'),
-        ('Ipswich Town FC', 'Ipswich Town'), ('Leeds United FC', 'Leeds United'),
-        ('Liverpool FC', 'Liverpool'), ('Manchester City FC', 'Manchester City'),
-        ('Manchester United FC', 'Manchester United'), ('Newcastle United FC', 'Newcastle United'),
-        ('Nottingham Forest FC', 'Nottingham Forest'), ('Sunderland AFC', 'Sunderland'),
-        ('Tottenham Hotspur FC', 'Tottenham Hotspur'),
+        ('AFC Bournemouth', 'Bournemouth'), ('Ipswich Town FC', 'Ipswich Town'),
+        ('Leeds United FC', 'Leeds United', 'Leeds'), ('Liverpool FC', 'Liverpool'),
+        ('Manchester City FC', 'Manchester City', 'Man City'),
+        ('Manchester United FC', 'Manchester United', 'Man Utd'),
+        ('Newcastle United FC', 'Newcastle United', 'Newcastle'),
+        ('Nottingham Forest FC', 'Nottingham Forest', "Nott'm Forest"), ('Sunderland AFC', 'Sunderland'),
+        ('Tottenham Hotspur FC', 'Tottenham Hotspur', 'Spurs'),
     ),
     'en.3': (('MK Dons', 'Milton Keynes Dons'),),
     'de': (
@@ -208,30 +210,26 @@ def read_results(day=DAY):
 
 
 def read_json_https(url,timeout=8,fetch=None):
-    require(url.startswith('https://site.api.espn.com/apis/site/v2/sports/soccer/') or url.startswith('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?'), 'UNAPPROVED_RESULTS_URL')
+    league_api='https://fantasy.premierleague.com/api/'
+    official=url in (league_api+'bootstrap-static/',league_api+'fixtures/')
+    require(official or url.startswith('https://site.api.espn.com/apis/site/v2/sports/soccer/') or url.startswith('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?'), 'UNAPPROVED_RESULTS_URL')
     if fetch: return fetch(url)
     req=urllib.request.Request(url,headers={'User-Agent':'BALL20-R41-QA/1.0','Accept':'application/json'})
     with urllib.request.urlopen(req,timeout=timeout) as reply:
         require(reply.status==200,'HTTP_NON_200')
-        raw=reply.read(2_000_001)
-        require(len(raw)<=2_000_000,'RESPONSE_TOO_LARGE')
+        limit=4_000_000 if official else 2_000_000
+        raw=reply.read(limit+1)
+        require(len(raw)<=limit,'RESPONSE_TOO_LARGE')
         return json.loads(raw)
 
 
-def guess_espn(p,event):
-    """Only an exact home/away alias match + UTC kickoff within 20min is accepted."""
+def espn_fixture(p,event):
+    """Identify the ordered teams and UTC kickoff independently of match status."""
     try:
         raw=str(event['date'])
         if not raw.endswith('Z'):return None
         date=datetime.fromisoformat(raw.replace('Z','+00:00'))
         if date.utcoffset()!=timedelta(0):return None
-        if abs((date-old.parse_utc(p['kickoff_utc'])).total_seconds())>1200:return None
-        st=event['status']['type']
-        if st.get('completed') is not True:return None
-        kind=str(st.get('name','')).upper()
-        if not (kind in ('STATUS_FINAL','STATUS_FULL_TIME','STATUS_FINAL_TIME') or kind.endswith('_FINAL')):return None
-        detail=(' '.join(str(st.get(x,'')) for x in ('description','shortDetail','detail'))).upper()
-        if any(x in detail for x in ('PENALT','EXTRA TIME','AFTER EXTRA','AET','SHOOTOUT')):return None
         comps=event['competitions']
         if len(comps)!=1:return None
         participants=comps[0]['competitors']
@@ -240,6 +238,23 @@ def guess_espn(p,event):
         if set(by_side)!={'home','away'}:return None
         def team(c):return c['team'].get('displayName') or c['team'].get('name')
         if not name_ok(team(by_side['home']),p['home'],p.get('league_code')) or not name_ok(team(by_side['away']),p['away'],p.get('league_code')):return None
+        return date,by_side
+    except (KeyError,IndexError,TypeError,ValueError,OverflowError):return None
+
+
+def guess_espn(p,event):
+    """Only an exact home/away alias match + UTC kickoff within 20min is accepted."""
+    try:
+        match=espn_fixture(p,event)
+        if match is None:return None
+        date,by_side=match
+        if abs((date-old.parse_utc(p['kickoff_utc'])).total_seconds())>1200:return None
+        st=event['status']['type']
+        if st.get('completed') is not True:return None
+        kind=str(st.get('name','')).upper()
+        if not (kind in ('STATUS_FINAL','STATUS_FULL_TIME','STATUS_FINAL_TIME') or kind.endswith('_FINAL')):return None
+        detail=(' '.join(str(st.get(x,'')) for x in ('description','shortDetail','detail'))).upper()
+        if any(x in detail for x in ('PENALT','EXTRA TIME','AFTER EXTRA','AET','SHOOTOUT')):return None
         score=[int(by_side[x]['score']) for x in ('home','away')]
         if any(str(score[i])!=str(by_side[k]['score']) or not 0<=score[i]<=100 for i,k in enumerate(('home','away'))):return None
         return score

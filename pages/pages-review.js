@@ -30,7 +30,7 @@
     const totals = {
       locked, with_prediction: locked, scored: verified.length,
       excluded: rows.filter(row => row.status === 'EXCLUDED').length,
-      pending: rows.filter(row => row.has_prediction && row.status !== 'REVIEWED_FINAL_90').length,
+      pending: rows.filter(row => row.has_prediction && !['REVIEWED_FINAL_90', 'EXCLUDED'].includes(row.status)).length,
       no_prediction: rows.length - locked,
       correct_1x2: rows.filter(row => row.correct_1x2 === true).length,
       top1: rows.filter(row => row.rank === 1).length,

@@ -24,12 +24,14 @@ def enrich(report, old, qa24, daily):
             predictions, actual=qa24.read_results(day)
             ps=predictions['rows'];rs=list(actual.values())
         else:
-            ps=daily.rows_for(day)
-            rs=daily.rows_for(day,'result')
-        # Legacy rows take precedence; include independent additional daily rows.
-        if day in ('2026-11-22','2026-11-24'):
-            ps=list(ps)+[p for p in daily.rows_for(day) if _key(p) not in {_key(v) for v in ps}]
-            rs=list(rs)+[r for r in daily.rows_for(day,'result') if _key(r) not in {_key(v) for v in rs}]
+            ps=[];rs=[]
+        # Legacy rows take precedence; include daily rows at their verified kickoff.
+        ps=list(ps);rs=list(rs)
+        forecast_keys={_key(p) for p in ps}
+        result_keys={_key(r) for r in rs}
+        for p,r in daily.review_evidence(day):
+            if _key(p) not in forecast_keys:ps.append(p)
+            if r and _key(r) not in result_keys:rs.append(r)
         for p in ps:
             k=_key(p)
             if k in forecast:raise ValueError('AMBIGUOUS_FORECAST_DISPLAY_MATCH')

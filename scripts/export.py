@@ -141,7 +141,7 @@ def restore_published_home(output, url, reason):
 def write_review(output, review, state, now):
     today = now.astimezone(VIETNAM).date()
     dates = {review.DAY22, review.DAY24, today.isoformat()}
-    dates.update(path.name for path in review.daily.PRED.glob('20??-??-??') if path.is_dir())
+    dates.update(review.daily.review_days())
     for fixture in state['fixtures']:
         day = review.daily.source_date(fixture)
         if day and (today - timedelta(days=59)).isoformat() <= day <= today.isoformat():
@@ -243,7 +243,7 @@ def main():
                 print('Review capture:', review.daily.capture(state), flush=True)
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
-            review.daily._COLLECT_TURN = 3 * int(now.timestamp() // 3600)
+            review.daily._COLLECT_TURN = int(now.timestamp() // 3600)
             result = review.daily.collect(at=now)
             print('Review collection:', {key: result[key] for key in ('new_results', 'attempted', 'pending')}, flush=True)
             if result['provider_errors']:

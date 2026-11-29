@@ -97,10 +97,14 @@ def rows_for(day,which='forecast'):
                 need(row['schema']=='BALL20V2_RESULT_ROW_V1','INVALID_RESULT_SCHEMA_VERSION')
                 need(row.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' and
                      len(row['source_refs'])==2 and
-                     {r['name'] for r in row['source_refs']}=={'ESPN','TheSportsDB'},'INVALID_PROVIDERS')
+                     {r['name'] for r in row['source_refs']} in (
+                         {'ESPN','TheSportsDB'},{'ESPN','Premier League'}),'INVALID_PROVIDERS')
             need(type(row['score90']) is list and len(row['score90'])==2 and
                  all(type(v) is int and 0<=v<=100 for v in row['score90']),'INVALID_FINAL_SCORE')
-            need(old.parse_utc(row['observed_utc'])>=old.parse_utc(row['kickoff_utc'])+timedelta(minutes=110),
+            booked=old.parse_utc(row['kickoff_utc'])
+            verified=old.parse_utc(row.get('verified_kickoff_utc',row['kickoff_utc']))
+            need(abs(verified-booked)<=timedelta(hours=36),'RESULT_KICKOFF_OUTSIDE_SEARCH_WINDOW')
+            need(old.parse_utc(row['observed_utc'])>=verified+timedelta(minutes=110),
                  'RESULT_OBSERVED_TOO_EARLY')
         acc.append(row)
     return acc
@@ -201,6 +205,47 @@ def _provider_matches(forecasts,fetch=None,at=None):
     return v.resolve(forecasts,u,ESPN,fetch=fetch,at=at or utcnow())
 
 
+def schedule_changes():
+    path=BASE/'LICH_KET_QUA.json'
+    return old.load(path) if path.is_file() else {}
+
+
+def review_days():
+    return {p.name for p in PRED.glob('20??-??-??') if p.is_dir()} | {
+        old.parse_utc(item['kickoff_utc']).astimezone(old.ICT).date().isoformat()
+        for item in schedule_changes().values()
+    }
+
+
+def review_evidence(day):
+    """Project forecasts to the verified schedule without moving their sealed files."""
+    changes=schedule_changes()
+    origins={day}
+    origins.update(item['original_day'] for item in changes.values()
+                   if old.parse_utc(item['kickoff_utc']).astimezone(old.ICT).date().isoformat()==day)
+    selected={}
+    for origin in sorted(origins):
+        forecasts=rows_for(origin)
+        results={r['fixture_id']:r for r in rows_for(origin,'result')}
+        need(set(results).issubset({p['fixture_id'] for p in forecasts}),'ORPHAN_RESULTS')
+        for p in forecasts:
+            r=results.get(p['fixture_id'])
+            change=changes.get(p['fixture_id'],{})
+            stamp=r.get('verified_kickoff_utc',r['kickoff_utc']) if r else change.get('kickoff_utc',p['kickoff_utc'])
+            kickoff=old.parse_utc(stamp)
+            if kickoff.astimezone(old.ICT).date().isoformat()!=day:
+                continue
+            before_kickoff=old.parse_utc(p['computed_utc'])<kickoff
+            projected=dict(p,day_ict=day,kickoff_utc=stamp,
+                           schedule_corrected=stamp!=p['kickoff_utc'],pre_match_valid=before_kickoff)
+            result=dict(r,day_ict=day,kickoff_utc=stamp) if r and before_kickoff else None
+            key=(p['league_name'],p['home'].casefold(),p['away'].casefold())
+            priority=(before_kickoff,result is not None,stamp==p['kickoff_utc'])
+            if key not in selected or priority>selected[key][0]:
+                selected[key]=(priority,projected,result)
+    return [(p,r) for _,p,r in selected.values()]
+
+
 def collect(days=None,fetch=None,at=None):
     """Round-robin catch-up: handles arbitrary dates without a fixed day or request burst."""
     global _COLLECT_TURN
@@ -211,6 +256,9 @@ def collect(days=None,fetch=None,at=None):
     # Batches within the same cycle share one successful reading per feed URL.
     fetch_cycle=cache(fetch or u.read_json_https)
     with LOCK:
+        from XAC_MINH_KET_QUA_23Z import corrected_kickoff
+        previous_changes=schedule_changes()
+        changes=previous_changes.copy()
         by_day={}
         for day in days:
             known={x['fixture_id'] for x in rows_for(day,'result')}
@@ -220,17 +268,36 @@ def collect(days=None,fetch=None,at=None):
                     by_day.setdefault(day,[]).append(p)
         pending_days=sorted(by_day)
         if not provided and pending_days:
-            # Consecutive 10-minute cycles eventually revisit every pending date.
-            index=_COLLECT_TURN%len(pending_days)
-            pending_days=(pending_days[index:]+pending_days[:index])[:3]
-            _COLLECT_TURN+=3
+            yesterday=(at.astimezone(old.ICT).date()-timedelta(days=1)).isoformat()
+            recent=[day for day in pending_days if day>=yesterday]
+            older=[day for day in pending_days if day<yesterday]
+            if older:
+                index=_COLLECT_TURN%len(older)
+                recent+=(older[index:]+older[:index])[:3-len(recent)]
+            pending_days=recent
+            _COLLECT_TURN+=1
         for day in pending_days:
             # A single date can have many leagues; process groups of at most
             # 15 games to bound request bursts, no arbitrary 24-Nov special case.
             for start in range(0,len(by_day[day]),15):
                 outstanding=by_day[day][start:start+15]
                 all_pending.extend(outstanding)
-                matched,errors=_provider_matches(outstanding,fetch=fetch_cycle,at=at)
+                effective=[]
+                for p in outstanding:
+                    ident=p['fixture_id']
+                    choice=changes.get(ident)
+                    if p.get('kickoff_status')=='REFERENCE_CLOCK_ONLY' and p['league_code'] in ESPN:
+                        correction=corrected_kickoff(p,u,ESPN[p['league_code']],fetch_cycle,choice)
+                        if correction:
+                            choice=dict(correction,original_day=day)
+                            changes[ident]=choice
+                    if choice is None:
+                        effective.append(p)
+                        continue
+                    kickoff=old.parse_utc(choice['kickoff_utc'])
+                    if old.parse_utc(p['computed_utc'])<kickoff:
+                        effective.append(dict(p,kickoff_utc=choice['kickoff_utc'],espn_event_id=choice['event_id']))
+                matched,errors=_provider_matches(effective,fetch=fetch_cycle,at=at)
                 all_errors.extend(errors)
                 for p in outstanding:
                     item=matched.get(p['fixture_id'])
@@ -242,34 +309,48 @@ def collect(days=None,fetch=None,at=None):
                         'status':'FINAL_90','score90':item['score90'],'observed_utc':fmt(at),
                         'verification':item['verification'],'source_refs':item['source_refs'],
                         **({'secondary_evidence':item['secondary_evidence']} if item.get('secondary_evidence') else {})}
+                    if ident in changes:
+                        result['verified_kickoff_utc']=changes[ident]['kickoff_utc']
                     path=rid_path(RESULT,current_day,ident)
                     if save_immutable(path,result):
                         save_immutable(record_hash_path(current_day,ident,'result'),
                             {'sha256':old.sha(path),'day_ict':current_day,'fixture_id':ident})
                         saved.append(ident)
+        if changes!=previous_changes:
+            pending=BASE/'LICH_KET_QUA.tmp'
+            pending.write_bytes(old.jbytes(changes))
+            pending.replace(BASE/'LICH_KET_QUA.json')
     return {'new_results':len(saved),'attempted':len(all_pending),
         'pending':len(all_pending)-len(saved),'provider_errors':all_errors}
 
 def report_rows(day):
-    predicts=rows_for(day);actual={x['fixture_id']:x for x in rows_for(day,'result')}
-    need(set(actual).issubset({p['fixture_id'] for p in predicts}),'ORPHAN_RESULTS')
     now=utcnow()
     rows=[]
-    for p in predicts:
-        result=actual.get(p['fixture_id'],{})
+    for p,result in review_evidence(day):
+        result=result or {}
         score=result.get('score90')
         probs=p['probabilities_1x2'];pick=max(probs,key=probs.get)
         actual_1=('home_win' if score[0]>score[1] else 'away_win' if score[0]<score[1] else 'draw') if score else None
         rank=next((i for i,x in enumerate(p['top_scores'],1) if score==[x['home_goals'],x['away_goals']]),0) if score else None
-        overdue=score is None and now>=old.parse_utc(p['kickoff_utc'])+timedelta(minutes=170)
+        status='WAIT_RESULT'
+        if not p['pre_match_valid']:
+            status='EXCLUDED'
+        elif score is not None:
+            status='REVIEWED_FINAL_90'
+        elif now>=old.parse_utc(p['kickoff_utc'])+timedelta(minutes=170):
+            status='WAIT_RESULT_VERIFICATION'
         reason=('Dự báo đã lưu: '+{'home_win':'1','draw':'X','away_win':'2'}[pick]
             +' · Top 3: '+', '.join(x['score'] for x in p['top_scores'])+' · '+p['kickoff_status'])
         if result.get('verification')=='ESPN_FINAL90_SDB_NOT_FOUND_QA':
             reason+=' · Kết quả ESPN nguồn đơn (QA, chưa nhập B6)'
-        if overdue:
+        if p['schedule_corrected']:
+            reason+=' · Giờ đấu cập nhật theo ESPN'
+        if status=='EXCLUDED':
+            reason+=' · Dự báo lưu sau giờ khai cuộc đã xác minh'
+        elif status=='WAIT_RESULT_VERIFICATION':
             reason+=' · Chưa xác minh được tỷ số theo lịch đã lưu'
         rows.append({'period_id':day,'league':p['league_name'],'home':p['home'],'away':p['away'],'kickoff_utc':p['kickoff_utc'],
-            'status':'REVIEWED_FINAL_90' if score else 'WAIT_RESULT_VERIFICATION' if overdue else 'WAIT_RESULT',
+            'status':status,
             'reason':reason,
             'score90':score,'rank':rank,'correct_1x2':(pick==actual_1) if score else None,'has_prediction':True,
             'quality':p['data_quality'].get('status','UNKNOWN'),
@@ -280,7 +361,8 @@ def report_rows(day):
 def build_summary(rows):
     scored=[r for r in rows if r['status']=='REVIEWED_FINAL_90'];n=len(scored)
     totals={'locked':sum(r['has_prediction'] for r in rows),'with_prediction':sum(r['has_prediction'] for r in rows),
-        'scored':n,'excluded':0,'pending':sum(r['has_prediction'] and r['status']!='REVIEWED_FINAL_90' for r in rows),
+        'scored':n,'excluded':sum(r['status']=='EXCLUDED' for r in rows),
+        'pending':sum(r['has_prediction'] and r['status'].startswith('WAIT_RESULT') for r in rows),
         'no_prediction':sum(not r['has_prediction'] for r in rows),
         'correct_1x2':sum(bool(r['correct_1x2']) for r in scored),
         'top1':sum(r['rank']==1 for r in scored),'top2':sum(0<(r['rank'] or 0)<=2 for r in scored),
@@ -299,7 +381,7 @@ def day_report(day):
     totals=build_summary(rows)
     for r in rows:r.pop('_prediction',None)
     return {'scope':'QA_DAILY_STATISTICS_23X','official':False,'periods':[{'period_id':day,'status':'SUMMARY',
-       'unknown_time_count':0,'source_count':(2 if any(x.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' for x in rows_for(day,'result')) else 1 if totals['scored'] else 0),'locked_count':totals['locked']}],
+       'unknown_time_count':0,'source_count':(2 if any(r and r.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' for _,r in review_evidence(day)) else 1 if totals['scored'] else 0),'locked_count':totals['locked']}],
        'totals':totals,'rows':rows,'row_count':len(rows),'page':1,'page_size':100,
        'audit_events':[],'storage':{'status':f'DU_BAO_DA_LUU/{day} + KET_QUA_THUC_TE/{day}',
        'last_error':None,'official':False},'leagues':sorted({r['league'] for r in rows})}
