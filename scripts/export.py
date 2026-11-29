@@ -22,14 +22,14 @@ HOME_FIELDS = ('scope owner_live_view online version source_kind automatic_updat
                'calendar_summary team_history history_seasons model_history_quality source_attribution '
                'source_attribution_url model_live_feed_count model_live_feed_configured_count '
                'model_live_feed_missing_count model_open_matchday_enabled model_live_feed_network_authorized '
-               'schedule_provider source_build_summary model_history_updates market_scores').split()
+               'schedule_provider source_build_summary model_history_updates forecast2').split()
 FIXTURE_FIELDS = ('candidate_key league home away date season calendar_kind calendar_kickoff_utc '
                   'calendar_date_ict calendar_time_ict calendar_zone calendar_note source_time_raw source_provider').split()
 PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_scores model '
                      'prematch_forecast qa_analysis_scope').split()
 ROW_FIELDS = ('period_id league home away kickoff_utc status reason score90 rank correct_1x2 has_prediction '
               'quality warning_codes prediction_1x2 prediction_probabilities prediction_top3 '
-              'prediction2_top3 result_sources result_verification').split()
+              'prediction2_top3 prediction2_saved_utc prediction2_rank result_sources result_verification').split()
 
 
 class LiveCaptureUnavailable(RuntimeError):
@@ -76,7 +76,7 @@ def assemble_history():
         pending.unlink(missing_ok=True)
 
 
-def read_live(review, history_cache=None, *, trial=False, market_cache=None):
+def read_live(review, history_cache=None, *, trial=False):
     assemble_history()
     from candidate.capture_authority_v3 import enable_owner_view
     from owner_live_view import OwnerLiveView
@@ -100,11 +100,6 @@ def read_live(review, history_cache=None, *, trial=False, market_cache=None):
     if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
         raise LiveCaptureUnavailable(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
     state = review.shared_state(state, persist=False)
-    if market_cache is not None:
-        from market_scores import refresh
-        state['market_scores'] = refresh(state['fixtures'], os.environ.get('BACAZO_MARKET_KEY'), market_cache,
-                                         datetime.now(timezone.utc))
-        print('Second score forecasts:', len(state['market_scores']), flush=True)
     if trial:
         try:
             from score_fit import trial_predictor
@@ -113,6 +108,24 @@ def read_live(review, history_cache=None, *, trial=False, market_cache=None):
         else:
             state['_model_trial_predict'] = trial_predictor(predictor.history)
     return state
+
+
+def capture_forecast2(review, state, trial_predict):
+    from bacazo_scoreline.engine import score_matrix
+
+    def top_scores(fixture, preview, original):
+        fitted = original.get('model_trial')
+        if fitted is None and trial_predict is not None:
+            fitted = trial_predict(fixture, preview)
+        rates = (fitted or original).get('expected_goals', {})
+        try:
+            matrix, _ = score_matrix(rates['home'], rates['away'], rho=0)
+        except (KeyError, TypeError, ValueError, ArithmeticError):
+            return None
+        ranked = sorted(matrix, key=lambda item: (-item[0], item[1], item[2]))
+        return [[home, away] for _, home, away in ranked[:3]]
+
+    return review.daily.capture_forecast2(state, top_scores)
 
 
 def write_home(output, state, now):
@@ -162,7 +175,7 @@ def write_home(output, state, now):
           f'{len(home["model_predictions"])} display predictions', flush=True)
 
 
-def restore_published_home(output, url, reason):
+def read_published_home(url, reason):
     limit = 25 * 1024 * 1024
     with urlopen(url, timeout=20) as response:
         raw = response.read(limit + 1)
@@ -172,19 +185,12 @@ def restore_published_home(output, url, reason):
     if (state.get('instance') != 'bacazo-github-pages' or not state.get('published_utc')
             or not state.get('fixtures') or not state.get('model_predictions')):
         raise ValueError('Published homepage snapshot is invalid')
-    updated = False
+    state.pop('market_scores', None)
     for prediction in state['model_predictions']:
         if 'score_matrix_mass' not in prediction:
             analysis = score_analysis(prediction)
             if analysis is not None:
                 prediction['score_matrix_mass'], prediction['one_goal_win'] = analysis
-                updated = True
-    target = output / 'data' / 'state.json'
-    if updated:
-        write_json(target, state)
-    else:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(raw)
     print(f'{reason}. Keeping homepage from {state["published_utc"]} and updating review separately.', flush=True)
     return state
 
@@ -261,7 +267,7 @@ def write_templates(output, review):
          "  const body=e('tbody',null,t),rowViews=new Map();\n"
          "  let activeRow=selected;\n"
          "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
-         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.market_scores?.[fixture?.candidate_key],e);"
+         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.forecast2?.[fixture?.candidate_key],e);"
          "ownerHistoryDetail(right,fixture,ictDay());};\n"
          "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
          "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
@@ -367,7 +373,6 @@ def main():
     parser.add_argument('--previous-home-url')
     parser.add_argument('--history-cache', type=Path)
     parser.add_argument('--trial-model', action='store_true')
-    parser.add_argument('--market-cache', type=Path)
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -383,20 +388,20 @@ def main():
     import CHAY_WEB_TONG_HOP_23AB as review
 
     try:
-        use_previous_home = False
+        previous_home = None
         if args.state_file:
             state = json.loads(args.state_file.read_text(encoding='utf-8'))
         else:
             try:
-                state = read_live(review, args.history_cache, trial=args.trial_model, market_cache=args.market_cache)
+                state = read_live(review, args.history_cache, trial=args.trial_model)
             except LiveCaptureUnavailable as exc:
                 if not args.previous_home_url:
                     raise
-                state = restore_published_home(args.output, args.previous_home_url, exc)
-                use_previous_home = True
+                state = previous_home = read_published_home(args.previous_home_url, exc)
             else:
-                print('Review capture:', review.daily.capture(state, trial_predict=state.pop('_model_trial_predict', None)),
-                      flush=True)
+                trial_predict = state.pop('_model_trial_predict', None)
+                print('Review capture:', review.daily.capture(state, trial_predict=trial_predict), flush=True)
+                print('Second score predictions saved:', capture_forecast2(review, state, trial_predict), flush=True)
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
             review.daily._COLLECT_TURN = int(now.timestamp() // 3600)
@@ -405,13 +410,17 @@ def main():
             if result['provider_errors']:
                 print('Review provider errors:', result['provider_errors'][:20], flush=True)
         now = datetime.now(timezone.utc)
-        if not use_previous_home:
+        if previous_home is None:
+            state['forecast2'] = review.daily.forecast2_for_home(state['fixtures'], now)
             try:
                 write_home(args.output, state, now)
             except HomeCoverageUnavailable as exc:
                 if not args.previous_home_url:
                     raise
-                restore_published_home(args.output, args.previous_home_url, exc)
+                previous_home = read_published_home(args.previous_home_url, exc)
+        if previous_home is not None:
+            previous_home['forecast2'] = review.daily.forecast2_for_home(previous_home['fixtures'], now)
+            write_json(args.output / 'data' / 'state.json', previous_home)
         write_review(args.output, review, state, now)
         comparison = model_comparison(review.daily)
         comparison['published_utc'] = now.isoformat(timespec='seconds')

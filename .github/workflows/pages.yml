@@ -47,14 +47,11 @@ jobs:
             *) exit "$rc" ;;
           esac
       - name: Capture, calculate and export
-        env:
-          BACAZO_MARKET_KEY: ${{ secrets.BACAZO_MARKET_KEY }}
         run: |
           cd "$RUNNER_TEMP"
           python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist" \
             --previous-home-url https://thienvan99.github.io/bacazo/data/state.json \
-            --history-cache "$RUNNER_TEMP/bacazo-state/history" --trial-model \
-            --market-cache "$RUNNER_TEMP/bacazo-state/market-scores.json"
+            --history-cache "$RUNNER_TEMP/bacazo-state/history" --trial-model
       - name: Save the updated review ledger
         run: |
           state="$RUNNER_TEMP/bacazo-state"

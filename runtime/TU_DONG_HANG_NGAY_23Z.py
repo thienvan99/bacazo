@@ -36,6 +36,7 @@ SOURCE_MODEL={'en':'en.1','es':'es.1','de':'de.1','it':'it.1','fr':'fr.1',
 TRUSTED={'SOURCE_OFFSET','SUPPLEMENTED'}
 REVIEW_STATUSES=('all','REVIEWED_FINAL_90','WAIT_RESULT','WAIT_RESULT_VERIFICATION','WAIT_RESULT_CONFLICT','NO_PREDICTION','EXCLUDED')
 CURRENT_SCHEMA='BALL20V2_FORECAST_ROW_V1'
+FORECAST2_SCHEMA='BACAZO_FORECAST2_POISSON_V1'
 _COLLECT_TURN=0
 _LAST={'state':'NOT_CHECKED','network':'NOT_CHECKED','captured':0,'verified':0,'errors':[], 'last_cycle_utc':None}
 
@@ -193,9 +194,6 @@ def capture(state,at=None,trial_predict=None):
                     'expected_goals':model.get('expected_goals') or {}}
                 if trial is not None:
                     row['model_trial'] = trial
-                market = state.get('market_scores', {}).get(f['candidate_key'])
-                if market and old.parse_utc(market['observed_utc']) <= saved < old.parse_utc(market['kickoff_utc']):
-                    row['market_scores'] = market
                 p=rid_path(PRED,day,ident)
                 if save_immutable(p,row):
                     save_immutable(record_hash_path(day,ident,'forecast'),{'sha256':old.sha(p),'day_ict':day,'fixture_id':ident})
@@ -204,6 +202,93 @@ def capture(state,at=None,trial_predict=None):
             except (ValueError,KeyError,TypeError):
                 continue
     return {'captured':count,'eligible':eligible,'missing_preview':missing}
+
+def forecast2_path(day, ident):
+    return rid_path(BASE / 'DU_BAO_2_DA_LUU', day, ident)
+
+
+def valid_forecast2_scores(top3):
+    return (type(top3) is list and len(top3) == 3
+            and all(type(score) is list and len(score) == 2
+                    and all(type(goal) is int and 0 <= goal <= 100 for goal in score) for score in top3)
+            and len({tuple(score) for score in top3}) == 3)
+
+
+def read_forecast2(day, ident):
+    path = forecast2_path(day, ident)
+    if not path.is_file():
+        return None
+    evidence = old.load(path)
+    row = evidence['row']
+    need(hmac.compare_digest(evidence['sha256'], old.digest(row)), 'TAMPERED_FORECAST2:' + path.name)
+    need(row['schema'] == FORECAST2_SCHEMA and row['day_ict'] == day and row['fixture_id'] == ident
+         and valid_forecast2_scores(row['top3'])
+         and old.parse_utc(row['computed_utc']) < old.parse_utc(row['kickoff_utc']), 'INVALID_FORECAST2')
+    return row
+
+
+def forecast2_fixtures(fixtures, at):
+    changes = schedule_changes()
+    for fixture in fixtures:
+        if fixture.get('source_provider') in ('owner-schedule', 'qa-forecast-capture'):
+            continue
+        if fixture.get('calendar_kind') not in TRUSTED | {'LOCAL_ASSUMPTION'}:
+            continue
+        kickoff = source_time(fixture)
+        if kickoff is None or not timedelta(0) < kickoff - at <= timedelta(days=3):
+            continue
+        day = kickoff.astimezone(old.ICT).date().isoformat()
+        try:
+            identity = canonical(fixture, day)
+        except (KeyError, TypeError, ValueError):
+            continue
+        ident = identity['fixture_id']
+        correction = changes.get(ident)
+        if correction and correction['kickoff_utc'] != identity['kickoff_utc']:
+            continue
+        if rid_path(RESULT, day, ident).is_file():
+            continue
+        yield fixture, day, kickoff, ident
+
+
+def capture_forecast2(state, top_scores, at=None):
+    """Save a second prediction beside its exact R41 fixture without rewriting R41."""
+    at = at or utcnow()
+    if state.get('source_kind') != 'LIVE_CAPTURE':
+        return 0
+    previews = {p.get('fixture_id'): p for p in state.get('model_predictions', []) if isinstance(p, dict)}
+    ledgers = {}
+    count = 0
+    with LOCK:
+        for fixture, day, kickoff, ident in forecast2_fixtures(state['fixtures'], at):
+            buffer = timedelta(hours=2) if fixture['calendar_kind'] == 'LOCAL_ASSUMPTION' else timedelta(0)
+            if kickoff - at <= buffer or forecast2_path(day, ident).is_file():
+                continue
+            if day not in ledgers:
+                ledgers[day] = {row['fixture_id']: row for row in rows_for(day)}
+            original = ledgers[day].get(ident)
+            preview = previews.get(fixture['candidate_key'])
+            if (original is None or preview is None or preview.get('status') != 'PREVIEW_ONLY'
+                    or preview.get('qa_analysis_scope') or preview.get('prematch_forecast') is False):
+                continue
+            scores = top_scores(fixture, preview, original)
+            saved = utcnow()
+            if not valid_forecast2_scores(scores) or kickoff - saved <= buffer:
+                continue
+            row = {'schema': FORECAST2_SCHEMA, 'fixture_id': ident, 'day_ict': day,
+                   'computed_utc': fmt(saved), 'kickoff_utc': fmt(kickoff), 'top3': scores}
+            count += save_immutable(forecast2_path(day, ident), {'sha256': old.digest(row), 'row': row})
+    return count
+
+
+def forecast2_for_home(fixtures, at):
+    forecasts = {}
+    for fixture, day, kickoff, ident in forecast2_fixtures(fixtures, at):
+        row = read_forecast2(day, ident)
+        if row and row['kickoff_utc'] == fmt(kickoff):
+            forecasts[fixture['candidate_key']] = {k: row[k] for k in ('top3', 'kickoff_utc', 'computed_utc')}
+    return forecasts
+
 
 def _provider_matches(forecasts,fetch=None,at=None):
     # Exactly the same result policy for all newly captured dates.
@@ -244,6 +329,11 @@ def review_evidence(day):
             before_kickoff=old.parse_utc(p['computed_utc'])<kickoff
             projected=dict(p,day_ict=day,kickoff_utc=stamp,
                            schedule_corrected=stamp!=p['kickoff_utc'],pre_match_valid=before_kickoff)
+            secondary = read_forecast2(origin, p['fixture_id'])
+            if secondary:
+                need(secondary['kickoff_utc'] == p['kickoff_utc'], 'FORECAST2_KICKOFF_MISMATCH')
+                projected['forecast2'] = secondary
+                projected['forecast2_pre_match_valid'] = before_kickoff and old.parse_utc(secondary['computed_utc']) < kickoff
             result=dict(r,day_ict=day,kickoff_utc=stamp) if r and before_kickoff else None
             key=(p['league_name'],p['home'].casefold(),p['away'].casefold())
             priority=(before_kickoff,result is not None,stamp==p['kickoff_utc'])

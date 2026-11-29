@@ -54,8 +54,12 @@ def enrich(report, old, qa24, daily):
             r['prediction_1x2']=None
             r['prediction_probabilities']=None
             r['prediction_top3']=[]
-        market = (p.get('market_scores') or {}) if p and p.get('pre_match_valid') is True else {}
-        r['prediction2_top3'] = [f'{home}-{away}' for home, away in market.get('top3', [])]
+        secondary = p['forecast2'] if p and p.get('forecast2_pre_match_valid') else {}
+        top3 = secondary.get('top3', [])
+        r['prediction2_top3'] = [f'{home}-{away}' for home, away in top3]
+        r['prediction2_saved_utc'] = secondary.get('computed_utc')
+        score = r['score90'] if r.get('status') == 'REVIEWED_FINAL_90' else None
+        r['prediction2_rank'] = (top3.index(score) + 1 if score in top3 else 0) if score is not None and top3 else None
         a=results.get(_key(r)) if r.get('status')=='REVIEWED_FINAL_90' else None
         r['result_sources']=[ref['name'] for ref in a.get('source_refs',[])] if a else []
         r['result_verification']=a.get('verification') if a else None
