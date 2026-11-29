@@ -16,6 +16,17 @@
 }
 .poisson-forecast h2 { margin: 0 0 5px; font-size: 17px; color: #134b35; }
 .poisson-forecast-meta { margin: 0; line-height: 1.4; font-size: 11px; color: #4b6559; }
+.poisson-forecast-notice {
+  margin: 8px 0;
+  padding: 6px 8px;
+  border: 1px solid #e1c498;
+  border-radius: 6px;
+  background: #fff6e5;
+  color: #593b17;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.poisson-forecast-notice a { display: block; margin-top: 3px; color: inherit; text-decoration: underline; }
 .poisson-forecast-match { margin: 10px 0 6px; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
 .poisson-forecast dl { margin: 0; }
 .poisson-forecast dl > div { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; font-size: 12px; line-height: 1.25; }

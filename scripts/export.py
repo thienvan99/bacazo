@@ -22,7 +22,7 @@ HOME_FIELDS = ('scope owner_live_view online version source_kind automatic_updat
                'calendar_summary team_history history_seasons model_history_quality source_attribution '
                'source_attribution_url model_live_feed_count model_live_feed_configured_count '
                'model_live_feed_missing_count model_open_matchday_enabled model_live_feed_network_authorized '
-               'schedule_provider source_build_summary model_history_updates forecast2').split()
+               'schedule_provider source_build_summary model_history_updates forecast2 odds_api_status').split()
 FIXTURE_FIELDS = ('candidate_key league home away date season calendar_kind calendar_kickoff_utc '
                   'calendar_date_ict calendar_time_ict calendar_zone calendar_note source_time_raw source_provider').split()
 PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_scores model '
@@ -115,8 +115,9 @@ def capture_forecast2(review, state, cache_path):
 
     now = datetime.now(timezone.utc)
     fixtures = [fixture for fixture, _, _, _ in review.daily.forecast2_fixtures(state['fixtures'], now)]
-    forecasts = refresh(fixtures, os.environ.get('BACAZO_MARKET_KEY'), cache_path, now,
-                        football_key=os.environ.get('BACAZO_API_FOOTBALL_KEY'))
+    forecasts, state['odds_api_status'] = refresh(
+        fixtures, os.environ.get('BACAZO_MARKET_KEY'), cache_path, now,
+        football_key=os.environ.get('BACAZO_API_FOOTBALL_KEY'))
     return review.daily.capture_forecast2(state, forecasts)
 
 
@@ -259,7 +260,7 @@ def write_templates(output, review):
          "  const body=e('tbody',null,t),rowViews=new Map();\n"
          "  let activeRow=selected;\n"
          "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
-         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.forecast2?.[fixture?.candidate_key],e);"
+         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.forecast2?.[fixture?.candidate_key],e,state.odds_api_status);"
          "ownerHistoryDetail(right,fixture,ictDay());};\n"
          "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
          "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
@@ -391,6 +392,10 @@ def main():
                 if not args.previous_home_url:
                     raise
                 state = previous_home = read_published_home(args.previous_home_url, exc)
+                if args.market_cache is not None:
+                    from market_scores import odds_api_health
+
+                    _, state['odds_api_status'] = odds_api_health(os.environ.get('BACAZO_MARKET_KEY'))
             else:
                 trial_predict = state.pop('_model_trial_predict', None)
                 print('Review capture:', review.daily.capture(state, trial_predict=trial_predict), flush=True)
@@ -415,6 +420,8 @@ def main():
                 previous_home = read_published_home(args.previous_home_url, exc)
         if previous_home is not None:
             previous_home['forecast2'] = review.daily.forecast2_for_home(previous_home['fixtures'], now)
+            if 'odds_api_status' in state:
+                previous_home['odds_api_status'] = state['odds_api_status']
             write_json(args.output / 'data' / 'state.json', previous_home)
         write_review(args.output, review, state, now)
         comparison = model_comparison(review.daily)
