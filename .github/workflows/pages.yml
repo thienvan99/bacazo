@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/model-trial-requirements.txt
+      - name: Install dependencies for the model comparison
+        continue-on-error: true
+        run: python -m pip install -r scripts/model-trial-requirements.txt
       - name: Restore saved predictions and results
         run: |
           state="$RUNNER_TEMP/bacazo-state"
@@ -46,7 +51,7 @@ jobs:
           cd "$RUNNER_TEMP"
           python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist" \
             --previous-home-url https://thienvan99.github.io/bacazo/data/state.json \
-            --history-cache "$RUNNER_TEMP/bacazo-state/history"
+            --history-cache "$RUNNER_TEMP/bacazo-state/history" --trial-model
       - name: Save the updated review ledger
         run: |
           state="$RUNNER_TEMP/bacazo-state"

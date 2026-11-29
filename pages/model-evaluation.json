@@ -1,0 +1,835 @@
+{
+  "validation_start": "2024-07-01",
+  "holdout_start": "2025-01-01",
+  "holdout_end": "2026-11-28",
+  "selected_by_validation_1x2_log_loss": "DC_MLE_270_10",
+  "validation": {
+    "R41": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4874025974025974,
+        "log_loss_1x2": 1.0206720868214958,
+        "brier": 0.6119648914097442,
+        "log_loss_score": 2.913495184693348,
+        "top3_score": 0.33194805194805194,
+        "goal_mae": 0.9183318464559409,
+        "predicted_draw_rate": 0.2597477363836717,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4941506090444763,
+        "log_loss_1x2": 1.0148144650393658,
+        "brier": 0.6077292094607195,
+        "log_loss_score": 2.9336323066843843,
+        "top3_score": 0.3255366185082616,
+        "goal_mae": 0.9283201454217692,
+        "predicted_draw_rate": 0.2560525214203517,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "R41_Poisson": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48753246753246754,
+        "log_loss_1x2": 1.0217095166677437,
+        "brier": 0.6124455640069841,
+        "log_loss_score": 2.914458176617543,
+        "top3_score": 0.3333766233766234,
+        "goal_mae": 0.9183318464559409,
+        "predicted_draw_rate": 0.24832102580241178,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4942045102214243,
+        "log_loss_1x2": 1.0158305953407782,
+        "brier": 0.6081929580966942,
+        "log_loss_score": 2.9346032593306615,
+        "top3_score": 0.3269618429313969,
+        "goal_mae": 0.9283201454217692,
+        "predicted_draw_rate": 0.24476035459359982,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "Poisson_MLE_270_10": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4896103896103896,
+        "log_loss_1x2": 1.0213421476817506,
+        "brier": 0.6121978558242397,
+        "log_loss_score": 2.9166698905719213,
+        "top3_score": 0.3361038961038961,
+        "goal_mae": 0.9187313530202222,
+        "predicted_draw_rate": 0.24841022067676471,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.49611259376421674,
+        "log_loss_1x2": 1.0153377442117357,
+        "brier": 0.6078513742253785,
+        "log_loss_score": 2.9367980361881085,
+        "top3_score": 0.3301794494888388,
+        "goal_mae": 0.9283207753404629,
+        "predicted_draw_rate": 0.24496636252566184,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "DC_MLE_270_10": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48935064935064937,
+        "log_loss_1x2": 1.020555284593307,
+        "brier": 0.6118033227238339,
+        "log_loss_score": 2.915961737155726,
+        "top3_score": 0.3353246753246753,
+        "goal_mae": 0.9187475460867829,
+        "predicted_draw_rate": 0.25854590465650634,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.49545299735191034,
+        "log_loss_1x2": 1.0147047336829929,
+        "brier": 0.607554424834951,
+        "log_loss_score": 2.9362082288363527,
+        "top3_score": 0.32823521999532673,
+        "goal_mae": 0.9283367553466396,
+        "predicted_draw_rate": 0.2549045058648124,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "Poisson_MLE_540_10": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48857142857142855,
+        "log_loss_1x2": 1.0214993585834375,
+        "brier": 0.6123698055263795,
+        "log_loss_score": 2.917136090881172,
+        "top3_score": 0.3357142857142857,
+        "goal_mae": 0.9181994933991471,
+        "predicted_draw_rate": 0.24812561721324441,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4948677236498313,
+        "log_loss_1x2": 1.01545148710463,
+        "brier": 0.607981032740324,
+        "log_loss_score": 2.937363612367887,
+        "top3_score": 0.3288038023213424,
+        "goal_mae": 0.9279237909011057,
+        "predicted_draw_rate": 0.24450626137710263,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "DC_MLE_540_10": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4879220779220779,
+        "log_loss_1x2": 1.020752203287638,
+        "brier": 0.6119856884341943,
+        "log_loss_score": 2.916411039463911,
+        "top3_score": 0.3357142857142857,
+        "goal_mae": 0.9181914751366156,
+        "predicted_draw_rate": 0.25804981861763165,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4940967306010334,
+        "log_loss_1x2": 1.0148561981036648,
+        "brier": 0.607691627688821,
+        "log_loss_score": 2.9367313900857233,
+        "top3_score": 0.32833421971747,
+        "goal_mae": 0.9279116832064576,
+        "predicted_draw_rate": 0.25416983153826267,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "Poisson_MLE_540_20": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4864935064935065,
+        "log_loss_1x2": 1.0238622207417463,
+        "brier": 0.6137890715264865,
+        "log_loss_score": 2.916788005960948,
+        "top3_score": 0.33415584415584415,
+        "goal_mae": 0.9191027108964224,
+        "predicted_draw_rate": 0.2501581822992433,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4919320330162546,
+        "log_loss_1x2": 1.0185008478895095,
+        "brier": 0.6099055813414281,
+        "log_loss_score": 2.937826593177301,
+        "top3_score": 0.3269860591695634,
+        "goal_mae": 0.9293537224434588,
+        "predicted_draw_rate": 0.24683632040428063,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "DC_MLE_540_20": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48688311688311686,
+        "log_loss_1x2": 1.0230788078375792,
+        "brier": 0.613444990154567,
+        "log_loss_score": 2.9160639780598494,
+        "top3_score": 0.33350649350649353,
+        "goal_mae": 0.9191231506528209,
+        "predicted_draw_rate": 0.2600550552998761,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4923682629751885,
+        "log_loss_1x2": 1.0178739906757508,
+        "brier": 0.6096650722404199,
+        "log_loss_score": 2.9371971728795194,
+        "top3_score": 0.32530544704063746,
+        "goal_mae": 0.9293707104892935,
+        "predicted_draw_rate": 0.25648048042631416,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "R41_rho_fit": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48727272727272725,
+        "log_loss_1x2": 1.020603296248514,
+        "brier": 0.6119367312821101,
+        "log_loss_score": 2.913485846704487,
+        "top3_score": 0.3316883116883117,
+        "goal_mae": 0.9183318464559409,
+        "predicted_draw_rate": 0.26098810943533257,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.49405963378974554,
+        "log_loss_1x2": 1.0147473033363892,
+        "brier": 0.6077023605442552,
+        "log_loss_score": 2.9336231667577586,
+        "top3_score": 0.3252774577062259,
+        "goal_mae": 0.9283201454217692,
+        "predicted_draw_rate": 0.2572782897048606,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    },
+    "R41_bivariate": {
+      "matches": 7700,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.48753246753246754,
+        "log_loss_1x2": 1.0212609950060432,
+        "brier": 0.6122218778021261,
+        "log_loss_score": 2.914247323812047,
+        "top3_score": 0.33480519480519483,
+        "goal_mae": 0.9183318464559409,
+        "predicted_draw_rate": 0.25120737794292863,
+        "observed_draw_rate": 0.2675324675324675
+      },
+      "equal_league": {
+        "accuracy": 0.4942045102214243,
+        "log_loss_1x2": 1.0153752503523317,
+        "brier": 0.6079650382699376,
+        "log_loss_score": 2.9346023743857295,
+        "top3_score": 0.32823786431392793,
+        "goal_mae": 0.9283201454217692,
+        "predicted_draw_rate": 0.24757502326753242,
+        "observed_draw_rate": 0.2634492186101122
+      }
+    }
+  },
+  "holdout": {
+    "R41": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4985562409765061,
+        "log_loss_1x2": 1.0169452729007178,
+        "brier": 0.6091878223698304,
+        "log_loss_score": 2.915296673395011,
+        "top3_score": 0.32812705079406745,
+        "goal_mae": 0.901099074789838,
+        "predicted_draw_rate": 0.25660278380736107,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5069920871092569,
+        "log_loss_1x2": 1.0096276652208551,
+        "brier": 0.603981488618747,
+        "log_loss_score": 2.9104693934991777,
+        "top3_score": 0.33174676943698983,
+        "goal_mae": 0.9010622853823979,
+        "predicted_draw_rate": 0.25679984804482875,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "R41_Poisson": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.49868749179682376,
+        "log_loss_1x2": 1.0171323028222767,
+        "brier": 0.6091777190518244,
+        "log_loss_score": 2.9148721817621537,
+        "top3_score": 0.3311458196613729,
+        "goal_mae": 0.901099074789838,
+        "predicted_draw_rate": 0.24527392494767064,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5070454760808794,
+        "log_loss_1x2": 1.0095456975826795,
+        "brier": 0.6038107549494223,
+        "log_loss_score": 2.9100549193011265,
+        "top3_score": 0.3329289757230223,
+        "goal_mae": 0.9010622853823979,
+        "predicted_draw_rate": 0.2454809284207318,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "Poisson_MLE_270_10": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.5005906286914293,
+        "log_loss_1x2": 1.0164166963291845,
+        "brier": 0.6086253983589002,
+        "log_loss_score": 2.9154486791498027,
+        "top3_score": 0.32924268276676727,
+        "goal_mae": 0.9012009887699386,
+        "predicted_draw_rate": 0.24541162407495715,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5091215864394839,
+        "log_loss_1x2": 1.0086241105033682,
+        "brier": 0.6031442798866274,
+        "log_loss_score": 2.910313346507363,
+        "top3_score": 0.3319891925097465,
+        "goal_mae": 0.9008792952988073,
+        "predicted_draw_rate": 0.2461082002157028,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "DC_MLE_270_10": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.501378133613335,
+        "log_loss_1x2": 1.0160754855774679,
+        "brier": 0.6085161558039935,
+        "log_loss_score": 2.9156232580745702,
+        "top3_score": 0.3274707966924793,
+        "goal_mae": 0.9011718976115735,
+        "predicted_draw_rate": 0.25490087012231566,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5099387627472577,
+        "log_loss_1x2": 1.0085207017701567,
+        "brier": 0.6031889963388778,
+        "log_loss_score": 2.910767670354138,
+        "top3_score": 0.32951068420409413,
+        "goal_mae": 0.9008391272116912,
+        "predicted_draw_rate": 0.2554728948966844,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "Poisson_MLE_540_10": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.49829373933587084,
+        "log_loss_1x2": 1.0173403386231108,
+        "brier": 0.6093621750855388,
+        "log_loss_score": 2.9171926631847116,
+        "top3_score": 0.3319989499934375,
+        "goal_mae": 0.9016034033025964,
+        "predicted_draw_rate": 0.24506159343250944,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5056287453169724,
+        "log_loss_1x2": 1.0097941977335327,
+        "brier": 0.6040292579250839,
+        "log_loss_score": 2.9125187940175263,
+        "top3_score": 0.33561402728803286,
+        "goal_mae": 0.9013578347371278,
+        "predicted_draw_rate": 0.24554370296746095,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "DC_MLE_540_10": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4984906155663473,
+        "log_loss_1x2": 1.0170007168817352,
+        "brier": 0.6092278716930329,
+        "log_loss_score": 2.9172917903588305,
+        "top3_score": 0.3309489434308964,
+        "goal_mae": 0.901590804215778,
+        "predicted_draw_rate": 0.2545919259361328,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5059403321450812,
+        "log_loss_1x2": 1.0096716026801476,
+        "brier": 0.6040440048302252,
+        "log_loss_score": 2.9128241017412577,
+        "top3_score": 0.3336378245097662,
+        "goal_mae": 0.9013221573063822,
+        "predicted_draw_rate": 0.25477595711168927,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "Poisson_MLE_540_20": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4975718598241239,
+        "log_loss_1x2": 1.019148016755842,
+        "brier": 0.61049250591811,
+        "log_loss_score": 2.9151972601446565,
+        "top3_score": 0.3272739204620029,
+        "goal_mae": 0.9018998207533474,
+        "predicted_draw_rate": 0.24689090439192687,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5056286027997002,
+        "log_loss_1x2": 1.0115968090777228,
+        "brier": 0.6051521603865196,
+        "log_loss_score": 2.910509663399934,
+        "top3_score": 0.3293159895512039,
+        "goal_mae": 0.901757980015408,
+        "predicted_draw_rate": 0.24751148034844916,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "DC_MLE_540_20": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4980312376952356,
+        "log_loss_1x2": 1.0187751918290202,
+        "brier": 0.6103825136697641,
+        "log_loss_score": 2.9153082688169754,
+        "top3_score": 0.3277332983331146,
+        "goal_mae": 0.9018776369968332,
+        "predicted_draw_rate": 0.256298696535481,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.5061620561307162,
+        "log_loss_1x2": 1.011425841367936,
+        "brier": 0.6051886036671156,
+        "log_loss_score": 2.9108426507472385,
+        "top3_score": 0.32933849364169293,
+        "goal_mae": 0.9017204673227094,
+        "predicted_draw_rate": 0.25665477395900876,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "R41_rho_fit": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.4988187426171414,
+        "log_loss_1x2": 1.0169669304435554,
+        "brier": 0.6092125528191105,
+        "log_loss_score": 2.9154331991277687,
+        "top3_score": 0.32799579997374984,
+        "goal_mae": 0.901099074789838,
+        "predicted_draw_rate": 0.25783253502366416,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.507208383174019,
+        "log_loss_1x2": 1.009677969571891,
+        "brier": 0.6040236242278486,
+        "log_loss_score": 2.91060484792472,
+        "top3_score": 0.33164931871785897,
+        "goal_mae": 0.9010622853823979,
+        "predicted_draw_rate": 0.25802852035396023,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    },
+    "R41_bivariate": {
+      "matches": 15238,
+      "leagues": 48,
+      "per_match": {
+        "accuracy": 0.49868749179682376,
+        "log_loss_1x2": 1.0169087769885259,
+        "brier": 0.609071740870802,
+        "log_loss_score": 2.915104910100726,
+        "top3_score": 0.33075206720042,
+        "goal_mae": 0.901099074789838,
+        "predicted_draw_rate": 0.24813783335001544,
+        "observed_draw_rate": 0.25075469221682634
+      },
+      "equal_league": {
+        "accuracy": 0.507165698220368,
+        "log_loss_1x2": 1.0093718375235186,
+        "brier": 0.6037313105884679,
+        "log_loss_score": 2.9102303953370954,
+        "top3_score": 0.33281458200340924,
+        "goal_mae": 0.9010622853823979,
+        "predicted_draw_rate": 0.24831996576791512,
+        "observed_draw_rate": 0.24606750411071643
+      }
+    }
+  },
+  "delta_95pct_by_week": {
+    "accuracy": [
+      -0.00026022762360453815,
+      0.005751654298323402
+    ],
+    "log_loss_1x2": [
+      -0.0017949442441553202,
+      6.213162636781939e-05
+    ],
+    "brier": [
+      -0.001310517713772539,
+      -2.8269117620493738e-05
+    ],
+    "log_loss_score": [
+      -0.0010207098735585975,
+      0.0016705119503511619
+    ],
+    "top3_score": [
+      -0.004312239538541118,
+      0.002874791926918496
+    ],
+    "goal_mae": [
+      -0.0008015735751798109,
+      0.0009808261349280646
+    ],
+    "predicted_draw_rate": [
+      -0.0022455506959186437,
+      -0.0012137272631231252
+    ],
+    "observed_draw_rate": [
+      0.0,
+      0.0
+    ]
+  },
+  "holdout_calibration": {
+    "R41": {
+      "home_win": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 470,
+          "predicted": 0.15536030814437662,
+          "observed": 0.10425531914893617
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 5424,
+          "predicted": 0.3279874345921627,
+          "observed": 0.3228244837758112
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 7801,
+          "predicted": 0.48142596120532305,
+          "observed": 0.4950647352903474
+        },
+        {
+          "min_probability": 0.6,
+          "max_probability": 0.8,
+          "n": 1452,
+          "predicted": 0.6638155435864015,
+          "observed": 0.7134986225895317
+        },
+        {
+          "min_probability": 0.8,
+          "max_probability": 1.0,
+          "n": 91,
+          "predicted": 0.8378888009608386,
+          "observed": 0.8461538461538461
+        }
+      ],
+      "draw": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 907,
+          "predicted": 0.16995828724181045,
+          "observed": 0.17971334068357223
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 14328,
+          "predicted": 0.26205709268059435,
+          "observed": 0.2553042992741485
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 3,
+          "predicted": 0.40234306689788596,
+          "observed": 0.0
+        }
+      ],
+      "away_win": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 2463,
+          "predicted": 0.1508207223495502,
+          "observed": 0.13560698335363378
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 10007,
+          "predicted": 0.29565631870691167,
+          "observed": 0.2880983311681823
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 2499,
+          "predicted": 0.4683040575061809,
+          "observed": 0.4961984793917567
+        },
+        {
+          "min_probability": 0.6,
+          "max_probability": 0.8,
+          "n": 265,
+          "predicted": 0.6659864091730788,
+          "observed": 0.6867924528301886
+        },
+        {
+          "min_probability": 0.8,
+          "max_probability": 1.0,
+          "n": 4,
+          "predicted": 0.8172895410604878,
+          "observed": 0.75
+        }
+      ]
+    },
+    "DC_MLE_270_10": {
+      "home_win": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 458,
+          "predicted": 0.15646131190979104,
+          "observed": 0.1091703056768559
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 5417,
+          "predicted": 0.32684219394224395,
+          "observed": 0.3199187742292782
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 7745,
+          "predicted": 0.4823695545604147,
+          "observed": 0.49657843770174304
+        },
+        {
+          "min_probability": 0.6,
+          "max_probability": 0.8,
+          "n": 1526,
+          "predicted": 0.6661036381262804,
+          "observed": 0.6998689384010485
+        },
+        {
+          "min_probability": 0.8,
+          "max_probability": 1.0,
+          "n": 92,
+          "predicted": 0.8403091212867249,
+          "observed": 0.8478260869565217
+        }
+      ],
+      "draw": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 1031,
+          "predicted": 0.16863505585539484,
+          "observed": 0.18525703200775945
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 14203,
+          "predicted": 0.2611197516165917,
+          "observed": 0.25550939942265716
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 4,
+          "predicted": 0.4082210316206163,
+          "observed": 0.25
+        }
+      ],
+      "away_win": [
+        {
+          "min_probability": 0.0,
+          "max_probability": 0.2,
+          "n": 2542,
+          "predicted": 0.15096899757499577,
+          "observed": 0.13414634146341464
+        },
+        {
+          "min_probability": 0.2,
+          "max_probability": 0.4,
+          "n": 9859,
+          "predicted": 0.29544769414109917,
+          "observed": 0.2894816918551577
+        },
+        {
+          "min_probability": 0.4,
+          "max_probability": 0.6,
+          "n": 2545,
+          "predicted": 0.4680580753180193,
+          "observed": 0.48919449901768175
+        },
+        {
+          "min_probability": 0.6,
+          "max_probability": 0.8,
+          "n": 286,
+          "predicted": 0.66132548818085,
+          "observed": 0.6888111888111889
+        },
+        {
+          "min_probability": 0.8,
+          "max_probability": 1.0,
+          "n": 6,
+          "predicted": 0.8322341583364721,
+          "observed": 0.8333333333333334
+        }
+      ]
+    }
+  },
+  "holdout_by_year": {
+    "R41": {
+      "2025": {
+        "matches": 10877,
+        "leagues": 47,
+        "accuracy": 0.5020685850878,
+        "log_loss_1x2": 1.015198937800284,
+        "brier": 0.6078116606480894,
+        "log_loss_score": 2.882156326658028,
+        "top3_score": 0.3379608347890043,
+        "goal_mae": 0.8876847299925433,
+        "predicted_draw_rate": 0.2590766161778627,
+        "observed_draw_rate": 0.25108026110140663
+      },
+      "2026": {
+        "matches": 4361,
+        "leagues": 24,
+        "accuracy": 0.4897959183673469,
+        "log_loss_1x2": 1.021300899336722,
+        "brier": 0.6126201798675062,
+        "log_loss_score": 2.997953759260209,
+        "top3_score": 0.3036000917220821,
+        "goal_mae": 0.934556499316369,
+        "predicted_draw_rate": 0.2504326680784134,
+        "observed_draw_rate": 0.24994267369869297
+      }
+    },
+    "DC_MLE_270_10": {
+      "2025": {
+        "matches": 10877,
+        "leagues": 47,
+        "accuracy": 0.5040912016180932,
+        "log_loss_1x2": 1.0145931751700747,
+        "brier": 0.6073055316185482,
+        "log_loss_score": 2.8824455632222277,
+        "top3_score": 0.33768502344396434,
+        "goal_mae": 0.8878712964340618,
+        "predicted_draw_rate": 0.25781330674909503,
+        "observed_draw_rate": 0.25108026110140663
+      },
+      "2026": {
+        "matches": 4361,
+        "leagues": 24,
+        "accuracy": 0.4946113276771383,
+        "log_loss_1x2": 1.0197725941079119,
+        "brier": 0.6115356374056947,
+        "log_loss_score": 2.998373495843315,
+        "top3_score": 0.301994955285485,
+        "goal_mae": 0.934345628179745,
+        "predicted_draw_rate": 0.2476368083957659,
+        "observed_draw_rate": 0.24994267369869297
+      }
+    }
+  },
+  "fitted_rho": -0.05542751583161597,
+  "fitted_shared_fraction": 0.024876612008368607,
+  "history_updates": {
+    "de.1": {
+      "added": 60,
+      "previous_result_date": "2026-09-20",
+      "last_result_date": "2026-11-28",
+      "source": "OpenLigaDB",
+      "url": "https://www.openligadb.de/en/license",
+      "license": "ODbL-1.0"
+    },
+    "de.2": {
+      "added": 78,
+      "previous_result_date": "2026-09-06",
+      "last_result_date": "2026-11-28",
+      "source": "OpenLigaDB",
+      "url": "https://www.openligadb.de/en/license",
+      "license": "ODbL-1.0"
+    },
+    "de.3": {
+      "added": 107,
+      "previous_result_date": "2026-09-06",
+      "last_result_date": "2026-11-28",
+      "source": "OpenLigaDB",
+      "url": "https://www.openligadb.de/en/license",
+      "license": "ODbL-1.0"
+    },
+    "en.1": {
+      "added": 51,
+      "previous_result_date": "2026-09-20",
+      "last_result_date": "2026-11-28",
+      "source": "OpenLigaDB",
+      "url": "https://www.openligadb.de/en/license",
+      "license": "ODbL-1.0"
+    },
+    "mls": {
+      "added": 856,
+      "previous_result_date": "2025-05-04",
+      "last_result_date": "2026-11-08",
+      "source": "American Soccer Analysis",
+      "url": "https://app.americansocceranalysis.com/api/v1/openapi.json",
+      "license": "CC-BY-SA-4.0"
+    }
+  },
+  "history_archive_sha256": {
+    "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+    "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+    "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+  },
+  "history_source_revisions": {
+    "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "openligadb-bl1-2026": "f76db60c039a5be725024ce3f30d56961a4d23ee162e95b849249b964975d1c4",
+    "openligadb-bl2-2026": "bd6b2aeaa37daf9dd0df4b8041e11774d438248c0f6c0bea9299b318958d87aa",
+    "openligadb-bl3-2026": "89109e8b0b4d9037c7f9dd5b10f050dd8d90db7eabe5325486ce63bd9b00047a",
+    "openligadb-pl-2026": "7a4a6eb93f2d29654b7f617f3dc913903f94e378ec918a71eed3434a0423b830",
+    "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299"
+  }
+}

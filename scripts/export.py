@@ -8,7 +8,8 @@ from pathlib import Path
 import shutil
 import sys
 from urllib.request import urlopen
-from goal_margin import one_goal_win
+from goal_margin import score_analysis
+from model_comparison import model_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / 'runtime'
@@ -74,7 +75,7 @@ def assemble_history():
         pending.unlink(missing_ok=True)
 
 
-def read_live(review, history_cache=None):
+def read_live(review, history_cache=None, *, trial=False):
     assemble_history()
     from candidate.capture_authority_v3 import enable_owner_view
     from owner_live_view import OwnerLiveView
@@ -97,7 +98,15 @@ def read_live(review, history_cache=None):
     status = state['automatic_update']
     if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
         raise LiveCaptureUnavailable(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
-    return review.shared_state(state, persist=False)
+    state = review.shared_state(state, persist=False)
+    if trial:
+        try:
+            from score_fit import trial_predictor
+        except ImportError as exc:
+            print(f'Model comparison unavailable: {exc}', flush=True)
+        else:
+            state['_model_trial_predict'] = trial_predictor(predictor.history)
+    return state
 
 
 def write_home(output, state, now):
@@ -119,9 +128,9 @@ def write_home(output, state, now):
         if p.get('status') != 'PREVIEW_ONLY':
             continue
         public = select(p, PREDICTION_FIELDS)
-        margin = one_goal_win(p)
-        if margin is not None:
-            public['one_goal_win'] = margin
+        analysis = score_analysis(p)
+        if analysis is not None:
+            public['score_matrix_mass'], public['one_goal_win'] = analysis
         warnings = (p.get('data_quality') or {}).get('warnings', [])
         public['data_quality'] = {'warnings': [select(w, ('message',)) for w in warnings]}
         home['model_predictions'].append(public)
@@ -159,10 +168,10 @@ def restore_published_home(output, url, reason):
         raise ValueError('Published homepage snapshot is invalid')
     updated = False
     for prediction in state['model_predictions']:
-        if 'one_goal_win' not in prediction:
-            margin = one_goal_win(prediction)
-            if margin is not None:
-                prediction['one_goal_win'] = margin
+        if 'score_matrix_mass' not in prediction:
+            analysis = score_analysis(prediction)
+            if analysis is not None:
+                prediction['score_matrix_mass'], prediction['one_goal_win'] = analysis
                 updated = True
     target = output / 'data' / 'state.json'
     if updated:
@@ -199,13 +208,16 @@ def write_templates(output, review):
     (output / '.nojekyll').touch()
     src = WEB / 'assets'
     shutil.copyfile(src / 'styles.css', output / 'assets' / 'styles.css')
-    for path in (ROOT / 'pages').glob('*.js'):
-        shutil.copyfile(path, output / 'assets' / path.name)
+    for path in (ROOT / 'pages').iterdir():
+        if path.suffix in ('.js', '.css'):
+            shutil.copyfile(path, output / 'assets' / path.name)
+    shutil.copyfile(ROOT / 'pages' / 'model-evaluation.json', output / 'data' / 'model-evaluation.json')
     shutil.copyfile(review.REVIEW_CSS, output / 'assets' / 'daily-review-compact.css')
 
     html = text_with_changes((WEB / 'index.html').read_text(encoding='utf-8'), (
         ('<script src="assets/app.js" defer></script>',
-         '<script src="assets/goal-margin.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
+         '<link rel="stylesheet" href="assets/score-analysis.css">\n'
+         '  <script src="assets/goal-margin.js" defer></script>\n  <script src="assets/app.js" defer></script>'),
         ('href="/daily-review" hidden', 'href="./daily-review/"'),
         ('BACAZO V1 | Ứng viên ngoại tuyến', 'BACAZO V1 | Dự báo bóng đá'),
         ('PC · TEST_ONLY', 'GITHUB PAGES'),
@@ -218,7 +230,9 @@ def write_templates(output, review):
         ("textContent='PC · AUTO ONLINE'", "textContent='GITHUB PAGES · AUTO'"),
         ("Chưa kết nối backend cục bộ.", "Đang tải dữ liệu BACAZO…"),
         ("  const warnings=prediction.data_quality?.warnings||[];",
-         "  window.bacazoGoalMargin?.(panel,prediction,e);\n  const warnings=prediction.data_quality?.warnings||[];"),
+         "  window.bacazoScoreAnalysis?.(panel,prediction,e);\n  const warnings=prediction.data_quality?.warnings||[];"),
+        ("Một mô hình Poisson độc lập tạo đồng thời xác suất 1X2 và Top 3 tỷ số.",
+         "Xác suất chủ thắng, hòa, khách thắng và ba tỷ số đều lấy từ cùng phân phối tỷ số."),
         ("coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0",
          "(state.model_public_leagues?state.model_public_leagues.includes(code):(coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0))"),
         ("Nguồn lịch sử được pin SHA-256 theo hai ZIP gốc; dữ liệu lịch sử không đồng nghĩa lịch thi đấu live.",
@@ -263,6 +277,7 @@ def main():
     parser.add_argument('--trace-files', type=Path)
     parser.add_argument('--previous-home-url')
     parser.add_argument('--history-cache', type=Path)
+    parser.add_argument('--trial-model', action='store_true')
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -283,14 +298,15 @@ def main():
             state = json.loads(args.state_file.read_text(encoding='utf-8'))
         else:
             try:
-                state = read_live(review, args.history_cache)
+                state = read_live(review, args.history_cache, trial=args.trial_model)
             except LiveCaptureUnavailable as exc:
                 if not args.previous_home_url:
                     raise
                 state = restore_published_home(args.output, args.previous_home_url, exc)
                 use_previous_home = True
             else:
-                print('Review capture:', review.daily.capture(state), flush=True)
+                print('Review capture:', review.daily.capture(state, trial_predict=state.pop('_model_trial_predict', None)),
+                      flush=True)
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
             review.daily._COLLECT_TURN = int(now.timestamp() // 3600)
@@ -307,6 +323,10 @@ def main():
                     raise
                 restore_published_home(args.output, args.previous_home_url, exc)
         write_review(args.output, review, state, now)
+        comparison = model_comparison(review.daily)
+        comparison['published_utc'] = now.isoformat(timespec='seconds')
+        write_json(args.output / 'data' / 'model-comparison.json', comparison)
+        print('Paired model forecasts:', comparison['overall']['paired'], flush=True)
         write_templates(args.output, review)
     finally:
         if args.trace_files:

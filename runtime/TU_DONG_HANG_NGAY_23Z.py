@@ -137,7 +137,7 @@ def already_saved_legacy(day,f):
         if w.compatible(f,p):return True
     return False
 
-def capture(state,at=None):
+def capture(state,at=None,trial_predict=None):
     """Capture genuine owner model preview only, never use retrospective QA displays."""
     at=at or utcnow()
     need(at.tzinfo is not None,'CLOCK_TZ_REQUIRED')
@@ -179,6 +179,7 @@ def capture(state,at=None):
                     missing+=1;continue
                 if any(v.get('home_goals') is None or v.get('away_goals') is None for v in model['top_scores']):
                     missing+=1;continue
+                trial = trial_predict(f, model) if trial_predict is not None else None
                 # Recheck the capture clock immediately before persisting.
                 saved=utcnow()
                 if saved>=kickoff or (kind=='LOCAL_ASSUMPTION' and kickoff-saved<=timedelta(hours=2)):continue
@@ -190,6 +191,8 @@ def capture(state,at=None):
                     'probabilities_1x2':model['probabilities_1x2'],
                     'top_scores':model['top_scores'],'data_quality':model.get('data_quality') or {'status':'UNKNOWN','warnings':[]},
                     'expected_goals':model.get('expected_goals') or {}}
+                if trial is not None:
+                    row['model_trial'] = trial
                 p=rid_path(PRED,day,ident)
                 if save_immutable(p,row):
                     save_immutable(record_hash_path(day,ident,'forecast'),{'sha256':old.sha(p),'day_ict':day,'fixture_id':ident})

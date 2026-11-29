@@ -1,0 +1,39 @@
+.score-analysis {
+  background: #0b182b;
+  border: 1px solid #284566;
+  border-radius: 12px;
+  color: #eef5ff;
+  margin: 16px 0;
+  padding: 14px;
+}
+.score-analysis h3 { color: inherit; font-size: 16px; margin: 0 0 12px; }
+.score-analysis-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(155px, 1fr); gap: 12px; }
+.score-analysis-matrix { min-width: 0; }
+.score-analysis table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.score-analysis caption { color: #b8cbe4; padding: 0 0 8px; text-align: left; }
+.score-analysis th, .score-analysis td { padding: 6px 2px; text-align: center; }
+.score-analysis th { background: #1b304b; color: #d6e5f8; font-weight: 600; }
+.score-analysis td { background: rgb(37 103 171 / var(--score-intensity)); }
+.score-analysis .score-analysis-best { outline: 2px solid #54e1af; outline-offset: -2px; font-weight: 700; }
+.score-analysis .score-analysis-note { color: #b8cbe4; font-size: 11px; margin: 8px 0 0; }
+.score-analysis-summary { background: #12243b; border-radius: 8px; padding: 10px; }
+.score-analysis-highlight { background: #123832; border-radius: 6px; padding: 8px; }
+.score-analysis-highlight p { color: #d1f5e7; font-size: 11px; margin: 0 0 3px; }
+.score-analysis-highlight-value { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #a6f5d5; font-variant-numeric: tabular-nums; }
+.score-analysis-highlight-value strong { font-size: 20px; }
+.score-analysis h4 { color: #d6e5f8; font-size: 12px; margin: 10px 0 5px; }
+.score-analysis-margins { font-size: 11px; line-height: 1.35; margin: 0; }
+.score-analysis-margins > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 0; }
+.score-analysis-margins > div + div { border-top: 1px solid #28415f; }
+.score-analysis-margins dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 1220px) {
+  .score-analysis-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .score-analysis { padding: 9px; }
+  .score-analysis th, .score-analysis td { padding: 6px 1px; }
+}
+
+.score-analysis-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: 11px; }
+.score-analysis-links a { color: #c7e0ff; text-decoration: underline; text-underline-offset: 2px; }
+.score-analysis-links a:focus-visible { outline: 2px solid #a6f5d5; outline-offset: 2px; }

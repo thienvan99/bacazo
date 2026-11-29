@@ -33,6 +33,26 @@ def _poisson_distribution(lam: float, tail_tolerance: float, max_goals: int = 20
     return probs
 
 
+def score_matrix(home: float, away: float, rho: float, tail_tolerance: float = 5e-12):
+    """Return (probability, home goals, away goals) cells and mass before normalization."""
+    home_probs = _poisson_distribution(home, tail_tolerance)
+    away_probs = _poisson_distribution(away, tail_tolerance)
+    delta = -rho * home * away * home_probs[0] * away_probs[0]
+    matrix = []
+    for hg, hp in enumerate(home_probs):
+        for ag, ap in enumerate(away_probs):
+            probability = hp * ap
+            if hg < 2 and ag < 2:
+                probability += delta if hg == ag else -delta
+            if not math.isfinite(probability) or probability < 0:
+                raise ValueError("Invalid score probability")
+            matrix.append((probability, hg, ag))
+
+    mass = sum(item[0] for item in matrix)
+    if abs(1 - mass) > 2 * tail_tolerance + 1e-14:
+        raise ValueError("Invalid score matrix mass")
+    return [(p / mass, hg, ag) for p, hg, ag in matrix], mass
+
 class ScorelinePredictor:
     """
     Weighted scoring rates and a Dixon–Coles scoreline distribution.
@@ -238,26 +258,13 @@ class ScorelinePredictor:
 
         lambda_home = min(10., max(.08, lambda_home))
         lambda_away = min(10., max(.08, lambda_away))
-        home_probs = _poisson_distribution(lambda_home, self.poisson_tail_tolerance)
-        away_probs = _poisson_distribution(lambda_away, self.poisson_tail_tolerance)
-
-        delta = -RHO * lambda_home * lambda_away * home_probs[0] * away_probs[0]
-        matrix = []
-        for hg, hp in enumerate(home_probs):
-            for ag, ap in enumerate(away_probs):
-                probability = hp * ap
-                if hg < 2 and ag < 2:
-                    probability += delta if hg == ag else -delta
-                matrix.append((probability, hg, ag))
-
-        matrix_mass = sum(item[0] for item in matrix)
-        if matrix_mass <= 0 or not math.isfinite(matrix_mass):
+        try:
+            matrix, matrix_mass = score_matrix(lambda_home, lambda_away, RHO, self.poisson_tail_tolerance)
+        except (ValueError, ArithmeticError):
             return self._no_prediction(
                 code, home_team, away_team, target_date,
                 "INVALID_SCORE_MATRIX", "Không tạo được ma trận xác suất tỷ số."
             )
-
-        matrix = [(prob / matrix_mass, hg, ag) for prob, hg, ag in matrix]
         matrix.sort(key=lambda item: (-item[0], item[1], item[2]))
         selected = matrix[:top_n]
 
