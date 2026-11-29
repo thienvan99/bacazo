@@ -1,0 +1,30 @@
+{
+  "away": "Ceuta",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:5a8dab7790e31c4eecbc4c42f5d224c40cc98495e442cff04b8bc13028689e17",
+  "home": "Granada",
+  "kickoff_utc": "2026-11-29T13:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-11-29T15:58:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883103",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "2505875",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
