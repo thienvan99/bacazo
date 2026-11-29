@@ -1,0 +1,30 @@
+{
+  "away": "FC Lorient",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:b644225267fcdff76bcacea0ae5b3ca9fd1b6d3dd37e67e20406615562a51055",
+  "home": "Paris Saint-Germain FC",
+  "kickoff_utc": "2026-11-28T19:45:00Z",
+  "league_code": "fr",
+  "league_name": "Ligue 1",
+  "observed_utc": "2026-11-29T08:11:11Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401876387",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2489564",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4334"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

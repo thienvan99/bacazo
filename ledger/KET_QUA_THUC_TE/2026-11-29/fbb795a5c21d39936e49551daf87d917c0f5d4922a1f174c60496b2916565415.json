@@ -1,0 +1,31 @@
+{
+  "away": "Lille OSC",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:fbb795a5c21d39936e49551daf87d917c0f5d4922a1f174c60496b2916565415",
+  "home": "Le Mans FC",
+  "kickoff_utc": "2026-11-28T19:45:00Z",
+  "league_code": "fr",
+  "league_name": "Ligue 1",
+  "observed_utc": "2026-11-29T08:11:11Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401876390",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

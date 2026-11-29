@@ -1,0 +1,30 @@
+{
+  "away": "ES Troyes AC",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:319e130b64f61d6b9ab15fcb4498b8fb8f63dcfd1c0edc3cfe809c0569081085",
+  "home": "OGC Nice",
+  "kickoff_utc": "2026-11-28T19:45:00Z",
+  "league_code": "fr",
+  "league_name": "Ligue 1",
+  "observed_utc": "2026-11-29T08:11:11Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    4,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401876388",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128"
+    },
+    {
+      "event_id": "2489563",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-28&l=4334"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
