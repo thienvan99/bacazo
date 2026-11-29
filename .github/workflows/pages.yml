@@ -45,17 +45,18 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           python -B -X utf8 "$GITHUB_WORKSPACE/scripts/export.py" --output "$GITHUB_WORKSPACE/dist" \
-            --previous-home-url https://thienvan99.github.io/bacazo/data/state.json
+            --previous-home-url https://thienvan99.github.io/bacazo/data/state.json \
+            --history-cache "$RUNNER_TEMP/bacazo-state/history"
       - name: Save the updated review ledger
         run: |
           state="$RUNNER_TEMP/bacazo-state"
           mkdir -p "$state/ledger"
           rsync -a runtime/QA_DOI_CHIEU_HANG_NGAY/ "$state/ledger/"
-          git -C "$state" add -- ledger
+          git -C "$state" add --all
           if ! git -C "$state" diff --cached --quiet; then
             git -C "$state" -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "Save BACAZO forecasts and verified results"
+              commit -m "Save BACAZO forecasts and result history"
             git -C "$state" push origin HEAD:refs/heads/bacazo-state
           fi
       - uses: actions/upload-pages-artifact@v4

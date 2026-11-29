@@ -20,7 +20,7 @@ HOME_FIELDS = ('scope owner_live_view online version source_kind automatic_updat
                'calendar_summary team_history history_seasons model_history_quality source_attribution '
                'source_attribution_url model_live_feed_count model_live_feed_configured_count '
                'model_live_feed_missing_count model_open_matchday_enabled model_live_feed_network_authorized '
-               'schedule_provider source_build_summary').split()
+               'schedule_provider source_build_summary model_history_updates').split()
 FIXTURE_FIELDS = ('candidate_key league home away date season calendar_kind calendar_kickoff_utc '
                   'calendar_date_ict calendar_time_ict calendar_zone calendar_note source_time_raw source_provider').split()
 PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_scores model '
@@ -74,17 +74,26 @@ def assemble_history():
         pending.unlink(missing_ok=True)
 
 
-def read_live(review):
+def read_live(review, history_cache=None):
     assemble_history()
     from candidate.capture_authority_v3 import enable_owner_view
     from owner_live_view import OwnerLiveView
+    from bacazo_scoreline import load_default_predictor
+    from pages_history import refresh_history
 
     os.environ['BALL20V2_QA_REVISION_TRANSPORT'] = 'git_https'
     os.environ['BALL20V2_QA_RETROSPECTIVE_DISPLAY'] = '1'
     enable_owner_view()
-    view = OwnerLiveView('2026-27')
+    now = datetime.now(timezone.utc)
+    try:
+        predictor = load_default_predictor()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise LiveCaptureUnavailable('Model history is unavailable') from exc
+    updates = refresh_history(predictor.history, history_cache, now)
+    view = OwnerLiveView('2026-27', predictor=predictor)
     view.step()
     state = view.projection()
+    state['model_history_updates'] = updates
     status = state['automatic_update']
     if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
         raise LiveCaptureUnavailable(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
@@ -118,10 +127,23 @@ def write_home(output, state, now):
         home['model_predictions'].append(public)
         if p.get('prematch_forecast') is not False and p.get('fixture'):
             coverage.add(p['fixture']['league_code'])
-    if len(coverage) < 48:
-        raise HomeCoverageUnavailable(f'Only {len(coverage)} of 48 competitions have genuine forecasts')
+    from owner_live_view import CONFIGURED_LEAGUES, SOURCE_TO_MODEL_CODE
+    from candidate.open_matchday_adapter import OPEN_MATCHDAY_EXTRA_ROUTES
+
+    public_leagues = {SOURCE_TO_MODEL_CODE.get(code, code) for code in CONFIGURED_LEAGUES}
+    public_leagues.update(set(OPEN_MATCHDAY_EXTRA_ROUTES) - {'cn.1', 'fi.1', 'kz.1'})
+    if len(public_leagues) != 48:
+        raise ValueError('BACAZO Pages competition catalogue has changed')
+    idle = {code for code, item in state['model_league_coverage'].items()
+            if item['status'] == 'NO_UPCOMING_FIXTURES'}
+    missing = sorted(public_leagues - coverage - idle)
+    if missing:
+        raise HomeCoverageUnavailable(f'No verified forecast coverage for {", ".join(missing)}')
+    home['model_public_leagues'] = sorted(public_leagues)
     write_json(output / 'data' / 'state.json', home)
-    print(f'{len(coverage)} competitions with genuine pre-match forecasts; '
+    print(f'{len(public_leagues)} catalogued competitions; '
+          f'{len(coverage & public_leagues)} with pre-match forecasts; '
+          f'{len(idle & public_leagues)} without upcoming fixtures; '
           f'{len(home["model_predictions"])} display predictions', flush=True)
 
 
@@ -197,6 +219,15 @@ def write_templates(output, review):
         ("Chưa kết nối backend cục bộ.", "Đang tải dữ liệu BACAZO…"),
         ("  const warnings=prediction.data_quality?.warnings||[];",
          "  window.bacazoGoalMargin?.(panel,prediction,e);\n  const warnings=prediction.data_quality?.warnings||[];"),
+        ("coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0",
+         "(state.model_public_leagues?state.model_public_leagues.includes(code):(coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0))"),
+        ("Nguồn lịch sử được pin SHA-256 theo hai ZIP gốc; dữ liệu lịch sử không đồng nghĩa lịch thi đấu live.",
+         "Lịch sử gốc được kiểm tra SHA-256 và bổ sung kết quả đã kết thúc từ nguồn được ghi bên dưới."),
+        (" const coverageRows=Object.entries(coverage)",
+         " const historySources=new Map(Object.values(state.model_history_updates||{}).map(item=>[item.source,item]));\n"
+         " for(const {source,license,url} of historySources.values()){"
+         "const credit=e('a','Lịch sử: '+source+' ('+license+')',e('p',null,scorelineCard));"
+         "credit.href=url;credit.target='_blank';credit.rel='noopener noreferrer';}\n const coverageRows=Object.entries(coverage)"),
         ("},5000);", "},300000);"),
     ))
     (output / 'assets' / 'app.js').write_text(app, encoding='utf-8')
@@ -231,6 +262,7 @@ def main():
     parser.add_argument('--state-file', type=Path)
     parser.add_argument('--trace-files', type=Path)
     parser.add_argument('--previous-home-url')
+    parser.add_argument('--history-cache', type=Path)
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -251,7 +283,7 @@ def main():
             state = json.loads(args.state_file.read_text(encoding='utf-8'))
         else:
             try:
-                state = read_live(review)
+                state = read_live(review, args.history_cache)
             except LiveCaptureUnavailable as exc:
                 if not args.previous_home_url:
                     raise

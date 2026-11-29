@@ -69,7 +69,7 @@ def archive_projection(season, path=ARCHIVE):
 
 class OwnerLiveView(CaptureView):
     def __init__(self,season, *, clock=None, calendar_evidence=DEFAULT_EVIDENCE, daily_review=None, capture_scheduler=None, expected_leagues=None,
-                 owner_schedule_path=DEFAULT_OWNER_SCHEDULE):
+                 owner_schedule_path=DEFAULT_OWNER_SCHEDULE, predictor=None):
         super().__init__(season, scheduler=capture_scheduler, expected_leagues=expected_leagues)
         self._state="STARTING"
         self._forecast_clock=clock or (lambda:datetime.now(timezone.utc))
@@ -108,7 +108,8 @@ class OwnerLiveView(CaptureView):
         self._review_stop=threading.Event()
         self._review_guard=threading.RLock()
         try:
-            self._model_predictor=(daily_review.load_predictor() if daily_review is not None else load_default_predictor(verify_sha256=True))
+            self._model_predictor=(daily_review.load_predictor() if daily_review is not None
+                                   else predictor if predictor is not None else load_default_predictor(verify_sha256=True))
             self._model_history_summary=self._model_predictor.history.summary()
         except (OSError,ValueError,KeyError,TypeError):
             self._model_history_error='HISTORY_UNAVAILABLE_OR_INVALID'
