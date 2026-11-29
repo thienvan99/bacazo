@@ -1,0 +1,24 @@
+{
+  "row": {
+    "computed_utc": "2026-11-29T14:10:13Z",
+    "day_ict": "2026-12-02",
+    "fixture_id": "r41:2ed5b2ccfefe08d21df3ea9672ca7a351039062b4fe2eb39abd1d0f6db908e05",
+    "kickoff_utc": "2026-12-01T19:45:00Z",
+    "schema": "BACAZO_FORECAST2_POISSON_V1",
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "sha256": "b42a67d07be983fed40795c6b6cbe0fc41f89ec4e14f163cc7af332b45564715"
+}

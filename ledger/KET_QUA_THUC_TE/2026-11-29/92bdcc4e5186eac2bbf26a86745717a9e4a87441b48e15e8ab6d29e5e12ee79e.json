@@ -1,0 +1,30 @@
+{
+  "away": "Cardiff City FC",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:92bdcc4e5186eac2bbf26a86745717a9e4a87441b48e15e8ab6d29e5e12ee79e",
+  "home": "Swansea City AFC",
+  "kickoff_utc": "2026-11-29T12:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-11-29T14:10:13Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880128",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "2501462",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
