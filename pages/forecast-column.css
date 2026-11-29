@@ -15,7 +15,6 @@
   color: #192c26;
 }
 .poisson-forecast h2 { margin: 0 0 5px; font-size: 17px; color: #134b35; }
-.poisson-forecast h3 { margin: 12px 0 4px; font-size: 12px; color: #345447; }
 .poisson-forecast-meta { margin: 0; line-height: 1.4; font-size: 11px; color: #4b6559; }
 .poisson-forecast-match { margin: 10px 0 6px; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
 .poisson-forecast dl { margin: 0; }
@@ -23,7 +22,6 @@
 .poisson-forecast dl > div + div { border-top: 1px solid #dbe7e1; }
 .poisson-forecast dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .poisson-forecast-scores > div:first-child { color: #16583d; }
-.poisson-forecast-goals > div:last-child { color: #16583d; font-weight: 700; }
 
 .owner-compact .owner-match-detail .owner-team-pair {
   font-size: 16px;

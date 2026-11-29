@@ -21,7 +21,7 @@ HOME_FIELDS = ('scope owner_live_view online version source_kind automatic_updat
                'calendar_summary team_history history_seasons model_history_quality source_attribution '
                'source_attribution_url model_live_feed_count model_live_feed_configured_count '
                'model_live_feed_missing_count model_open_matchday_enabled model_live_feed_network_authorized '
-               'schedule_provider source_build_summary model_history_updates').split()
+               'schedule_provider source_build_summary model_history_updates market_scores').split()
 FIXTURE_FIELDS = ('candidate_key league home away date season calendar_kind calendar_kickoff_utc '
                   'calendar_date_ict calendar_time_ict calendar_zone calendar_note source_time_raw source_provider').split()
 PREDICTION_FIELDS = ('fixture_id status probabilities_1x2 expected_goals top_scores model '
@@ -75,7 +75,7 @@ def assemble_history():
         pending.unlink(missing_ok=True)
 
 
-def read_live(review, history_cache=None, *, trial=False):
+def read_live(review, history_cache=None, *, trial=False, market_cache=None):
     assemble_history()
     from candidate.capture_authority_v3 import enable_owner_view
     from owner_live_view import OwnerLiveView
@@ -99,6 +99,11 @@ def read_live(review, history_cache=None, *, trial=False):
     if state['source_kind'] != 'LIVE_CAPTURE' or state['model_status'] not in ('READY', 'PARTIAL_OR_ERROR'):
         raise LiveCaptureUnavailable(f"Capture failed: {status.get('last_error_stage')} {status.get('last_error_code')}")
     state = review.shared_state(state, persist=False)
+    if market_cache is not None:
+        from market_scores import refresh
+        state['market_scores'] = refresh(state['fixtures'], os.environ.get('BACAZO_MARKET_KEY'), market_cache,
+                                         datetime.now(timezone.utc))
+        print('Second score forecasts:', len(state['market_scores']), flush=True)
     if trial:
         try:
             from score_fit import trial_predictor
@@ -256,7 +261,7 @@ def write_templates(output, review):
          "  const body=e('tbody',null,t),rowViews=new Map();\n"
          "  let activeRow=selected;\n"
          "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
-         "if(!comparison.hidden)renderPoisson(comparison,fixture,fixture?lookup(fixture):null,e);"
+         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.market_scores?.[fixture?.candidate_key],e);"
          "ownerHistoryDetail(right,fixture,ictDay());};\n"
          "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
          "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
@@ -354,6 +359,7 @@ def main():
     parser.add_argument('--previous-home-url')
     parser.add_argument('--history-cache', type=Path)
     parser.add_argument('--trial-model', action='store_true')
+    parser.add_argument('--market-cache', type=Path)
     args = parser.parse_args()
     files = set()
     if args.trace_files:
@@ -374,7 +380,7 @@ def main():
             state = json.loads(args.state_file.read_text(encoding='utf-8'))
         else:
             try:
-                state = read_live(review, args.history_cache, trial=args.trial_model)
+                state = read_live(review, args.history_cache, trial=args.trial_model, market_cache=args.market_cache)
             except LiveCaptureUnavailable as exc:
                 if not args.previous_home_url:
                     raise

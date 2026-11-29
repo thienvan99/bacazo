@@ -193,6 +193,9 @@ def capture(state,at=None,trial_predict=None):
                     'expected_goals':model.get('expected_goals') or {}}
                 if trial is not None:
                     row['model_trial'] = trial
+                market = state.get('market_scores', {}).get(f['candidate_key'])
+                if market and old.parse_utc(market['observed_utc']) <= saved < old.parse_utc(market['kickoff_utc']):
+                    row['market_scores'] = market
                 p=rid_path(PRED,day,ident)
                 if save_immutable(p,row):
                     save_immutable(record_hash_path(day,ident,'forecast'),{'sha256':old.sha(p),'day_ict':day,'fixture_id':ident})

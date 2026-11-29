@@ -9,8 +9,22 @@ TRIAL_ID = 'dixon-coles-mle-270-10-v1'
 def model_comparison(daily):
     groups = defaultdict(lambda: {'paired': 0, 'pending': 0, 'excluded': 0, 'scored': 0, 'r41_fallback': 0,
                                  'r41': [0, 0, 0.0, 0.0], 'trial': [0, 0, 0.0, 0.0]})
+    market = {'paired': 0, 'pending': 0, 'excluded': 0, 'scored': 0, 'r41_top3': 0, 'market_top3': 0}
     for day in daily.review_days():
         for forecast, result in daily.review_evidence(day):
+            alternative = forecast.get('market_scores')
+            if alternative:
+                market['paired'] += 1
+                if not forecast['pre_match_valid']:
+                    market['excluded'] += 1
+                elif result and result.get('score90') is not None:
+                    score = result['score90']
+                    market['scored'] += 1
+                    market['r41_top3'] += any(score == [s['home_goals'], s['away_goals']]
+                                              for s in forecast['top_scores'])
+                    market['market_top3'] += score in alternative['top3']
+                else:
+                    market['pending'] += 1
             trial = forecast.get('model_trial')
             if not trial or trial['model_id'] != TRIAL_ID:
                 continue
@@ -48,5 +62,5 @@ def model_comparison(daily):
     overall = {key: sum(g[key] for g in groups.values()) for key in ('paired', 'scored', 'pending', 'excluded', 'r41_fallback')}
     for key in ('r41', 'trial'):
         overall[key] = [sum(g[key][i] for g in groups.values()) for i in range(4)]
-    return {'trial_model': TRIAL_ID, 'overall': summarize(overall),
+    return {'trial_model': TRIAL_ID, 'overall': summarize(overall), 'market_score_top3': market,
             'by_league': {code: summarize(group) for code, group in sorted(groups.items())}}
