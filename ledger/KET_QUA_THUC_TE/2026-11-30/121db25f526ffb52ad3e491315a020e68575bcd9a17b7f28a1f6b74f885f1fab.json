@@ -1,0 +1,31 @@
+{
+  "away": "Sporting CP",
+  "day_ict": "2026-11-30",
+  "fixture_id": "r41:121db25f526ffb52ad3e491315a020e68575bcd9a17b7f28a1f6b74f885f1fab",
+  "home": "FC Porto",
+  "kickoff_utc": "2026-11-29T20:30:00Z",
+  "league_code": "pt.1",
+  "league_name": "Primeira Liga",
+  "observed_utc": "2026-11-30T01:22:20Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885387",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261129"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

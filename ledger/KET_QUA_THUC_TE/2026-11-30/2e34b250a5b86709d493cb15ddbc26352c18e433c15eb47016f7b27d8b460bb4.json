@@ -1,0 +1,30 @@
+{
+  "away": "Córdoba",
+  "day_ict": "2026-11-30",
+  "fixture_id": "r41:2e34b250a5b86709d493cb15ddbc26352c18e433c15eb47016f7b27d8b460bb4",
+  "home": "Cádiz",
+  "kickoff_utc": "2026-11-29T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-11-30T01:22:20Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    3
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883105",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261129"
+    },
+    {
+      "event_id": "2505880",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
