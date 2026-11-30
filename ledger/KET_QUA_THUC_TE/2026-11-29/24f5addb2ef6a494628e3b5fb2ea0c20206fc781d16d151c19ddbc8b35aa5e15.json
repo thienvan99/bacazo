@@ -1,0 +1,32 @@
+{
+  "away": "Lugano",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:24f5addb2ef6a494628e3b5fb2ea0c20206fc781d16d151c19ddbc8b35aa5e15",
+  "home": "Luzern",
+  "kickoff_utc": "2026-11-29T13:00:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-11-30T13:24:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493411",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4675"
+    },
+    {
+      "event_id": "89",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/68caeab2ee3001923febe6998e6ebb0c965d75f2/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-11-29T13:00:00Z"
+}

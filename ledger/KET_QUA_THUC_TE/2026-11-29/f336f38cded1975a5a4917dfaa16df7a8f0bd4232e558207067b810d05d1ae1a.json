@@ -1,0 +1,31 @@
+{
+  "away": "Hartberg",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:f336f38cded1975a5a4917dfaa16df7a8f0bd4232e558207067b810d05d1ae1a",
+  "home": "Ried",
+  "kickoff_utc": "2026-11-29T13:30:00Z",
+  "league_code": "at.1",
+  "league_name": "Austrian Bundesliga",
+  "observed_utc": "2026-11-30T13:24:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881741",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aut.1/scoreboard?dates=20261129"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

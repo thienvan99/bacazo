@@ -1,0 +1,32 @@
+{
+  "away": "St. Gallen",
+  "day_ict": "2026-11-29",
+  "fixture_id": "r41:250b6a960821fa75302e6faba37b31cc368827679f0074c93faec5b3a3336339",
+  "home": "Thun",
+  "kickoff_utc": "2026-11-29T15:30:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-11-30T13:24:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493413",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-29&l=4675"
+    },
+    {
+      "event_id": "91",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/68caeab2ee3001923febe6998e6ebb0c965d75f2/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-11-29T15:30:00Z"
+}
