@@ -1,10 +1,18 @@
-.dr-main{max-width:1720px}
+.dr-main{max-width:1100px}
 .dr-forecast-scroll{overflow-x:auto;max-width:100%;border:1px solid #e2e9f0;border-radius:7px}
-.dr-forecast-table{width:100%;min-width:980px;border-collapse:collapse;table-layout:auto}
+.dr-forecast-table{width:100%;min-width:1000px;border-collapse:collapse;table-layout:fixed}
 .dr-forecast-table th{background:#eff4fa;color:#344c68;font-size:12px;text-align:left}
-.dr-forecast-table td,.dr-forecast-table th{padding:6px 8px;vertical-align:middle}
+.dr-forecast-table td,.dr-forecast-table th{padding:6px;vertical-align:middle}
+/* Leave the match column flexible so long names can wrap. */
+.dr-forecast-table th:first-child{width:112px}
+.dr-forecast-table th:nth-child(2){width:128px}
+.dr-forecast-table th:nth-child(n+4):nth-child(-n+6){width:68px}
+.dr-forecast-table th:nth-child(7){width:250px}
+.dr-forecast-table th:last-child{width:152px}
+.dr-forecast-table td{overflow-wrap:anywhere}
 .dr-forecast-table .dr-fixture-name{font-size:13px;font-weight:700}
-.dr-forecast-table th:last-child,.dr-forecast-table .dr-result-cell{border-left:1px solid #dfe7ef;min-width:140px}
+.dr-forecast-table .owner-scoreline-inline{flex-wrap:wrap}
+.dr-forecast-table th:last-child,.dr-forecast-table .dr-result-cell{border-left:1px solid #dfe7ef}
 .dr-forecast-table .dr-result-cell{background:#f5f9fd}
 .dr-result-outcome{display:block;font-size:11px}
 .dr-real-score{font-size:15px;font-variant-numeric:tabular-nums;color:#17202b;white-space:nowrap}
