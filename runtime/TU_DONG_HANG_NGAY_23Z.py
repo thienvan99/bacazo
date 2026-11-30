@@ -98,8 +98,10 @@ def rows_for(day,which='forecast'):
                 need(row['schema']=='BALL20V2_RESULT_ROW_V1','INVALID_RESULT_SCHEMA_VERSION')
                 need(row.get('verification')=='TWO_INDEPENDENT_PUBLIC_SOURCES' and
                      len(row['source_refs'])==2 and
-                     {r['name'] for r in row['source_refs']} in (
-                         {'ESPN','TheSportsDB'},{'ESPN','Premier League'}),'INVALID_PROVIDERS')
+                     ({r['name'] for r in row['source_refs']} in (
+                         {'ESPN','TheSportsDB'},{'ESPN','Premier League'}) or
+                      row['league_code']=='ch.1' and
+                      {r['name'] for r in row['source_refs']}=={'TheSportsDB','OpenMatchday'}),'INVALID_PROVIDERS')
             need(type(row['score90']) is list and len(row['score90'])==2 and
                  all(type(v) is int and 0<=v<=100 for v in row['score90']),'INVALID_FINAL_SCORE')
             booked=old.parse_utc(row['kickoff_utc'])
@@ -299,10 +301,10 @@ def forecast2_for_home(fixtures, at):
     return forecasts
 
 
-def _provider_matches(forecasts,fetch=None,at=None):
+def _provider_matches(forecasts,fetch=None,at=None,*,swiss_results=None):
     # Exactly the same result policy for all newly captured dates.
     import XAC_MINH_KET_QUA_23Z as v
-    return v.resolve(forecasts,u,ESPN,fetch=fetch,at=at or utcnow())
+    return v.resolve(forecasts,u,ESPN,fetch=fetch,at=at or utcnow(),swiss_results=swiss_results)
 
 
 def schedule_changes():
@@ -351,7 +353,7 @@ def review_evidence(day):
     return [(p,r) for _,p,r in selected.values()]
 
 
-def collect(days=None,fetch=None,at=None):
+def collect(days=None,fetch=None,at=None,*,swiss_results=None):
     """Round-robin catch-up: handles arbitrary dates without a fixed day or request burst."""
     global _COLLECT_TURN
     at=at or utcnow()
@@ -361,6 +363,8 @@ def collect(days=None,fetch=None,at=None):
     all_pending=[];saved=[];all_errors=[]
     # Batches within the same cycle share one successful reading per feed URL.
     fetch_cycle=cache(fetch or u.read_json_https)
+    if swiss_results is not None:
+        swiss_results=cache(swiss_results)
     with LOCK:
         from XAC_MINH_KET_QUA_23Z import corrected_kickoff
         previous_changes=schedule_changes()
@@ -392,7 +396,8 @@ def collect(days=None,fetch=None,at=None):
                 for p in outstanding:
                     ident=p['fixture_id']
                     choice=changes.get(ident)
-                    if p.get('kickoff_status')=='REFERENCE_CLOCK_ONLY' and p['league_code'] in ESPN:
+                    if (p.get('kickoff_status')=='REFERENCE_CLOCK_ONLY' and p['league_code'] in ESPN
+                            and not (swiss_results is not None and p['league_code']=='ch.1')):
                         correction=corrected_kickoff(p,u,ESPN[p['league_code']],fetch_cycle,choice)
                         if correction:
                             choice=dict(correction,original_day=day)
@@ -403,7 +408,7 @@ def collect(days=None,fetch=None,at=None):
                     kickoff=old.parse_utc(choice['kickoff_utc'])
                     if old.parse_utc(p['computed_utc'])<kickoff:
                         effective.append(dict(p,kickoff_utc=choice['kickoff_utc'],espn_event_id=choice['event_id']))
-                matched,errors=_provider_matches(effective,fetch=fetch_cycle,at=at)
+                matched,errors=_provider_matches(effective,fetch=fetch_cycle,at=at,swiss_results=swiss_results)
                 all_errors.extend(errors)
                 for p in outstanding:
                     item=matched.get(p['fixture_id'])
@@ -415,7 +420,9 @@ def collect(days=None,fetch=None,at=None):
                         'status':'FINAL_90','score90':item['score90'],'observed_utc':fmt(at),
                         'verification':item['verification'],'source_refs':item['source_refs'],
                         **({'secondary_evidence':item['secondary_evidence']} if item.get('secondary_evidence') else {})}
-                    if ident in changes:
+                    if item.get('verified_kickoff_utc'):
+                        result['verified_kickoff_utc']=item['verified_kickoff_utc']
+                    elif ident in changes:
                         result['verified_kickoff_utc']=changes[ident]['kickoff_utc']
                     path=rid_path(RESULT,current_day,ident)
                     if save_immutable(path,result):

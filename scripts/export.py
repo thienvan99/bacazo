@@ -188,6 +188,18 @@ def read_published_home(url, reason):
     return state
 
 
+def read_swiss_results():
+    from candidate.open_matchday_adapter import parse_results_csv
+    from candidate.transport_plan import acquire_live, fetch_open_matchday_revision, plan_open_matchday_results
+
+    plan = plan_open_matchday_results('2026-27', 'ch.1', fetch_open_matchday_revision())
+    raw, _ = acquire_live(plan)
+    dataset = parse_results_csv(raw, season=plan.season, league=plan.league, revision=plan.revision,
+                                source_path=plan.url.split(plan.revision + '/', 1)[1])
+    return plan.url, [row for row in dataset['outcome_observations']
+                      if row['source_ref']['source_row_provider'] == 'soccerway']
+
+
 def write_review(output, review, state, now):
     today = now.astimezone(VIETNAM).date()
     dates = {review.DAY22, review.DAY24, today.isoformat()}
@@ -381,7 +393,7 @@ def main():
             # The cloud process starts fresh each hour, so rotate the pending date window by time.
             now = datetime.now(timezone.utc)
             review.daily._COLLECT_TURN = int(now.timestamp() // 3600)
-            result = review.daily.collect(at=now)
+            result = review.daily.collect(at=now, swiss_results=read_swiss_results)
             print('Review collection:', {key: result[key] for key in ('new_results', 'attempted', 'pending')}, flush=True)
             if result['provider_errors']:
                 print('Review provider errors:', result['provider_errors'][:20], flush=True)

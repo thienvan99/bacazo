@@ -13,7 +13,7 @@ ESPN_SINGLE = 'ESPN_FINAL90_SDB_NOT_FOUND_QA'
 TWO_SOURCES = 'TWO_INDEPENDENT_PUBLIC_SOURCES'
 # IDs from public TheSportsDB league catalogue; opt-in per league, no guessed IDs.
 SDB_LEAGUES = {'en':'4328','es':'4335','it':'4332','es.2':'4400','fr.2':'4401','tr.1':'4339',
-               'de':'4331','fr':'4334','en.2':'4329'}
+               'de':'4331','fr':'4334','en.2':'4329','ch.1':'4675'}
 SDB_BASE = 'https://www.thesportsdb.com/api/v1/json/123/eventsday.php'
 ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
 LEAGUE_API = 'https://fantasy.premierleague.com/api/'
@@ -87,22 +87,58 @@ def league_result(forecast, qa, fetch):
     return None
 
 
-def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
+def swiss_result(forecast, qa, events, sdb_url, feed, at):
+    """Cross-check a Swiss league final with the independent Soccerway result file."""
+    kick = qa.old.parse_utc(forecast['kickoff_utc'])
+    saved = qa.old.parse_utc(forecast['computed_utc'])
+    season = forecast['season'][:4] + '-20' + forecast['season'][-2:]
+    finals = []
+    for event in events:
+        ident = str(event.get('idEvent') or '')
+        if (event.get('strSport') != 'Soccer' or str(event.get('idLeague')) != SDB_LEAGUES['ch.1']
+                or event.get('strSeason') != season or not ident.isdecimal()):
+            continue
+        score = qa.guess_sdb(forecast, event)
+        if score is not None:
+            finals.append((ident, qa.sdb_kickoff(event), score))
+    if len(finals) != 1:
+        return None, len(finals) > 1
+    ident, stamp, score = finals[0]
+    if (saved >= stamp or at < stamp + timedelta(minutes=110)
+            or stamp.astimezone(qa.ICT).date() != kick.astimezone(qa.ICT).date()):
+        return None, False
+    url, rows = feed
+    matches = [row for row in rows if row['date'] == stamp.date().isoformat()
+               and qa.name_ok(row['home'], forecast['home'], 'ch.1')
+               and qa.name_ok(row['away'], forecast['away'], 'ch.1')]
+    if len(matches) != 1 or matches[0]['source_score'] != score:
+        return None, bool(matches)
+    return {'score90': score, 'verification': TWO_SOURCES, 'verified_kickoff_utc': qa.z(stamp),
+            'source_refs': [
+                {'name': 'TheSportsDB', 'url': sdb_url, 'event_id': ident},
+                {'name': 'OpenMatchday', 'url': url, 'upstream': 'soccerway',
+                 'event_id': str(matches[0]['source_ref']['row_index'])},
+            ]}, False
+
+
+def resolve(forecasts, qa, espn_codes, fetch=None, at=None, *, swiss_results=None):
     """Return ({fixture_id: immutable QA candidate}, errors) with explicit evidence.
 
-    Rejects any conflicting provider score, duplicate ESPN match, malformed ESPN
-    event, unconfirmed final status, early match, or lack of SDB HTTP_JSON_OK.
-    The ESPN-only fallback is intentionally delayed to kickoff+170min.
+    ESPN-only evidence still requires a successful TheSportsDB lookup and a
+    170-minute delay. Swiss scores require agreement from both Swiss feeds.
     """
     at = at or datetime.now(timezone.utc)
     if at.tzinfo is None or at.utcoffset() is None:
         raise ValueError('NAIVE_CHECK_CLOCK')
     old = qa.old
     urls={}
-    metadata={}
     for p in forecasts:
         kick=old.parse_utc(p['kickoff_utc'])
         if at<kick+timedelta(minutes=110):
+            continue
+        if swiss_results is not None and p['league_code']=='ch.1':
+            day=kick.date().isoformat()
+            urls[('SDB',SDB_LEAGUES['ch.1'],day)]=SDB_BASE+'?d='+day+'&l='+SDB_LEAGUES['ch.1']
             continue
         league=espn_codes.get(p['league_code'])
         if not league:continue
@@ -137,10 +173,26 @@ def resolve(forecasts, qa, espn_codes, fetch=None, at=None):
             except (OSError,ValueError,TimeoutError,TypeError,KeyError) as exc:
                 errors.append({'provider':key[0],'route':key[1],'date':key[2],
                                'reason':type(exc).__name__})
+    swiss_feed=None
+    if swiss_results is not None and any(key[:2]==('SDB',SDB_LEAGUES['ch.1']) and data.get('events')
+                                         for key,data in outputs.items()):
+        try:
+            swiss_feed=swiss_results()
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            errors.append({'provider':'OpenMatchday','route':'ch.1','reason':type(exc).__name__})
     verified={}
     for p in forecasts:
         kick=old.parse_utc(p['kickoff_utc'])
         if at<kick+timedelta(minutes=110):continue
+        if swiss_results is not None and p['league_code']=='ch.1':
+            key=('SDB',SDB_LEAGUES['ch.1'],kick.date().isoformat())
+            if swiss_feed is not None and key in outputs:
+                item, conflict=swiss_result(p,qa,outputs[key].get('events') or [],urls[key],swiss_feed,at)
+                if item is not None:
+                    verified[p['fixture_id']]=item
+                if conflict:
+                    errors.append({'reason':'PROVIDER_SCORE_CONFLICT_OR_AMBIGUOUS','fixture_id':p['fixture_id']})
+            continue
         league=espn_codes.get(p['league_code'])
         if not league:continue
         key=('ESPN',league,kick.strftime('%Y%m%d'))

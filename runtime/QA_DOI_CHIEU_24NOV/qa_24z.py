@@ -73,10 +73,13 @@ _RESULT_NAMES = {
         ('1. FSV Mainz 05', 'Mainz'), ('FC Schalke 04', 'Schalke 04'),
         ('Hamburger SV', 'Hamburg SV'), ('FC Bayern München', 'Bayern Munich'),
         ('TSG 1899 Hoffenheim', 'TSG Hoffenheim', 'Hoffenheim'), ('FC Augsburg', 'Augsburg'),
+        ('Bayer 04 Leverkusen', 'Bayer Leverkusen'),
     ),
     'de.2': (
         ('FC St. Pauli', 'St. Pauli'), ('1. FC Kaiserslautern', 'Kaiserslautern'),
         ('Hertha BSC', 'Hertha Berlin'), ('VfL Osnabrück', 'VfL Osnabruck'),
+        ('DSC Arminia Bielefeld', 'Arminia Bielefeld'),
+        ('Eintracht Braunschweig', 'TSV Eintracht Braunschweig'),
     ),
     'fr': (
         ('Angers SCO', 'Angers'), ('Racing Club de Lens', 'Lens'),
@@ -84,9 +87,19 @@ _RESULT_NAMES = {
         ('OGC Nice', 'Nice'), ('ES Troyes AC', 'Troyes'),
         ('Paris Saint-Germain FC', 'Paris Saint-Germain'), ('FC Lorient', 'Lorient'),
         ('RC Strasbourg Alsace', 'Strasbourg'),
+        ('Olympique de Marseille', 'Marseille'),
         ('Toulouse FC', 'Toulouse'), ('Stade Rennais FC 1901', 'Stade Rennais FC', 'Stade Rennais', 'Rennes'),
     ),
-    'nl.1': (('Excelsior Rotterdam', 'Excelsior'), ('PSV', 'PSV Eindhoven')),
+    'nl.1': (
+        ('Excelsior Rotterdam', 'Excelsior'), ('PSV', 'PSV Eindhoven'),
+        ('Feyenoord', 'Feyenoord Rotterdam'), ('Ajax', 'Ajax Amsterdam'),
+        ('sc Heerenveen', 'Heerenveen'), ('AZ', 'AZ Alkmaar'),
+    ),
+    'at.1': (
+        ('Sturm Graz', 'SK Sturm Graz'), ('Tirol', 'WSG Swarovski Tirol'),
+        ('Ried', 'SV Josko Ried'), ('Hartberg', 'TSV Hartberg'),
+        ('Salzburg', 'RB Salzburg'), ('LASK', 'LASK Linz'),
+    ),
     'pt.1': (
         ('Moreirense FC', 'Moreirense'), ('FC Arouca', 'Arouca'), ('Rio Ave FC', 'Rio Ave'),
         ('Académico', 'Académico de Viseu'), ('FC Alverca', 'Alverca'),
@@ -96,6 +109,8 @@ _RESULT_NAMES = {
     'tr.1': (
         ('Gaziantep', 'Gaziantep FK'), ('Amedspor', 'Amed SFK'),
         ('Gençlerbirligi', 'Genclerbirligi'),
+        ('Çorum', 'Çorum FK'), ('Eyüpspor', 'Eyupspor'),
+        ('Fenerbahçe', 'Fenerbahce'), ('Erzurumspor', 'Erzurum BB', 'Erzurumspor FK'),
     ),
 }
 
