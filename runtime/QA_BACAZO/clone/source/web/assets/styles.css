@@ -101,12 +101,12 @@
 .owner-compact-toolbar .date-group .date-picker{width:132px;max-width:100%}
 .owner-compact-toolbar .tz-note{display:block;border:0;padding:0;margin:4px 0 0;font-size:11px;white-space:normal}
 .owner-compact-toolbar .owner-search-group,.owner-compact-toolbar .owner-limit-group{gap:0}
-.owner-compact .owner-match-layout{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:12px;align-items:start}
+.owner-compact .owner-match-layout{grid-template-columns:minmax(875px,2fr) minmax(0,1fr);gap:12px;align-items:start}
 .owner-compact .owner-match-list,.owner-compact .owner-detail{padding:13px;margin-bottom:0;border-radius:14px}
 .owner-compact .owner-match-list h2,.owner-compact .owner-detail>h2{font-size:19px;line-height:1.25;margin:0 0 8px}
 .owner-compact .owner-detail>h2{padding:5px 10px}
 .owner-compact .owner-sort-note{font-size:11px;margin:0 0 8px;line-height:1.4}
-.owner-compact .owner-fixtures{min-width:555px}
+.owner-compact .owner-fixtures{min-width:830px}
 .owner-compact .owner-fixtures th{padding:7px 6px;font-size:12px}
 .owner-compact .owner-fixtures td{padding:6px 6px;font-size:12px;line-height:1.35}
 .owner-compact .owner-fixtures td:nth-child(3){min-width:120px}
@@ -130,7 +130,8 @@
 .owner-history-details summary{cursor:pointer;font-weight:650;padding:4px 0}
 .owner-compact .owner-bottom-info{margin-top:12px}
 @media(max-width:1320px){.owner-compact .owner-compact-toolbar{grid-template-columns:minmax(300px,1fr) minmax(380px,1fr)}.owner-compact-toolbar .owner-limit-group{max-width:180px}}
-@media(max-width:950px){.owner-compact .owner-match-layout{grid-template-columns:minmax(0,1fr)}.owner-compact .owner-compact-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1280px){.owner-compact .owner-match-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:950px){.owner-compact .owner-compact-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:700px){#app:has(#view.owner-compact) .site-header{min-height:56px}#view.owner-compact{padding:9px 8px 24px}.owner-compact .owner-compact-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,110px);gap:8px;padding:10px}.owner-compact-toolbar .date-group,.owner-compact-toolbar .owner-league-group{grid-column:1/-1}.owner-compact-toolbar .filter-chip{min-height:36px}.owner-compact .owner-match-list,.owner-compact .owner-detail{padding:10px}.owner-compact .owner-team-pair{font-size:16px}.owner-compact .owner-probs .large-prob strong{font-size:20px}}
 
 /* Home match filters. */
@@ -161,16 +162,15 @@
 .owner-scoreline-card span{font-size:14px;font-weight:750;color:#344c68;font-variant-numeric:tabular-nums}
 .owner-scoreline-card small{font-size:10px;color:#687990}
 .owner-scoreline-card.owner-scoreline-top{border-color:#9bc9a4;background:#f0f8f1}
-.owner-scoreline-row td{padding:4px 10px 7px;border-top:0;background:#fbfcfe}
-.owner-scoreline-row-selected td{background:#f7fbff}
-.owner-scoreline-inline{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;min-height:27px}
+.owner-fixtures .owner-scoreline-cell{border-left:1px solid #e3eaf3}
+.owner-scoreline-inline{display:flex;align-items:center;justify-content:center;gap:4px;min-height:27px;white-space:nowrap}
 .owner-scoreline-inline-label{margin-right:2px;color:#52647d;font-size:11px;font-weight:750}
-.owner-scoreline-inline-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #e3eaf3;border-radius:8px;background:#f7fafc;font-variant-numeric:tabular-nums}
+.owner-scoreline-inline-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #e3eaf3;border-radius:8px;background:#f7fafc;font-variant-numeric:tabular-nums}
 .owner-scoreline-inline-chip small{color:#687990;font-size:10px}
 .owner-scoreline-inline-chip strong{color:var(--ink);font-size:13px}
 .owner-scoreline-inline-chip.owner-scoreline-inline-top{border-color:#9bc9a4;background:#f0f8f1}
 .owner-scoreline-inline-empty{color:#7a8798;font-size:11px}
-@media(max-width:700px){.owner-scoreline-inline{justify-content:flex-start;gap:4px}.owner-scoreline-inline-chip{padding:4px 6px}.owner-scoreline-inline-chip strong{font-size:12px}}
+@media(max-width:700px){.owner-scoreline-inline-chip strong{font-size:12px}.owner-compact .owner-fixture-scroll{max-height:min(55vh,420px)!important}}
 .owner-scoreline-coverage{margin-top:12px}
 .owner-scoreline-coverage .clean-table{max-width:100%;overflow:auto}
 .owner-scoreline-coverage .simple-table{min-width:700px}

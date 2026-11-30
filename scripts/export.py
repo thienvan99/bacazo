@@ -251,31 +251,6 @@ def write_templates(output, review):
          " const formDetails=e('details',null,panel,'forecast-disclosure');"
          "e('summary','Phong độ 5 trận gần nhất',formDetails);"
          "const form=e('section',null,formDetails,'owner-form');"),
-        ("right=e('div',null,grid);",
-         "comparison=e('section',null,grid,'panel poisson-forecast'),right=e('div',null,grid,'owner-match-detail');\n"
-         " const renderPoisson=window.bacazoPoissonForecast;\n"
-         " comparison.hidden=typeof renderPoisson!=='function';\n"
-         " grid.classList.toggle('has-poisson-forecast',!comparison.hidden);"),
-        ("  const body=e('tbody',null,t);\n  for(const f of rows){",
-         "  const body=e('tbody',null,t),rowViews=new Map();\n"
-         "  let activeRow=selected;\n"
-         "  const renderSelection=fixture=>{comparison.replaceChildren();right.replaceChildren();"
-         "if(!comparison.hidden)renderPoisson(comparison,fixture,state.forecast2?.[fixture?.candidate_key],e,state.odds_api_status);"
-         "ownerHistoryDetail(right,fixture,ictDay());};\n"
-         "  const setSelected=(fixture,active)=>{const row=rowViews.get(fixture);"
-         "if(!row)return;row.tr.classList.toggle('owner-selected',active);"
-         "row.scoreRow.classList.toggle('owner-scoreline-row-selected',active);"
-         "row.button.setAttribute('aria-pressed',String(active));};\n"
-         "  for(const f of rows){"),
-        ("const update=(focusKey=null)=>{left.replaceChildren();right.replaceChildren();",
-         "const update=(focusKey=null)=>{left.replaceChildren();"),
-        ("b.onclick=()=>{ownerFixture=f.candidate_key;update();};",
-         "b.onclick=()=>{if(activeRow===f)return;setSelected(activeRow,false);"
-         "ownerFixture=f.candidate_key;activeRow=f;setSelected(f,true);renderSelection(f);};"),
-        ("scoreCell.colSpan=6;\n   const scoreSummary",
-         "scoreCell.colSpan=6;rowViews.set(f,{tr,scoreRow,button:b});\n   const scoreSummary"),
-        ("ownerHistoryDetail(right,selected,ictDay());if(focus)focus.focus();",
-         "renderSelection(selected);if(focus)focus.focus();"),
         ("coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0",
          "(state.model_public_leagues?state.model_public_leagues.includes(code):(coverage[code]?.live_fixture_feed&&coverage[code]?.predicted_fixtures>0))"),
         ("Nguồn lịch sử được pin SHA-256 theo hai ZIP gốc; dữ liệu lịch sử không đồng nghĩa lịch thi đấu live.",
@@ -315,7 +290,7 @@ def write_templates(output, review):
     styles = '\n'.join((assets / name).read_text(encoding='utf-8')
                        for name in ('styles.css', 'score-analysis.css', 'forecast-column.css'))
     scripts = '\n;\n'.join((assets / name).read_text(encoding='utf-8')
-                           for name in ('goal-margin.js', 'poisson-forecast.js', 'app.js'))
+                           for name in ('goal-margin.js', 'app.js'))
     if '</style' in styles.casefold() or '</script' in scripts.casefold():
         raise ValueError('Homepage asset contains an HTML closing tag')
     html = text_with_changes(html, (
@@ -347,7 +322,8 @@ def write_templates(output, review):
          'Không thể tải dữ liệu Đối chiếu. Anh thử tải lại trang.'),
     ))
     # Publish immutable URLs so a previously opened review cannot mix JS and CSS versions.
-    review_assets = {'daily-review.js': js.encode('utf-8'),
+    review_assets = {'styles.css': (assets / 'styles.css').read_bytes(),
+                     'daily-review.js': js.encode('utf-8'),
                      'daily-review-compact.css': review.REVIEW_CSS.read_bytes()}
     for name, content in review_assets.items():
         original = Path(name)

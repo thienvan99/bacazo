@@ -291,8 +291,9 @@ function ownerMatchScreen(target,range,toolbar=null,matchFilters=toolbar){
  const lg=e('div',null,filters,'owner-league-group');e('span','Giải đấu',lg,'filter-label');const chips=e('div',null,lg,'filter-controls');const leagueButtons=[];
  const search=e('label',null,controls,'owner-search-group');e('span','Tìm đội bóng',search,'filter-label');const q=e('input',null,search,'date-picker');q.type='search';q.placeholder='Nhập tên đội bóng';q.setAttribute('aria-label','Tìm đội');q.value=ownerQuery;
  const limitGroup=e('label',null,controls,'owner-limit-group');e('span','Số trận hiển thị',limitGroup,'filter-label');const limit=e('select',null,limitGroup,'date-picker');limit.setAttribute('aria-label','Số trận hiển thị');for(const [k,v] of [['all','Tất cả'],['5','5 trận'],['10','10 trận']]){const o=e('option',v,limit);o.value=k;}limit.value=ownerLimit;
- const grid=e('div',null,target,'dashboard-layout owner-match-layout');const left=e('section',null,grid,'panel pad-panel owner-match-list'),right=e('div',null,grid);
- const update=(focusKey=null)=>{left.replaceChildren();right.replaceChildren();
+ const grid=e('div',null,target,'dashboard-layout owner-match-layout');const left=e('section',null,grid,'panel pad-panel owner-match-list'),right=e('div',null,grid,'owner-match-detail');
+ const renderSelection=fixture=>{right.replaceChildren();ownerHistoryDetail(right,fixture,ictDay());};
+ const update=(focusKey=null)=>{left.replaceChildren();
   const term=ownerQuery.trim().toLocaleLowerCase(),index=new Map();for(const p of state.model_predictions||[])if(!index.has(p.fixture_id))index.set(p.fixture_id,p);const lookup=f=>ownerPrediction(f,index);
   const base=state.fixtures.filter(f=>(!range||matchesDate(f,range))&&(ownerLeague==='all'||ownerModelCode(f.league)===ownerLeague)&&(!term||(f.home+' '+f.away).toLocaleLowerCase().includes(term)));
   const sorted=ownerSortRows(base,ownerSort,lookup),rows=ownerLimit==='all'?sorted:sorted.slice(0,Number(ownerLimit));
@@ -301,32 +302,40 @@ function ownerMatchScreen(target,range,toolbar=null,matchFilters=toolbar){
   e('p','Chọn tiêu đề Ngày / giờ VN, Chủ nhà, Hòa hoặc Khách để sắp xếp tăng/giảm. Xác suất xem trước, chưa khóa chính thức.',left,'owner-sort-note');
   const wrap=e('div',null,left,'clean-table owner-fixture-scroll'),t=e('table',null,wrap,'simple-table owner-fixtures'),head=e('tr',null,e('thead',null,t));
   let focus=null;
-  for(const [label,key] of [['Giải',null],['Ngày / giờ VN','date'],['Trận',null],['Chủ nhà','home'],['Hòa','draw'],['Khách','away']]){
-   const th=e('th',key?null:label,head);if(!key)continue;
+  for(const [label,key] of [['Giải',null],['Ngày / giờ VN','date'],['Trận',null],['Chủ nhà','home'],['Hòa','draw'],['Khách','away'],['Dự báo tỷ số',null]]){
+   const th=e('th',key?null:label,head);th.scope='col';if(!key)continue;
    const active=ownerSort.key===key;th.setAttribute('aria-sort',active?(ownerSort.dir==='asc'?'ascending':'descending'):'none');
    const b=e('button',label+' '+(active?(ownerSort.dir==='asc'?'↑':'↓'):'↕'),th,'owner-sort-button'+(active?' owner-sort-active':''));b.type='button';b.setAttribute('aria-label','Sắp xếp '+label);b.title=active?'Đảo chiều sắp xếp':key==='date'?'Từ sớm đến muộn':'Từ cao xuống thấp';if(focusKey===key)focus=b;
    b.onclick=()=>{ownerSort={key,dir:active?(ownerSort.dir==='asc'?'desc':'asc'):key==='date'?'asc':'desc'};update(key);};
   }
   const body=e('tbody',null,t);
+  let activeRow,activeButton;
   for(const f of rows){
    const tr=e('tr',null,body,selected===f?'owner-selected':'');const prediction=lookup(f);
    e('td',ownerLeagueLabel(f.league),tr);const clockCell=e('td',fixtureDay(f)+' · '+fixtureClock(f).replace(' (tham khảo)','')+(f.calendar_kind&&!f.calendar_date_ict?' (ngày nguồn)':''),tr);clockCell.title=timeLabel(f);
-   const cell=e('td',null,tr);const b=e('button',f.home+' – '+f.away,cell,'owner-fixture-button');b.type='button';b.setAttribute('aria-pressed',String(selected===f));b.onclick=()=>{ownerFixture=f.candidate_key;update();};
+   const cell=e('td',null,tr);const b=e('button',f.home+' – '+f.away,cell,'owner-fixture-button');b.type='button';b.setAttribute('aria-pressed',String(selected===f));
+   if(selected===f){activeRow=tr;activeButton=b;}
+   b.onclick=()=>{
+    if(activeButton===b)return;
+    activeRow.classList.remove('owner-selected');
+    activeButton.setAttribute('aria-pressed','false');
+    activeRow=tr;activeButton=b;ownerFixture=f.candidate_key;
+    tr.classList.add('owner-selected');
+    b.setAttribute('aria-pressed','true');
+    renderSelection(f);
+   };
    for(const key of ['home_win','draw','away_win']){const td=e('td',null,tr,'owner-prob-cell'),value=prediction?.probabilities_1x2?.[key];const maximum=prediction?Math.max(prediction.probabilities_1x2.home_win,prediction.probabilities_1x2.draw,prediction.probabilities_1x2.away_win):null;e('span',Number.isFinite(value)?(value*100).toFixed(2)+'%':'—',td,'owner-prob-chip'+(prediction&&value===maximum?' owner-max':''));}
-   const scoreRow=e('tr',null,body,'owner-scoreline-row'+(selected===f?' owner-scoreline-row-selected':''));const scoreCell=e('td',null,scoreRow);scoreCell.colSpan=6;
-   const scoreSummary=e('div',null,scoreCell,'owner-scoreline-inline');e('span','Dự báo tỷ số:',scoreSummary,'owner-scoreline-inline-label');
+   const scoreCell=e('td',null,tr,'owner-scoreline-cell');
+   const scoreSummary=e('div',null,scoreCell,'owner-scoreline-inline');
    const scoreItems=ownerScorelineItems(prediction);
-   if(scoreItems.length){for(const item of scoreItems){const chip=e('span',null,scoreSummary,'owner-scoreline-inline-chip'+(item.rank==='KB 1'?' owner-scoreline-inline-top':''));e('small',item.rank,chip);e('strong',item.score,chip);if(Number.isFinite(item.probability))chip.title='Xác suất '+(item.probability*100).toFixed(2)+'%';chip.setAttribute('aria-label',item.rank+' tỷ số '+item.score+(Number.isFinite(item.probability)?', xác suất '+(item.probability*100).toFixed(2)+'%':''));}}
+   if(scoreItems.length){e('span','R41',scoreSummary,'owner-scoreline-inline-label');for(const item of scoreItems){const chip=e('span',null,scoreSummary,'owner-scoreline-inline-chip'+(item.rank==='KB 1'?' owner-scoreline-inline-top':''));e('small',item.rank,chip);e('strong',item.score,chip);if(Number.isFinite(item.probability))chip.title='Xác suất '+(item.probability*100).toFixed(2)+'%';chip.setAttribute('aria-label',item.rank+' tỷ số '+item.score+(Number.isFinite(item.probability)?', xác suất '+(item.probability*100).toFixed(2)+'%':''));}}
    else e('span','Chưa có dự báo',scoreSummary,'owner-scoreline-inline-empty');
   }
-  // R41 23AC UI only: size the Home fixture viewport to 15 complete fixtures (each has a scoreline subrow).
-  // Keep all source fixtures and scrolling; do not change filters, sorting or prediction logic.
-  const scoreRows=body.querySelectorAll('tr.owner-scoreline-row');
-  if(scoreRows.length>15){
-   const tail=scoreRows[14].getBoundingClientRect().bottom;
+  if(body.rows.length>15){
+   const tail=body.rows[14].getBoundingClientRect().bottom;
    wrap.style.maxHeight=Math.ceil(tail-wrap.getBoundingClientRect().top+2)+'px';
   }else wrap.style.maxHeight='none';
-  if(!rows.length)e('p','Không có trận trong bộ lọc này.',left);ownerHistoryDetail(right,selected,ictDay());if(focus)focus.focus();
+  if(!rows.length)e('p','Không có trận trong bộ lọc này.',left);renderSelection(selected);if(focus)focus.focus();
  };
  for(const [k,v] of [['all',leagueChoices.length+' giải'],...leagueChoices]){const b=e('button',v,chips,'filter-chip');b.type='button';leagueButtons.push([k,b]);b.onclick=()=>{ownerLeague=k;paintLeague();update();};}
  function paintLeague(){for(const [k,b] of leagueButtons){b.className='filter-chip'+(k===ownerLeague?' active':'');b.setAttribute('aria-pressed',String(k===ownerLeague));}}
