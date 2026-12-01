@@ -1,0 +1,117 @@
+{
+  "away": "Pau FC",
+  "computed_utc": "2026-12-01T19:13:27Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-02",
+    "history_age_days": 396,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2025-11-03",
+    "league_history_matches_before_fixture": 1012,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 396 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-12-05",
+  "expected_goals": {
+    "away": 1.1613402760189864,
+    "home": 1.6466891258476815
+  },
+  "fixture_id": "r41:d71296f36eb6eec2be6d8273579d14880b39a3770112d5eae8dee51f0b94cef6",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "US Boulogne CO",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-04T19:00:00Z",
+  "league_code": "fr.2",
+  "league_name": "Ligue 2",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-11-22",
+    "expected_goals": {
+      "away": 1.1613402760189864,
+      "home": 1.6466891258476815
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "1e687bca79681d8f1fe63c422a36df6bb7a2444bd388db89c7afebc89454eafb",
+      "openligadb-bl2-2026": "f669d03b403c64dba7d01e541e96703d031c9275f31048ac27e3367fa4968b41",
+      "openligadb-bl3-2026": "d4ea5eb0df591c205ab5f674aa73445664ba826f2a9ae36a18800b73ea17f27a",
+      "openligadb-pl-2026": "677e3b59f12314b5609ae4b4a1b81aedc2e148d740874df7770d0d17667f9916"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.26331820955037716,
+      "draw": 0.2556071664680235,
+      "home_win": 0.4810746239815993
+    },
+    "r41_fallback": true,
+    "rho": -0.05,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.26331820955037716,
+    "draw": 0.2556071664680235,
+    "home_win": 0.4810746239815993
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"fr.2\",\"us boulogne co\",\"pau fc\"]",
+  "source_revision": {
+    "open_matchday": "68caeab2ee3001923febe6998e6ebb0c965d75f2",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12112916691742927,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09498194380281881,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.09356640628840703,
+      "score": "1-0"
+    }
+  ]
+}
