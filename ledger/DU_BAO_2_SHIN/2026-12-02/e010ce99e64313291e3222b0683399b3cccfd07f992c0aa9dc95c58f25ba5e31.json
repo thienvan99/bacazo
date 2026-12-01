@@ -1,0 +1,26 @@
+{
+  "row": {
+    "computed_utc": "2026-12-01T01:58:18Z",
+    "day_ict": "2026-12-02",
+    "fixture_id": "r41:e010ce99e64313291e3222b0683399b3cccfd07f992c0aa9dc95c58f25ba5e31",
+    "kickoff_utc": "2026-12-01T20:00:00Z",
+    "observed_utc": "2026-12-01T01:58:18Z",
+    "schema": "BACAZO_FORECAST2_SHIN_POISSON_V1",
+    "source_kickoff_utc": "2026-12-01T20:00:00Z",
+    "top3": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sha256": "0c2e8b63d045875a0c8047e50bda3c0542c1a8a2dba9eb305eb6a60bf982d6cd"
+}
