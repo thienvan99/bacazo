@@ -1,0 +1,108 @@
+{
+  "away": "Brighton & Hove Albion FC",
+  "computed_utc": "2026-12-02T15:38:26Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-02",
+    "history_age_days": 6,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-11-29",
+    "league_history_matches_before_fixture": 1476,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-12-05",
+  "expected_goals": {
+    "away": 1.5677618321309668,
+    "home": 1.3829119335014035
+  },
+  "fixture_id": "r41:f4d4f1331fe7c104832dc818eba1f86cd035f4e0886f888d488634a31dc8a89c",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Nottingham Forest FC",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-11-22",
+    "expected_goals": {
+      "away": 1.6673372065701932,
+      "home": 1.1280567903447734
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "5d7778740f31a5d44cb77c8add4840570bc8ddaf1101493efc27cb3618d32076",
+      "openligadb-bl2-2026": "e8246f5305741466780b300a9b8cb1879cab687344fa72363d42ca69a04131a6",
+      "openligadb-bl3-2026": "2bcadcfa3d0979bdc3e4359c944c953babf8a006328058f0052c0be7db40b07b",
+      "openligadb-pl-2026": "677e3b59f12314b5609ae4b4a1b81aedc2e148d740874df7770d0d17667f9916"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.49275702124314247,
+      "draw": 0.256372854631436,
+      "home_win": 0.25087012412542103
+    },
+    "r41_fallback": false,
+    "rho": -0.0592977807228926,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.4131444381392977,
+    "draw": 0.255507622826764,
+    "home_win": 0.3313479390339388
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en\",\"Nottingham Forest FC\",\"Brighton & Hove Albion FC\"]",
+  "source_revision": {
+    "open_matchday": "1e6b79e3a40c2883233fa72e5a7523a0f69a7c5e",
+    "openfootball": "e6744429ee395bc86f247348c6184bb08d4eb361"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.11907006101856116,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 2,
+      "home_goals": 1,
+      "probability": 0.08889214143543117,
+      "score": "1-2"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.07841114681205168,
+      "score": "2-1"
+    }
+  ]
+}
