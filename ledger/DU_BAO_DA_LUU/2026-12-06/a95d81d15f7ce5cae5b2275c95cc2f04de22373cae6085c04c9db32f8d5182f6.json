@@ -1,0 +1,121 @@
+{
+  "away": "Almería",
+  "computed_utc": "2026-12-03T18:09:00Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-04",
+    "history_age_days": 398,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2025-11-03",
+    "league_history_matches_before_fixture": 1277,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 398 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-12-06",
+  "expected_goals": {
+    "away": 1.0170951179201402,
+    "home": 1.3800436206401163
+  },
+  "fixture_id": "r41:a95d81d15f7ce5cae5b2275c95cc2f04de22373cae6085c04c9db32f8d5182f6",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Castellón",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-06T15:15:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-11-22",
+    "expected_goals": {
+      "away": 1.0170951179201402,
+      "home": 1.3800436206401163
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "5d7778740f31a5d44cb77c8add4840570bc8ddaf1101493efc27cb3618d32076",
+      "openligadb-bl2-2026": "e8246f5305741466780b300a9b8cb1879cab687344fa72363d42ca69a04131a6",
+      "openligadb-bl3-2026": "2bcadcfa3d0979bdc3e4359c944c953babf8a006328058f0052c0be7db40b07b",
+      "openligadb-pl-2026": "3aab182fe7736c0f7811b42b7e44089b789460116850a5433c5b24c740f115e2"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.27048855158095236,
+      "draw": 0.2838962927320038,
+      "home_win": 0.4456151556870441
+    },
+    "r41_fallback": true,
+    "rho": -0.05,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.27048855158095236,
+    "draw": 0.2838962927320038,
+    "home_win": 0.4456151556870441
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"es.2\",\"castellón\",\"almería\"]",
+  "source_revision": {
+    "open_matchday": "1a603f985cb72569409523d5fb346ae9a81e975a",
+    "openfootball": "e0819dc1af0f2e38c95e7c402529725d16316b71"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.1340848023391616,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.11916846995081776,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 0,
+      "probability": 0.09736288335893985,
+      "score": "0-0"
+    }
+  ]
+}

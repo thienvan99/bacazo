@@ -1,0 +1,31 @@
+{
+  "away": "Leeds United FC",
+  "day_ict": "2026-12-03",
+  "fixture_id": "r41:493cf40d2104b6f3aa3e7f5c4345ab676cfd45df9132ef24bcb06048d917fae0",
+  "home": "Manchester City FC",
+  "kickoff_utc": "2026-12-02T20:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-03T18:09:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879218",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
+    },
+    {
+      "event_id": "128",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-02T19:30:00Z"
+}

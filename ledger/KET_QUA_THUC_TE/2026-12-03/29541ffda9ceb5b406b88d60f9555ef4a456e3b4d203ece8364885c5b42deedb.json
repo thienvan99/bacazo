@@ -1,0 +1,31 @@
+{
+  "away": "Sunderland AFC",
+  "day_ict": "2026-12-03",
+  "fixture_id": "r41:29541ffda9ceb5b406b88d60f9555ef4a456e3b4d203ece8364885c5b42deedb",
+  "home": "Liverpool FC",
+  "kickoff_utc": "2026-12-02T20:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-03T18:09:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879219",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
+    },
+    {
+      "event_id": "2494122",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-02&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-02T19:30:00Z"
+}

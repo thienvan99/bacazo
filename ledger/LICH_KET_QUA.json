@@ -1,9 +1,27 @@
 {
+  "r41:07452e9557107d873fb45d523d88851e5fa1b88fec804464f868b36900fcdc11": {
+    "event_id": "401878749",
+    "kickoff_utc": "2026-12-03T20:00:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261203"
+  },
   "r41:0909a1ec2315339b640974d1dc61960e5a208dd451784deee25975f42dc5e64c": {
     "event_id": "401878753",
     "kickoff_utc": "2026-11-29T16:30:00Z",
     "original_day": "2026-11-28",
     "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129"
+  },
+  "r41:29541ffda9ceb5b406b88d60f9555ef4a456e3b4d203ece8364885c5b42deedb": {
+    "event_id": "401879219",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
+  },
+  "r41:493cf40d2104b6f3aa3e7f5c4345ab676cfd45df9132ef24bcb06048d917fae0": {
+    "event_id": "401879218",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
   },
   "r41:6548049fab64cb46acd39c30d49446878d3ec9b844db5dcea3eb70f3b4df2f02": {
     "event_id": "401879229",
@@ -17,11 +35,23 @@
     "original_day": "2026-11-28",
     "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129"
   },
+  "r41:bd4df3b01cffd5c8c2e529e09d9aede143e75f061a266d4f904e0dbbb963f7de": {
+    "event_id": "401879221",
+    "kickoff_utc": "2026-12-01T20:00:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201"
+  },
   "r41:d3477956a3d31dc0e6183ce0dac785d48fd32bcdc3ad53afb52f7af13765e32a": {
     "event_id": "401879224",
     "kickoff_utc": "2026-11-29T14:05:00Z",
     "original_day": "2026-11-28",
     "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129"
+  },
+  "r41:db6b6eb38ec7a397c159cfb9ac2aec10d0e2cd95f4dc678587cd07d8959050d7": {
+    "event_id": "401879220",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
   },
   "r41:dbf9042fcb59ce69a5b5f6b6ac957c4525ead80a268f60587e4b4b65c26b2908": {
     "event_id": "401879231",
@@ -34,6 +64,12 @@
     "kickoff_utc": "2026-11-27T20:00:00Z",
     "original_day": "2026-11-28",
     "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261127"
+  },
+  "r41:f18d12caa946f9cfabb61b8e13857de62f1985f394020c223ccc023ce53e2f96": {
+    "event_id": "401879222",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "original_day": "2026-12-03",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
   },
   "r41:f3d4301bb8f75858a01db5124365a7cefc7f1407eb40afdd00d7ea6717d95889": {
     "event_id": "401878752",

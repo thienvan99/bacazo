@@ -1,0 +1,31 @@
+{
+  "away": "Crystal Palace FC",
+  "day_ict": "2026-12-03",
+  "fixture_id": "r41:f18d12caa946f9cfabb61b8e13857de62f1985f394020c223ccc023ce53e2f96",
+  "home": "Chelsea FC",
+  "kickoff_utc": "2026-12-02T20:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-03T18:09:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879222",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202"
+    },
+    {
+      "event_id": "124",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-02T19:30:00Z"
+}

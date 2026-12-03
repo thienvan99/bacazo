@@ -1,0 +1,31 @@
+{
+  "away": "Aberdeen",
+  "day_ict": "2026-12-03",
+  "fixture_id": "r41:6ade0d4b602e3a444282ccd64c50c9d8f01e9f31b17a8eb1e1a2d9c8ff12b86c",
+  "home": "Heart of Midlothian",
+  "kickoff_utc": "2026-12-02T19:45:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-12-03T18:09:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    4,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878324",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261202"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
