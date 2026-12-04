@@ -1,0 +1,113 @@
+{
+  "away": "Göztepe",
+  "computed_utc": "2026-12-04T19:02:56Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-05",
+    "history_age_days": 91,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-07",
+    "league_history_matches_before_fixture": 851,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_LOW_HISTORY",
+        "message": "Lịch sử có trọng số của đội chủ nhà còn ít."
+      }
+    ]
+  },
+  "day_ict": "2026-12-08",
+  "expected_goals": {
+    "away": 1.2312772131846628,
+    "home": 1.499356412718741
+  },
+  "fixture_id": "r41:0eaa2fd626de3aef6bf8b1267db0b282f7b94d2c81c938889b6dbddd01a6ad3d",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Kasimpasa",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-07T17:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-11-22",
+    "expected_goals": {
+      "away": 1.1911126168439765,
+      "home": 1.4918698973824887
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "5d7778740f31a5d44cb77c8add4840570bc8ddaf1101493efc27cb3618d32076",
+      "openligadb-bl2-2026": "2c823d6010cdec3908fc2ca9d40aa40ab92d230c96f82b779c0bc51b168c3ca8",
+      "openligadb-bl3-2026": "9d63f5e3298932d16324849c5bc8c9eacaf462a10def0432c7e6ae78ff501c73",
+      "openligadb-pl-2026": "a53a6085e96153a71464cb74b52b1fa277a94ad0a14d2ecf70925b62f960b462"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.2983946747900124,
+      "draw": 0.2647360936864121,
+      "home_win": 0.43686923152357554
+    },
+    "r41_fallback": false,
+    "rho": -0.03710237787040976,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3057723813804249,
+    "draw": 0.265879761921899,
+    "home_win": 0.4283478566976756
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"tr.1\",\"kasimpasa\",\"göztepe\"]",
+  "source_revision": {
+    "open_matchday": "3d71e7f9323dc6c017c746ed726d239a2940df86",
+    "openfootball": "e0819dc1af0f2e38c95e7c402529725d16316b71"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12634291911517595,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.09170868998999997,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09020622189378298,
+      "score": "2-1"
+    }
+  ]
+}
