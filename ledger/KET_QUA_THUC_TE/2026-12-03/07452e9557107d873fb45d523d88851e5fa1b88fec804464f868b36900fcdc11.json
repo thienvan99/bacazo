@@ -1,0 +1,31 @@
+{
+  "away": "Fulham FC",
+  "day_ict": "2026-12-03",
+  "fixture_id": "r41:07452e9557107d873fb45d523d88851e5fa1b88fec804464f868b36900fcdc11",
+  "home": "Tottenham Hotspur FC",
+  "kickoff_utc": "2026-12-02T20:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-04T09:40:07Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878749",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261203"
+    },
+    {
+      "event_id": "2494123",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-03&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-03T20:00:00Z"
+}
