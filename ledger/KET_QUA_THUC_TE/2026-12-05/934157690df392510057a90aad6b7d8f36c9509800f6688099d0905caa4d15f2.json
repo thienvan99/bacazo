@@ -1,0 +1,31 @@
+{
+  "away": "Arezzo",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:934157690df392510057a90aad6b7d8f36c9509800f6688099d0905caa4d15f2",
+  "home": "Modena",
+  "kickoff_utc": "2026-12-05T14:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899513",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

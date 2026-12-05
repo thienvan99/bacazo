@@ -1,0 +1,30 @@
+{
+  "away": "Hull City AFC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:c5b60059c70a6f9a12860fa2ab18a74441f2559f8002bcd18eb99836c31b49b6",
+  "home": "AFC Bournemouth",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879216",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "132",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

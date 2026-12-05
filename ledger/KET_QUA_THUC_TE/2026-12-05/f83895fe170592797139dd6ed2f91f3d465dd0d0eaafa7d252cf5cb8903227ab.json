@@ -1,0 +1,31 @@
+{
+  "away": "SpVgg Greuther Fürth",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:f83895fe170592797139dd6ed2f91f3d465dd0d0eaafa7d252cf5cb8903227ab",
+  "home": "1. FC Kaiserslautern",
+  "kickoff_utc": "2026-12-05T12:00:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885034",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.2/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

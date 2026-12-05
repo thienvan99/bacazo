@@ -1,0 +1,30 @@
+{
+  "away": "Fenerbahçe",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:145e1821f31c48d4dada4c533687ec1d3488ff59085572040db14b9d625ea920",
+  "home": "Istanbul Basaksehir",
+  "kickoff_utc": "2026-12-05T16:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888234",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "2527842",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-05&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

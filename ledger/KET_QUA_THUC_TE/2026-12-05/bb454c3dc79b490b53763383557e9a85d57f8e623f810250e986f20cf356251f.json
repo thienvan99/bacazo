@@ -1,0 +1,31 @@
+{
+  "away": "Birmingham City FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:bb454c3dc79b490b53763383557e9a85d57f8e623f810250e986f20cf356251f",
+  "home": "Charlton Athletic FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880120",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

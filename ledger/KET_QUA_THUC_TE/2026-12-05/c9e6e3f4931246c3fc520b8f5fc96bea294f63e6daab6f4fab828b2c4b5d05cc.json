@@ -1,0 +1,31 @@
+{
+  "away": "Millwall FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:c9e6e3f4931246c3fc520b8f5fc96bea294f63e6daab6f4fab828b2c4b5d05cc",
+  "home": "Watford FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880114",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "2501465",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-05&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-05T12:30:00Z"
+}

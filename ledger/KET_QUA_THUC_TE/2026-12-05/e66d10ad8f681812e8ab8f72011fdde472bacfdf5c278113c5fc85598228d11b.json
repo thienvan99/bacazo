@@ -1,0 +1,31 @@
+{
+  "away": "Grazer AK",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:e66d10ad8f681812e8ab8f72011fdde472bacfdf5c278113c5fc85598228d11b",
+  "home": "Hartberg",
+  "kickoff_utc": "2026-12-05T16:00:00Z",
+  "league_code": "at.1",
+  "league_name": "Austrian Bundesliga",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881735",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aut.1/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

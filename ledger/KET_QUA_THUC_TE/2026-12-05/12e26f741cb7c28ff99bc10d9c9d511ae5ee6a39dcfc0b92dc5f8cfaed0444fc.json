@@ -1,0 +1,30 @@
+{
+  "away": "Ipswich Town FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:12e26f741cb7c28ff99bc10d9c9d511ae5ee6a39dcfc0b92dc5f8cfaed0444fc",
+  "home": "Leeds United FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879211",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "136",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

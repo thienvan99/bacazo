@@ -1,0 +1,30 @@
+{
+  "away": "Lincoln City FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:de2eca4276490e0bc674b3408f32e56e80b3490f4220fb7499145915ff2dd919",
+  "home": "Cardiff City FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-05T19:14:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880121",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "2501467",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-05&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
