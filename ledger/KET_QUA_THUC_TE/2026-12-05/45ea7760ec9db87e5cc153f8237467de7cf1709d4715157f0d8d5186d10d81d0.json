@@ -1,0 +1,30 @@
+{
+  "away": "West Ham United FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:45ea7760ec9db87e5cc153f8237467de7cf1709d4715157f0d8d5186d10d81d0",
+  "home": "Sheffield United FC",
+  "kickoff_utc": "2026-12-04T20:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-05T01:47:44Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880116",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261204"
+    },
+    {
+      "event_id": "2501470",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-04&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "FC Groningen",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:f3c20486e7245b8dfa02be374b32f0e8dccae1aa8a628fd7d398a66823de4447",
+  "home": "Telstar",
+  "kickoff_utc": "2026-12-04T19:00:00Z",
+  "league_code": "nl.1",
+  "league_name": "Eredivisie",
+  "observed_utc": "2026-12-05T01:47:44Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875522",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261204"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
