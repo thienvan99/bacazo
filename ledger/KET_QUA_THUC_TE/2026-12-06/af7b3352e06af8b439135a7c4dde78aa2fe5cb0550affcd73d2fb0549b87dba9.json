@@ -1,0 +1,31 @@
+{
+  "away": "SC Cambuur",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:af7b3352e06af8b439135a7c4dde78aa2fe5cb0550affcd73d2fb0549b87dba9",
+  "home": "sc Heerenveen",
+  "kickoff_utc": "2026-12-06T11:15:00Z",
+  "league_code": "nl.1",
+  "league_name": "Eredivisie",
+  "observed_utc": "2026-12-06T17:51:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875524",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261206"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

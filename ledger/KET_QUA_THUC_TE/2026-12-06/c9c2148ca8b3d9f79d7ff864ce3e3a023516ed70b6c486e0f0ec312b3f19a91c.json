@@ -1,0 +1,31 @@
+{
+  "away": "FC Twente",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:c9c2148ca8b3d9f79d7ff864ce3e3a023516ed70b6c486e0f0ec312b3f19a91c",
+  "home": "Go Ahead Eagles",
+  "kickoff_utc": "2026-12-06T13:30:00Z",
+  "league_code": "nl.1",
+  "league_name": "Eredivisie",
+  "observed_utc": "2026-12-06T17:51:38Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875525",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261206"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
