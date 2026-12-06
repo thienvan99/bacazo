@@ -1,0 +1,31 @@
+{
+  "away": "PEC Zwolle",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:097ab1fcc4038384cbaecabce9e5c0091d81446b1c7d925867301dd1384b4a4f",
+  "home": "Fortuna Sittard",
+  "kickoff_utc": "2026-12-05T20:00:00Z",
+  "league_code": "nl.1",
+  "league_name": "Eredivisie",
+  "observed_utc": "2026-12-06T00:59:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875526",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

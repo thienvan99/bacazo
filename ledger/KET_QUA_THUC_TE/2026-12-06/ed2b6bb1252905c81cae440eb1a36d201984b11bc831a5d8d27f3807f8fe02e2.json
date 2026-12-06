@@ -1,0 +1,31 @@
+{
+  "away": "FC Porto",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:ed2b6bb1252905c81cae440eb1a36d201984b11bc831a5d8d27f3807f8fe02e2",
+  "home": "Santa Clara",
+  "kickoff_utc": "2026-12-05T18:00:00Z",
+  "league_code": "pt.1",
+  "league_name": "Primeira Liga",
+  "observed_utc": "2026-12-06T00:59:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885377",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261205"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

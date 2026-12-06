@@ -1,0 +1,31 @@
+{
+  "away": "Brighton & Hove Albion FC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:f4d4f1331fe7c104832dc818eba1f86cd035f4e0886f888d488634a31dc8a89c",
+  "home": "Nottingham Forest FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-06T00:59:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878747",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "139",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-05T17:30:00Z"
+}

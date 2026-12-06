@@ -1,0 +1,30 @@
+{
+  "away": "Eldense",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:fc852751da623db332c6932d7e49d3aea5d96ec1587cfeb411ecd140c4124f4b",
+  "home": "Tenerife",
+  "kickoff_utc": "2026-12-05T20:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-06T00:59:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883095",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261205"
+    },
+    {
+      "event_id": "2505885",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-05&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
