@@ -1,0 +1,32 @@
+{
+  "away": "Young Boys",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:6f0ad4aa354db6704df855938510f9759062aca388ae16fac5d6d1374e52b042",
+  "home": "Vaduz",
+  "kickoff_utc": "2026-12-05T17:00:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-06T08:51:19Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493417",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-05&l=4675"
+    },
+    {
+      "event_id": "93",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/4058ac3f9bb03328836358dc5bfce637e71b0caf/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-05T17:00:00Z"
+}
