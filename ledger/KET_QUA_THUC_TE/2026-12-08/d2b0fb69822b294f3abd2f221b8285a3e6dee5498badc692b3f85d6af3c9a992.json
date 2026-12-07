@@ -1,0 +1,30 @@
+{
+  "away": "Las Palmas",
+  "day_ict": "2026-12-08",
+  "fixture_id": "r41:d2b0fb69822b294f3abd2f221b8285a3e6dee5498badc692b3f85d6af3c9a992",
+  "home": "Córdoba",
+  "kickoff_utc": "2026-12-07T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-07T21:51:15Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    4,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883098",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261207"
+    },
+    {
+      "event_id": "2505884",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-07&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
