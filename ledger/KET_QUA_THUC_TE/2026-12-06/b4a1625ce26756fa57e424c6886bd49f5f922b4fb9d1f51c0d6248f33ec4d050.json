@@ -1,0 +1,31 @@
+{
+  "away": "Palermo",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:b4a1625ce26756fa57e424c6886bd49f5f922b4fb9d1f51c0d6248f33ec4d050",
+  "home": "Hellas Verona",
+  "kickoff_utc": "2026-12-06T16:15:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-12-07T00:12:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899516",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261206"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

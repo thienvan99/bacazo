@@ -1,0 +1,30 @@
+{
+  "away": "Real Valladolid",
+  "day_ict": "2026-12-07",
+  "fixture_id": "r41:006184f5e866181b75de731b549cd400b2ef9ef489506e84ff00da12371e03e4",
+  "home": "Girona",
+  "kickoff_utc": "2026-12-06T20:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-07T00:12:23Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883097",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261206"
+    },
+    {
+      "event_id": "2505883",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-06&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
