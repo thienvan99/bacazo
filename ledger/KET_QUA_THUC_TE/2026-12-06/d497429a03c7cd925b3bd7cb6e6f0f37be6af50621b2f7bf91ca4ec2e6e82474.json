@@ -1,0 +1,32 @@
+{
+  "away": "Grasshoppers",
+  "day_ict": "2026-12-06",
+  "fixture_id": "r41:d497429a03c7cd925b3bd7cb6e6f0f37be6af50621b2f7bf91ca4ec2e6e82474",
+  "home": "St. Gallen",
+  "kickoff_utc": "2026-12-06T15:30:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-07T08:02:33Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493419",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-06&l=4675"
+    },
+    {
+      "event_id": "97",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/bbb1009d3ed2c2f423aa9b71a51b02787fbf8a27/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-06T15:30:00Z"
+}
