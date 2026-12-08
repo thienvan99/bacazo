@@ -1,0 +1,31 @@
+{
+  "away": "Pisa",
+  "day_ict": "2026-12-08",
+  "fixture_id": "r41:b0c07939e56c734a6f93c2bc2aa7a1f4bc5ee87fda068ced0afe0e078f605061",
+  "home": "Carrarese",
+  "kickoff_utc": "2026-12-08T14:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-12-08T20:23:40Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899506",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261208"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

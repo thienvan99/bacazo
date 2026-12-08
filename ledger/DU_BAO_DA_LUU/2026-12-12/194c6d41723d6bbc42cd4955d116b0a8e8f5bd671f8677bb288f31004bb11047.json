@@ -1,0 +1,117 @@
+{
+  "away": "Hartberg",
+  "computed_utc": "2026-12-08T20:23:39Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-09",
+    "history_age_days": 82,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 725,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_NO_HISTORY",
+        "message": "Đội chủ nhà chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      }
+    ]
+  },
+  "day_ict": "2026-12-12",
+  "expected_goals": {
+    "away": 1.231468965227347,
+    "home": 1.5179466928058487
+  },
+  "fixture_id": "r41:194c6d41723d6bbc42cd4955d116b0a8e8f5bd671f8677bb288f31004bb11047",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "A. Lustenau",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-11T18:30:00Z",
+  "league_code": "at.1",
+  "league_name": "Austrian Bundesliga",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.231468965227347,
+      "home": 1.5179466928058487
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "f70547fd056d24da9159bc2ef7bcb566794ac877425085d1537b829fb566ae8a",
+      "openligadb-bl2-2026": "e6aac4de6d32adeae192c330350671a543694d85f1477adec406d79811fefaea",
+      "openligadb-bl3-2026": "6d4c9076ee1a674dbd370d134579068502d093b420e616b90ca532420e36d697",
+      "openligadb-pl-2026": "3f85b1705d1ed31712d3c4c14409e07d05a908bfc49a5d8b2a9a5768314c846e"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.3025103192142026,
+      "draw": 0.26443991515554316,
+      "home_win": 0.4330497656302537
+    },
+    "r41_fallback": true,
+    "rho": -0.05,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3025103192142026,
+    "draw": 0.26443991515554316,
+    "home_win": 0.4330497656302537
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"at.1\",\"a. lustenau\",\"hartberg\"]",
+  "source_revision": {
+    "open_matchday": "022e8f03d119263e5720587f855a284578cf9045",
+    "openfootball": "e0819dc1af0f2e38c95e7c402529725d16316b71"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12554899543016373,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.09111728248565004,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.09075080114205412,
+      "score": "2-1"
+    }
+  ]
+}
