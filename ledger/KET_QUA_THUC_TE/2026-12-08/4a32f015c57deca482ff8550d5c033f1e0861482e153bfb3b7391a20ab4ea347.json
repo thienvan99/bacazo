@@ -1,0 +1,31 @@
+{
+  "away": "Rangers",
+  "day_ict": "2026-12-08",
+  "fixture_id": "r41:4a32f015c57deca482ff8550d5c033f1e0861482e153bfb3b7391a20ab4ea347",
+  "home": "Hibernian",
+  "kickoff_utc": "2026-12-07T20:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-12-08T07:40:29Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878317",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261207"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
