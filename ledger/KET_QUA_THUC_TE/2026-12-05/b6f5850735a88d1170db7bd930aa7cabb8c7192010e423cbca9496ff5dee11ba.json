@@ -1,0 +1,31 @@
+{
+  "away": "Sunderland AFC",
+  "day_ict": "2026-12-05",
+  "fixture_id": "r41:b6f5850735a88d1170db7bd930aa7cabb8c7192010e423cbca9496ff5dee11ba",
+  "home": "Newcastle United FC",
+  "kickoff_utc": "2026-12-05T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-09T20:52:56Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878748",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261206"
+    },
+    {
+      "event_id": "2494131",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-06&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-06T14:00:00Z"
+}

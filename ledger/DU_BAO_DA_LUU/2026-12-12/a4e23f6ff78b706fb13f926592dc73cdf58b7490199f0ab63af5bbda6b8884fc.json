@@ -1,0 +1,117 @@
+{
+  "away": "Port Vale",
+  "computed_utc": "2026-12-09T20:52:55Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-10",
+    "history_age_days": 348,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2025-12-29",
+    "league_history_matches_before_fixture": 1660,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 348 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-12-12",
+  "expected_goals": {
+    "away": 1.1836358964939246,
+    "home": 1.134671569178308
+  },
+  "fixture_id": "r41:a4e23f6ff78b706fb13f926592dc73cdf58b7490199f0ab63af5bbda6b8884fc",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Shrewsbury Town",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.1836358964939246,
+      "home": 1.134671569178308
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "40b156217990afcdc2191e0d68c1f3414c86c7f089bb68ef7680bbc531dc1b7a",
+      "openligadb-bl2-2026": "e0b8df245106dd127051f6b9c376705d6f2dceea4e222f950c7507e76378115d",
+      "openligadb-bl3-2026": "e5d0d8d05444845f4bbce4e642fba55d25e989600a9b5e1153e9a2b89f07ce1b",
+      "openligadb-pl-2026": "f6a1c5e6e48c1233269083426ecf108d8bd61d65f7d6ceb7af012cd645f79b56"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.3643168381142384,
+      "draw": 0.29547127488049457,
+      "home_win": 0.3402118870052681
+    },
+    "r41_fallback": true,
+    "rho": -0.05,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3643168381142384,
+    "draw": 0.29547127488049457,
+    "home_win": 0.3402118870052681
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en.4\",\"shrewsbury town\",\"port vale\"]",
+  "source_revision": {
+    "open_matchday": "11966f19ef5ab146e453e56ac91b8b83c4ab17e2",
+    "openfootball": "e0819dc1af0f2e38c95e7c402529725d16316b71"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.1388191753538628,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 0,
+      "probability": 0.10990674921709678,
+      "score": "0-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.10508669800296087,
+      "score": "1-0"
+    }
+  ]
+}
