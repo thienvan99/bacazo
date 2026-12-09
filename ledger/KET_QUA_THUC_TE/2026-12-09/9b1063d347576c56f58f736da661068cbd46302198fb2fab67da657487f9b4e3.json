@@ -1,0 +1,30 @@
+{
+  "away": "Watford FC",
+  "day_ict": "2026-12-09",
+  "fixture_id": "r41:9b1063d347576c56f58f736da661068cbd46302198fb2fab67da657487f9b4e3",
+  "home": "Birmingham City FC",
+  "kickoff_utc": "2026-12-08T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-09T05:41:20Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    3
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880112",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261208"
+    },
+    {
+      "event_id": "2501478",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-08&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

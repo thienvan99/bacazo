@@ -1,0 +1,31 @@
+{
+  "away": "Bolton Wanderers FC",
+  "day_ict": "2026-12-09",
+  "fixture_id": "r41:f5f2348094e4efc124344494eacd61f8d904f96b7104cb9f5b9f2d1efdbcfcba",
+  "home": "Swansea City AFC",
+  "kickoff_utc": "2026-12-08T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-09T05:41:20Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880108",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261208"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

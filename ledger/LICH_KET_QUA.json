@@ -53,6 +53,12 @@
     "original_day": "2026-11-28",
     "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129"
   },
+  "r41:998b5e9735bb33847b677dcc1f33487e96688ac95de94eac4f4c22786d375473": {
+    "event_id": "401880106",
+    "kickoff_utc": "2026-12-08T20:00:00Z",
+    "original_day": "2026-12-09",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261208"
+  },
   "r41:b6a95115b8dd52a36d48213e24f2f95e602525e185178bba75853c8135b116bc": {
     "event_id": "401879228",
     "kickoff_utc": "2026-11-29T14:05:00Z",
