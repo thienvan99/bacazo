@@ -1,0 +1,30 @@
+{
+  "away": "Eibar",
+  "day_ict": "2026-12-10",
+  "fixture_id": "r41:682a364c514a3d881cae92ac7e76f68bb56dacd8f7751fea8eda664429414ea0",
+  "home": "Castellón",
+  "kickoff_utc": "2026-12-09T20:00:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-10T09:33:02Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883120",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261209"
+    },
+    {
+      "event_id": "2505846",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-09&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

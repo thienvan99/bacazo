@@ -1,0 +1,30 @@
+{
+  "away": "Bristol City FC",
+  "day_ict": "2026-12-10",
+  "fixture_id": "r41:d333bf9ecf790609bc23a11ab2576db5392d9bedfd6082503f8473eca25ac6a5",
+  "home": "Derby County FC",
+  "kickoff_utc": "2026-12-09T19:45:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-10T09:33:02Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880104",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261209"
+    },
+    {
+      "event_id": "2501487",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-09&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
