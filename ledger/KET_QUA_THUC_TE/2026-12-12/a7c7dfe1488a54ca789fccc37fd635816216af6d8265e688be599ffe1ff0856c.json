@@ -1,0 +1,31 @@
+{
+  "away": "1. FC Kaiserslautern",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:a7c7dfe1488a54ca789fccc37fd635816216af6d8265e688be599ffe1ff0856c",
+  "home": "DSC Arminia Bielefeld",
+  "kickoff_utc": "2026-12-11T17:30:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "observed_utc": "2026-12-11T20:50:04Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885025",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.2/scoreboard?dates=20261211"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
