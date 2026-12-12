@@ -1,0 +1,30 @@
+{
+  "away": "Albacete",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:44a7d6299c2a2ff70119efdec3220e160f3ad35e4d984fddc061337ad4d7a4b6",
+  "home": "Almería",
+  "kickoff_utc": "2026-12-11T19:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-12T11:02:44Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    3
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883094",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261211"
+    },
+    {
+      "event_id": "2505901",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-11&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
