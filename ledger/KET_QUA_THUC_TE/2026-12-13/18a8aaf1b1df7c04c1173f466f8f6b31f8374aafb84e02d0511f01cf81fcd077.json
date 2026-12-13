@@ -1,0 +1,32 @@
+{
+  "away": "Vaduz",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:18a8aaf1b1df7c04c1173f466f8f6b31f8374aafb84e02d0511f01cf81fcd077",
+  "home": "St. Gallen",
+  "kickoff_utc": "2026-12-12T17:00:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-13T17:34:56Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493427",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4675"
+    },
+    {
+      "event_id": "98",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/18284251c45f32c6924e0d2ce334927b105cd34c/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-12T17:00:00Z"
+}

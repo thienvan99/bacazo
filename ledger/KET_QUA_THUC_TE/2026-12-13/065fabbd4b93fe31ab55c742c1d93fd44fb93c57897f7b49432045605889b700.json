@@ -1,0 +1,30 @@
+{
+  "away": "Girona",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:065fabbd4b93fe31ab55c742c1d93fd44fb93c57897f7b49432045605889b700",
+  "home": "Granada",
+  "kickoff_utc": "2026-12-13T15:15:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-13T17:34:56Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883090",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "2505898",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

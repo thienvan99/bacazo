@@ -1,0 +1,31 @@
+{
+  "away": "Arezzo",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:4a2712791f18d175687125b3c9a7e45402f6c6e7ffe3b1a53cfcf2b0d2ecdc0d",
+  "home": "Virtus Entella",
+  "kickoff_utc": "2026-12-13T14:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-12-13T17:34:56Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899490",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261213"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

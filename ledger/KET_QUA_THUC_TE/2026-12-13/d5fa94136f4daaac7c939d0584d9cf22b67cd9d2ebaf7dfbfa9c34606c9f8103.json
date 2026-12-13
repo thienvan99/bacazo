@@ -1,0 +1,31 @@
+{
+  "away": "Royal Charleroi SC",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:d5fa94136f4daaac7c939d0584d9cf22b67cd9d2ebaf7dfbfa9c34606c9f8103",
+  "home": "Anderlecht",
+  "kickoff_utc": "2026-12-13T12:30:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-12-13T17:34:56Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878919",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261213"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
