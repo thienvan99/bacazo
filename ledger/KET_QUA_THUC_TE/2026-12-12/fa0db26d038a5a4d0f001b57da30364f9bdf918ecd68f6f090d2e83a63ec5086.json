@@ -1,0 +1,30 @@
+{
+  "away": "Leeds United FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:fa0db26d038a5a4d0f001b57da30364f9bdf918ecd68f6f090d2e83a63ec5086",
+  "home": "Liverpool FC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878743",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212"
+    },
+    {
+      "event_id": "2494141",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

@@ -1,0 +1,30 @@
+{
+  "away": "Newcastle United FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:d1f174e350fb5e4aeb4e1999fff157a2624c24b5149c6990ea33c7f3bea5dfd7",
+  "home": "Ipswich Town FC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    3
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878744",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212"
+    },
+    {
+      "event_id": "147",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

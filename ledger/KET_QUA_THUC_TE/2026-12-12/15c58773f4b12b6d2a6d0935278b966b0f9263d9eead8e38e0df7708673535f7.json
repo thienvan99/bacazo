@@ -1,0 +1,31 @@
+{
+  "away": "York City",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:15c58773f4b12b6d2a6d0935278b966b0f9263d9eead8e38e0df7708673535f7",
+  "home": "Tranmere Rovers",
+  "kickoff_utc": "2026-12-12T12:30:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881217",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard?dates=20261212"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

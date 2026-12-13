@@ -1,0 +1,30 @@
+{
+  "away": "Millwall FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:1f2be245ee51e60934b514f8d81be9d1306e3a719cda7a4c2b95aab76abb67a5",
+  "home": "Wolverhampton Wanderers FC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880089",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261212"
+    },
+    {
+      "event_id": "2501489",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-12&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

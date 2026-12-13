@@ -1,0 +1,31 @@
+{
+  "away": "AFC Wimbledon",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:c4395bd9171229ad002981c857c5e1bc017d0febb997977148f5ddef8daa928f",
+  "home": "Bradford City",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880706",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard?dates=20261212"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

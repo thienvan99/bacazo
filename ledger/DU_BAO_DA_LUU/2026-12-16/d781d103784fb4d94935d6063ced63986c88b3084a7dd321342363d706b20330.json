@@ -1,0 +1,117 @@
+{
+  "away": "Notts County",
+  "computed_utc": "2026-12-13T02:51:38Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-13",
+    "history_age_days": 311,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-02-07",
+    "league_history_matches_before_fixture": 1735,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "AWAY_TEAM_NO_HISTORY",
+        "message": "Đội khách chưa có lịch sử trong giải; dùng sức mạnh trung tính của giải."
+      },
+      {
+        "code": "STALE_LEAGUE_HISTORY",
+        "message": "Kết quả mới nhất của giải cách ngày dự báo 311 ngày; cần cập nhật lịch sử trước khi coi đây là dự báo hiện hành."
+      }
+    ]
+  },
+  "day_ict": "2026-12-16",
+  "expected_goals": {
+    "away": 1.326309485450129,
+    "home": 1.8251999291153662
+  },
+  "fixture_id": "r41:d781d103784fb4d94935d6063ced63986c88b3084a7dd321342363d706b20330",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Peterborough United",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-15T19:45:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.326309485450129,
+      "home": 1.8251999291153662
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "3fa576d24bc4908dce1850c940984612abdb7e1d4da655544d837788972ecf97",
+      "openligadb-bl2-2026": "7009e9301d6ced7a9284ab5d015cc16378505bff85a5347eb618c395387783e7",
+      "openligadb-bl3-2026": "7ef8b5a6e5dd1a10a33b34d129eb5354581f4a43e1838d3db2bde12661395955",
+      "openligadb-pl-2026": "68003435b859bc75dda9462281fa787044515ac0b5d87121aaa6035fc7014717"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.27414727432866504,
+      "draw": 0.23908646774724054,
+      "home_win": 0.4867662579240947
+    },
+    "r41_fallback": true,
+    "rho": -0.05,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.27414727432866504,
+    "draw": 0.23908646774724054,
+    "home_win": 0.4867662579240947
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"en.3\",\"peterborough united\",\"notts county\"]",
+  "source_revision": {
+    "open_matchday": "6de83e3a29420ca95a5f295accd10dddc0aa1eb1",
+    "openfootball": "3b8066e9c5825a84536185b8f11482cee3c7cb97"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.10875806434643716,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.0945262911123055,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.07291677563252058,
+      "score": "1-0"
+    }
+  ]
+}

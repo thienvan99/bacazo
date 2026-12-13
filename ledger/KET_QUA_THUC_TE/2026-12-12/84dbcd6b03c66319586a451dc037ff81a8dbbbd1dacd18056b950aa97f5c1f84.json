@@ -1,0 +1,31 @@
+{
+  "away": "Blackpool",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:84dbcd6b03c66319586a451dc037ff81a8dbbbd1dacd18056b950aa97f5c1f84",
+  "home": "Oxford United",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en.3",
+  "league_name": "League One",
+  "observed_utc": "2026-12-13T02:51:39Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401880064",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/scoreboard?dates=20261212"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
