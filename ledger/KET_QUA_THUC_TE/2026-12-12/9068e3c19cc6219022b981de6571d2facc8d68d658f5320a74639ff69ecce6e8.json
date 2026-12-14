@@ -1,0 +1,31 @@
+{
+  "away": "Aston Villa FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:9068e3c19cc6219022b981de6571d2facc8d68d658f5320a74639ff69ecce6e8",
+  "home": "Coventry City FC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    6
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879208",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "143",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-13T16:30:00Z"
+}

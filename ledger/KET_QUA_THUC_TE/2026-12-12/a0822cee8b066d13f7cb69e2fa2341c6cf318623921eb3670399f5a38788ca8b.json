@@ -1,0 +1,31 @@
+{
+  "away": "Everton FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:a0822cee8b066d13f7cb69e2fa2341c6cf318623921eb3670399f5a38788ca8b",
+  "home": "Brighton & Hove Albion FC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878745",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "142",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-13T14:00:00Z"
+}

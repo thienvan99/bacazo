@@ -1,0 +1,30 @@
+{
+  "away": "Castellón",
+  "day_ict": "2026-12-14",
+  "fixture_id": "r41:075ba0e3150d6e5ae42d367102a8723804b2347f501b2cbb6a715fbdc52577e6",
+  "home": "Córdoba",
+  "kickoff_utc": "2026-12-13T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    4
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883092",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "2505897",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

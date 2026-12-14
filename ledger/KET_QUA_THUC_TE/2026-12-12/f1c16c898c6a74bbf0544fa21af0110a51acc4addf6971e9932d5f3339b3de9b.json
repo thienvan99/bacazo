@@ -1,0 +1,31 @@
+{
+  "away": "Nottingham Forest FC",
+  "day_ict": "2026-12-12",
+  "fixture_id": "r41:f1c16c898c6a74bbf0544fa21af0110a51acc4addf6971e9932d5f3339b3de9b",
+  "home": "Sunderland AFC",
+  "kickoff_utc": "2026-12-12T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878741",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "150",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-13T14:00:00Z"
+}

@@ -1,0 +1,30 @@
+{
+  "away": "Trabzonspor",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:e001825d8c985659a76533e4e69a99adb7688943d0629af9f72c311474e03b56",
+  "home": "Fenerbahçe",
+  "kickoff_utc": "2026-12-13T16:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888223",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261213"
+    },
+    {
+      "event_id": "2527850",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

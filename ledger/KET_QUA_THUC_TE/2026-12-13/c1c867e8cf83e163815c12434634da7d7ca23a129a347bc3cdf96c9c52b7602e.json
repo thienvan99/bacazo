@@ -1,0 +1,31 @@
+{
+  "away": "Motherwell",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:c1c867e8cf83e163815c12434634da7d7ca23a129a347bc3cdf96c9c52b7602e",
+  "home": "Heart of Midlothian",
+  "kickoff_utc": "2026-12-13T15:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878311",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261213"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "KVC Westerlo",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:5af09de4883097421e80cef2660083d8f6c5afaee27e9f8b5115d443b17ef07a",
+  "home": "Club Brugge",
+  "kickoff_utc": "2026-12-13T15:00:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878918",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261213"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

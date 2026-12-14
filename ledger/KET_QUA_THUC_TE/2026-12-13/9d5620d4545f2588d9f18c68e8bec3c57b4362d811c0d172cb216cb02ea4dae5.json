@@ -1,0 +1,32 @@
+{
+  "away": "Thun",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:9d5620d4545f2588d9f18c68e8bec3c57b4362d811c0d172cb216cb02ea4dae5",
+  "home": "Lugano",
+  "kickoff_utc": "2026-12-13T15:30:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493423",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4675"
+    },
+    {
+      "event_id": "102",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/e2221a3c917c6955926d2745eff2b48d3125ea26/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-13T15:30:00Z"
+}

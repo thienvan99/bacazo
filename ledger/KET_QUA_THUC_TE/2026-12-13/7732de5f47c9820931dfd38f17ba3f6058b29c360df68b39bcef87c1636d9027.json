@@ -1,0 +1,32 @@
+{
+  "away": "Servette",
+  "day_ict": "2026-12-13",
+  "fixture_id": "r41:7732de5f47c9820931dfd38f17ba3f6058b29c360df68b39bcef87c1636d9027",
+  "home": "Luzern",
+  "kickoff_utc": "2026-12-13T13:00:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-14T07:51:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    4,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493425",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-13&l=4675"
+    },
+    {
+      "event_id": "101",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/e2221a3c917c6955926d2745eff2b48d3125ea26/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-13T13:00:00Z"
+}
