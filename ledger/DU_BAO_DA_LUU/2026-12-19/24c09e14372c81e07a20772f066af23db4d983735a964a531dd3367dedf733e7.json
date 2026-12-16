@@ -1,0 +1,108 @@
+{
+  "away": "Hertha BSC",
+  "computed_utc": "2026-12-16T12:21:56Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-16",
+    "history_age_days": 6,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-12-13",
+    "league_history_matches_before_fixture": 1206,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-12-19",
+  "expected_goals": {
+    "away": 1.2558227589849782,
+    "home": 1.509739916653491
+  },
+  "fixture_id": "r41:24c09e14372c81e07a20772f066af23db4d983735a964a531dd3367dedf733e7",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "FC St. Pauli",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-19T12:00:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.4114686053071654,
+      "home": 1.3674271129430458
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "adbf3382b803a202f61edda6d2a6a164b001953e3e2cae2e4cb9c494da64c3fa",
+      "openligadb-bl2-2026": "35cf7e4b65eefe1e6958f1a402bcd8e7999d54aee309d691e55ba31d58ab54e4",
+      "openligadb-bl3-2026": "115b7c27ae47be8c19952692814631f1e4039fad4ea74fce64034af6160b85a6",
+      "openligadb-pl-2026": "954e6fc59f780d3eeaac19d11208f19c41cae844eaccd2314ca8a915f3a9e268"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.376429622027234,
+      "draw": 0.2671808309631549,
+      "home_win": 0.35638954700961173
+    },
+    "r41_fallback": false,
+    "rho": -0.055640178935735835,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.3101502446310673,
+    "draw": 0.2642110216051557,
+    "home_win": 0.425638733763778
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"de.2\",\"fc st. pauli\",\"hertha bsc\"]",
+  "source_revision": {
+    "open_matchday": "5645b9847950fceee03a9723eb56e0614905aec9",
+    "openfootball": "254520874b77d916d77ce64888e7889963b4efc6"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.12530003052405297,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 2,
+      "probability": 0.0900811703047922,
+      "score": "2-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.08905738009845167,
+      "score": "1-0"
+    }
+  ]
+}
