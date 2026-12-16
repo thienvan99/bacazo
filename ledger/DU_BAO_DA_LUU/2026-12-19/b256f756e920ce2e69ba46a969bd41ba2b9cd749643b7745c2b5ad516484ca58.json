@@ -1,0 +1,108 @@
+{
+  "away": "Falkirk",
+  "computed_utc": "2026-12-16T21:42:23Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-17",
+    "history_age_days": 90,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 561,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-12-19",
+  "expected_goals": {
+    "away": 1.0502633792479814,
+    "home": 1.389826674759317
+  },
+  "fixture_id": "r41:b256f756e920ce2e69ba46a969bd41ba2b9cd749643b7745c2b5ad516484ca58",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "St. Mirren",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.0927230537365453,
+      "home": 1.2869784118537246
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "adbf3382b803a202f61edda6d2a6a164b001953e3e2cae2e4cb9c494da64c3fa",
+      "openligadb-bl2-2026": "35cf7e4b65eefe1e6958f1a402bcd8e7999d54aee309d691e55ba31d58ab54e4",
+      "openligadb-bl3-2026": "115b7c27ae47be8c19952692814631f1e4039fad4ea74fce64034af6160b85a6",
+      "openligadb-pl-2026": "954e6fc59f780d3eeaac19d11208f19c41cae844eaccd2314ca8a915f3a9e268"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.31085083010451103,
+      "draw": 0.2838797759651802,
+      "home_win": 0.40526939393030914
+    },
+    "r41_fallback": false,
+    "rho": -0.028867616877828847,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.2777526122186825,
+    "draw": 0.28177218998432496,
+    "home_win": 0.44047519779699257
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"sco.1\",\"st. mirren\",\"falkirk\"]",
+  "source_revision": {
+    "open_matchday": "5645b9847950fceee03a9723eb56e0614905aec9",
+    "openfootball": "254520874b77d916d77ce64888e7889963b4efc6"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.13357664115893836,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 1,
+      "probability": 0.11476677540678405,
+      "score": "1-0"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 0,
+      "probability": 0.09351379506785312,
+      "score": "0-0"
+    }
+  ]
+}
