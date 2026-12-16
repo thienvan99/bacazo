@@ -1,0 +1,31 @@
+{
+  "away": "Port Vale",
+  "day_ict": "2026-12-16",
+  "fixture_id": "r41:0f67572f422ac98a562f6ad6088b9ff562f6a532c12ed609fd07a712bfd7f916",
+  "home": "Colchester United",
+  "kickoff_utc": "2026-12-15T19:45:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "observed_utc": "2026-12-16T01:08:19Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881345",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard?dates=20261215"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

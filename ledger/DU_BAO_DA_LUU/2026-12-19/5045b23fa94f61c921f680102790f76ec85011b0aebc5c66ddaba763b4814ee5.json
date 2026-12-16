@@ -1,0 +1,113 @@
+{
+  "away": "Fenerbahçe",
+  "computed_utc": "2026-12-16T01:08:18Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-16",
+    "history_age_days": 102,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-07",
+    "league_history_matches_before_fixture": 851,
+    "status": "WARNING",
+    "warnings": [
+      {
+        "code": "HOME_TEAM_LOW_HISTORY",
+        "message": "Lịch sử có trọng số của đội chủ nhà còn ít."
+      }
+    ]
+  },
+  "day_ict": "2026-12-19",
+  "expected_goals": {
+    "away": 1.7778200536583566,
+    "home": 1.1751665654221553
+  },
+  "fixture_id": "r41:5045b23fa94f61c921f680102790f76ec85011b0aebc5c66ddaba763b4814ee5",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "Kasimpasa",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-18T17:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.6334668002276984,
+      "home": 1.24474823187807
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "3b269fec6cc80d4adadcc8017feb79fce9262ba7bfce4215a72a7533b1ef62f9",
+      "openligadb-bl2-2026": "7cb31396c5b9d751269d6e760bf6097a8b4e736c41c9f64bff345aff273582e8",
+      "openligadb-bl3-2026": "69015e43021a8deb568b3e742f1e755460b26650a724924d73c47ff489826cfd",
+      "openligadb-pl-2026": "954e6fc59f780d3eeaac19d11208f19c41cae844eaccd2314ca8a915f3a9e268"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.4604919552676632,
+      "draw": 0.2521261473928693,
+      "home_win": 0.2873818973394679
+    },
+    "r41_fallback": false,
+    "rho": -0.03711489588347557,
+    "top3": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.5095039408003361,
+    "draw": 0.24415183250712585,
+    "home_win": 0.2463442266925374
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"tr.1\",\"kasimpasa\",\"fenerbahçe\"]",
+  "source_revision": {
+    "open_matchday": "80da1f8e1ada63dcdd34ad2fb8296afdf06fd464",
+    "openfootball": "254520874b77d916d77ce64888e7889963b4efc6"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.11447502125696186,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 2,
+      "home_goals": 1,
+      "probability": 0.09691237544456831,
+      "score": "1-2"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 0,
+      "probability": 0.08732189530320646,
+      "score": "0-1"
+    }
+  ]
+}
