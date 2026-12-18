@@ -1,0 +1,31 @@
+{
+  "away": "Holstein Kiel",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:1db47194f085405cf6fcfd306d50eb69eec5941802a9cce5fa6c4dba841df18e",
+  "home": "Energie Cottbus",
+  "kickoff_utc": "2026-12-18T17:30:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "observed_utc": "2026-12-18T22:45:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885012",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.2/scoreboard?dates=20261218"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

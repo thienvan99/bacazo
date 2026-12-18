@@ -1,0 +1,108 @@
+{
+  "away": "FC Porto",
+  "computed_utc": "2026-12-18T22:45:59Z",
+  "data_quality": {
+    "exclusive_cutoff_date": "2026-12-19",
+    "history_age_days": 92,
+    "history_sha256": {
+      "OPENFOOTBALL_74_20230101_20261127.zip": "7688e8143d68f55cb42472a6ea9681258e201a5f4b6eb1edcca44ee2f27c186a",
+      "history10giai_nhom2.zip": "89164fd2d3d5a580a7d60f9282d2a237eda63d73210ec3d70a554c545da211a6",
+      "openfootball_expansion_history.json.gz": "c190f28ed60d86ce55795930d119ee06da895b7f9fa3932e55865ec101b7c255"
+    },
+    "latest_history_date": "2026-09-20",
+    "league_history_matches_before_fixture": 1161,
+    "status": "OK",
+    "warnings": []
+  },
+  "day_ict": "2026-12-22",
+  "expected_goals": {
+    "away": 1.3896041676322477,
+    "home": 0.8036479979776372
+  },
+  "fixture_id": "r41:84c8a4229404549841dce70c95acd88de1e304ee1bba434f8e0432911ba1072f",
+  "forecast_origin": "OWNER_LIVE_CAPTURE_PRE_KICKOFF_QA",
+  "home": "FC Famalicão",
+  "kickoff_evidence": "LOCAL_ASSUMPTION",
+  "kickoff_status": "REFERENCE_CLOCK_ONLY",
+  "kickoff_utc": "2026-12-21T20:45:00Z",
+  "league_code": "pt.1",
+  "league_name": "Primeira Liga",
+  "model": {
+    "distribution": "POISSON_DIXON_COLES",
+    "half_life_days": 540,
+    "model_id": "BACAZO_SCORELINE_74",
+    "model_version": "2.0.0-rc1",
+    "rho": -0.05,
+    "smoothing_matches": 10.0
+  },
+  "model_trial": {
+    "exclusive_training_date": "2026-12-06",
+    "expected_goals": {
+      "away": 1.338312073921903,
+      "home": 0.8551029944711395
+    },
+    "history_source_revisions": {
+      "asa-mls-2025-2026": "32c6df6516ced604226f2cce37b7379104aa9cd93e458a76a28e0ea1d04b1299",
+      "history10giai_nhom2.zip": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "openligadb-bl1-2026": "f916181ba7c3e53bc90c4c8fdab644334da0d8632d82cf3b80a3270f22664cc2",
+      "openligadb-bl2-2026": "805736509ac7dd18588f624b2b68e1db48d7665afe7fe912708bb3ce4e51dceb",
+      "openligadb-bl3-2026": "352c3b36ed19a8b349cdc704f4f38d7b4ace45fc2dfc2bc6b2d747b44e119965",
+      "openligadb-pl-2026": "41244d9b39a5c516e0e57a0934d2e0c6cccc0dd871a5d9bbeb49c3575f8f24c3"
+    },
+    "model_id": "dixon-coles-mle-270-10-v1",
+    "probabilities_1x2": {
+      "away_win": 0.48009064758845293,
+      "draw": 0.2807314125468383,
+      "home_win": 0.2391779398647091
+    },
+    "r41_fallback": false,
+    "rho": -0.00018407783382203772,
+    "top3": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "probabilities_1x2": {
+    "away_win": 0.5013271121394909,
+    "draw": 0.2880000045165108,
+    "home_win": 0.2106728833439985
+  },
+  "schema": "BALL20V2_FORECAST_ROW_V1",
+  "season": "2026-27",
+  "source_candidate_key": "[\"2026-27\",\"pt.1\",\"fc famalicão\",\"fc porto\"]",
+  "source_revision": {
+    "open_matchday": "9e3b6654e343f8d41039a02fdbe2032e256a904d",
+    "openfootball": "254520874b77d916d77ce64888e7889963b4efc6"
+  },
+  "status": "PREVIEW_ONLY",
+  "top_scores": [
+    {
+      "away_goals": 1,
+      "home_goals": 0,
+      "probability": 0.14878614939026602,
+      "score": "0-1"
+    },
+    {
+      "away_goals": 1,
+      "home_goals": 1,
+      "probability": 0.13080639032382452,
+      "score": "1-1"
+    },
+    {
+      "away_goals": 0,
+      "home_goals": 0,
+      "probability": 0.11778224375399929,
+      "score": "0-0"
+    }
+  ]
+}
