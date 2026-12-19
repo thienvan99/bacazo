@@ -1,0 +1,31 @@
+{
+  "away": "Tottenham Hotspur FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:b5e5a2e350880ef8e33d47d839f1b5f6aa0b87adf8786d636b56f01f38fffe07",
+  "home": "Liverpool FC",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-19T22:05:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879200",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2494151",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-19T17:30:00Z"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "Sparta Rotterdam",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:74b4639571fdeb071f2524de9753d9f3d0173304ced165d6743518b1ec39bc6f",
+  "home": "Fortuna Sittard",
+  "kickoff_utc": "2026-12-19T17:45:00Z",
+  "league_code": "nl.1",
+  "league_name": "Eredivisie",
+  "observed_utc": "2026-12-19T22:05:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401875508",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

@@ -1,0 +1,30 @@
+{
+  "away": "Girona",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:c6e0cb6ff8763b7b8e32e8a58cc95b7f0ada5341d14f44a775afad5642910338",
+  "home": "Burgos",
+  "kickoff_utc": "2026-12-19T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-19T22:05:59Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883084",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2505912",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
