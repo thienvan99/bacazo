@@ -1,0 +1,30 @@
+{
+  "away": "Bolton Wanderers FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:c54e995aa238d303f8d9880229b9eb87064e68303585aa754f5aaaceb6d677a6",
+  "home": "Watford FC",
+  "kickoff_utc": "2026-12-19T12:30:00Z",
+  "league_code": "en.2",
+  "league_name": "Championship",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401880079",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2501501",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4329"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

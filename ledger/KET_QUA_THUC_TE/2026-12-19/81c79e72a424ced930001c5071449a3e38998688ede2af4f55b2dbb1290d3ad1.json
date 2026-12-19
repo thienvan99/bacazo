@@ -1,0 +1,31 @@
+{
+  "away": "Newcastle United FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:81c79e72a424ced930001c5071449a3e38998688ede2af4f55b2dbb1290d3ad1",
+  "home": "Brentford FC",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    4
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879203",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "153",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-19T12:30:00Z"
+}

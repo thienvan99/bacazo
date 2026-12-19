@@ -1,0 +1,31 @@
+{
+  "away": "Mantova",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:d5cfedfcfe4057ca04668aee60f8b52e5f2b55b6e53508e65e01e790aab01d75",
+  "home": "Juve Stabia",
+  "kickoff_utc": "2026-12-19T14:00:00Z",
+  "league_code": "it.2",
+  "league_name": "Serie B",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401899483",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

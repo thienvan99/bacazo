@@ -1,0 +1,30 @@
+{
+  "away": "Coventry City FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:c93321d2ab4d929f626be59b2f86377b9c9486b43e66b3647adcee7266c30af4",
+  "home": "AFC Bournemouth",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878740",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2494150",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

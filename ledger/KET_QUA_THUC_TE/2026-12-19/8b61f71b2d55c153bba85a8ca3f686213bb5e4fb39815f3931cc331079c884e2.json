@@ -1,0 +1,31 @@
+{
+  "away": "Exeter City",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:8b61f71b2d55c153bba85a8ca3f686213bb5e4fb39815f3931cc331079c884e2",
+  "home": "Northampton Town",
+  "kickoff_utc": "2026-12-19T12:30:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881210",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

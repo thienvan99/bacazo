@@ -1,0 +1,31 @@
+{
+  "away": "Falkirk",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:b256f756e920ce2e69ba46a969bd41ba2b9cd749643b7745c2b5ad516484ca58",
+  "home": "St. Mirren",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "sco.1",
+  "league_name": "Scottish Premiership",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878303",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

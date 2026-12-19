@@ -1,0 +1,30 @@
+{
+  "away": "Erzurumspor",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:15ec42e4b04cfd28ba95cc64b751238046b47121b33e74c5e2b2fb258063fd21",
+  "home": "Istanbul Basaksehir",
+  "kickoff_utc": "2026-12-19T13:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888218",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2527860",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

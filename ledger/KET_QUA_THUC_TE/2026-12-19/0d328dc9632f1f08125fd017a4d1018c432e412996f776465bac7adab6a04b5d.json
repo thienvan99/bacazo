@@ -1,0 +1,30 @@
+{
+  "away": "Alanyaspor",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:0d328dc9632f1f08125fd017a4d1018c432e412996f776465bac7adab6a04b5d",
+  "home": "Galatasaray",
+  "kickoff_utc": "2026-12-19T16:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-19T18:23:42Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888216",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2527862",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
