@@ -1,0 +1,31 @@
+{
+  "away": "SpVgg Greuther Fürth",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:664d75625d6a238d6eaccdc477233715d643b9ee23062ab29aee31c0964a8819",
+  "home": "SV Darmstadt 98",
+  "kickoff_utc": "2026-12-20T12:30:00Z",
+  "league_code": "de.2",
+  "league_name": "2. Bundesliga",
+  "observed_utc": "2026-12-20T17:44:16Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401885016",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.2/scoreboard?dates=20261220"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

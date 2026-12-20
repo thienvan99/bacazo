@@ -1,0 +1,31 @@
+{
+  "away": "Çorum",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:ce9122eaf9da16e98c7c55773ff0585f055b397ef6564a55f5b1517ba595cf4f",
+  "home": "Gençlerbirligi",
+  "kickoff_utc": "2026-12-20T10:30:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-20T17:44:16Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401888362",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261220"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

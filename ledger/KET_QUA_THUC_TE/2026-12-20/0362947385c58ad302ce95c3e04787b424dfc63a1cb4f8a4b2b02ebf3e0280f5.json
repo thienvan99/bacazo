@@ -1,0 +1,30 @@
+{
+  "away": "Real Oviedo",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:0362947385c58ad302ce95c3e04787b424dfc63a1cb4f8a4b2b02ebf3e0280f5",
+  "home": "Tenerife",
+  "kickoff_utc": "2026-12-20T15:15:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-20T17:44:16Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    0,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401883080",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261220"
+    },
+    {
+      "event_id": "2505905",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-20&l=4400"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}

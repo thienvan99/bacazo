@@ -1,0 +1,31 @@
+{
+  "away": "Fleetwood Town",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:2afbbe4deb5aa0283a65875d3964a77953541ce744928b0f620be5f7c449c331",
+  "home": "Colchester United",
+  "kickoff_utc": "2026-12-20T13:00:00Z",
+  "league_code": "en.4",
+  "league_name": "League Two",
+  "observed_utc": "2026-12-20T17:44:16Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    0,
+    1
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401881215",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/scoreboard?dates=20261220"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

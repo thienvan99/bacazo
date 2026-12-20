@@ -1,0 +1,30 @@
+{
+  "away": "Gaziantep",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:e33b28d7e0dd389432a7b33bcad5f6b2927ee30031ec1fcd877103bb6dd5c9a0",
+  "home": "Samsunspor",
+  "kickoff_utc": "2026-12-20T13:00:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-20T17:44:16Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    1
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888214",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261220"
+    },
+    {
+      "event_id": "2527867",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-20&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
