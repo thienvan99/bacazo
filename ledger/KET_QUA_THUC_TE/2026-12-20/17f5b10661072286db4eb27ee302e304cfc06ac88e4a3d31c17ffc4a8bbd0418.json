@@ -1,0 +1,31 @@
+{
+  "away": "RAAL La Louvière",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:17f5b10661072286db4eb27ee302e304cfc06ac88e4a3d31c17ffc4a8bbd0418",
+  "home": "Lommel SK",
+  "kickoff_utc": "2026-12-19T19:45:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-12-20T00:55:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    3,
+    3
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878911",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "Racing Genk",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:51e7a002ae1c306cb45b17476912b4df0f9109ee7f4e831dee819fa385aa7e09",
+  "home": "Royal Charleroi SC",
+  "kickoff_utc": "2026-12-19T19:45:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-12-20T00:55:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    3
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878912",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261219"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
