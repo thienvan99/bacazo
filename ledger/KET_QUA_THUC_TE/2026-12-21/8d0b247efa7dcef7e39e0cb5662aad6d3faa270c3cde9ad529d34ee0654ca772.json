@@ -1,0 +1,31 @@
+{
+  "away": "Cádiz",
+  "day_ict": "2026-12-21",
+  "fixture_id": "r41:8d0b247efa7dcef7e39e0cb5662aad6d3faa270c3cde9ad529d34ee0654ca772",
+  "home": "FC Andorra",
+  "kickoff_utc": "2026-12-20T17:30:00Z",
+  "league_code": "es.2",
+  "league_name": "Segunda División",
+  "observed_utc": "2026-12-20T21:34:06Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    1,
+    0
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 2,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401883085",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261220"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}

@@ -1,0 +1,31 @@
+{
+  "away": "Club Brugge",
+  "day_ict": "2026-12-21",
+  "fixture_id": "r41:20fb8a7bbb685eaf1e83105e210ced65e2024c30da3f6f8b0de8d9a5c60eb9ba",
+  "home": "Union St.-Gilloise",
+  "kickoff_utc": "2026-12-20T17:30:00Z",
+  "league_code": "be.1",
+  "league_name": "First Division A",
+  "observed_utc": "2026-12-20T21:34:06Z",
+  "schema": "BALL20V2_RESULT_ROW_V2",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "secondary_evidence": {
+    "provider": "TheSportsDB",
+    "queries_ok": 1,
+    "reason": "Free day endpoint may return only three events",
+    "status": "HTTP_JSON_OK_FIXTURE_NOT_FOUND"
+  },
+  "source_refs": [
+    {
+      "event_id": "401878908",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard?dates=20261220"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "ESPN_FINAL90_SDB_NOT_FOUND_QA"
+}
