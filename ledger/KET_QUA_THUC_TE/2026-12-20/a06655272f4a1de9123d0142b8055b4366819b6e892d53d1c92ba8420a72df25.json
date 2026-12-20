@@ -1,0 +1,32 @@
+{
+  "away": "Luzern",
+  "day_ict": "2026-12-20",
+  "fixture_id": "r41:a06655272f4a1de9123d0142b8055b4366819b6e892d53d1c92ba8420a72df25",
+  "home": "Grasshoppers",
+  "kickoff_utc": "2026-12-19T17:00:00Z",
+  "league_code": "ch.1",
+  "league_name": "Swiss Super League",
+  "observed_utc": "2026-12-20T06:16:03Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "2493431",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4675"
+    },
+    {
+      "event_id": "104",
+      "name": "OpenMatchday",
+      "upstream": "soccerway",
+      "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/c1158bc9b7af4488b4fb9573f3311b15937e0c1e/data/SUI_1_super-league/results_2627.csv"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-19T17:00:00Z"
+}
