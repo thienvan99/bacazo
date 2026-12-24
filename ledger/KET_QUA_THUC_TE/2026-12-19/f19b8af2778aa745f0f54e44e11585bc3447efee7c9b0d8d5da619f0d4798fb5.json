@@ -1,0 +1,31 @@
+{
+  "away": "Ipswich Town FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:f19b8af2778aa745f0f54e44e11585bc3447efee7c9b0d8d5da619f0d4798fb5",
+  "home": "Brighton & Hove Albion FC",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-24T02:36:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    4,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878739",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261220"
+    },
+    {
+      "event_id": "154",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-20T14:00:00Z"
+}

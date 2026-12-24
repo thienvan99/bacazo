@@ -1,0 +1,31 @@
+{
+  "away": "Crystal Palace FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:8c7d2c7a74a979b3cd3c8bdd2b899ff5bf5cf5b853f4eefa0f9a13a373e3aafc",
+  "home": "Sunderland AFC",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-24T02:36:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    2,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401878738",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261220"
+    },
+    {
+      "event_id": "160",
+      "name": "Premier League",
+      "url": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-20T14:00:00Z"
+}

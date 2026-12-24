@@ -1,0 +1,31 @@
+{
+  "away": "Manchester United FC",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:31ebc4f062ceaf22009db3c15f918e3d8b392f170143ca664b9e4cb77b5533d2",
+  "home": "Arsenal FC",
+  "kickoff_utc": "2026-12-19T15:00:00Z",
+  "league_code": "en",
+  "league_name": "Premier League",
+  "observed_utc": "2026-12-24T02:36:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    3,
+    2
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401879204",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261220"
+    },
+    {
+      "event_id": "2494152",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-20&l=4328"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES",
+  "verified_kickoff_utc": "2026-12-20T16:30:00Z"
+}

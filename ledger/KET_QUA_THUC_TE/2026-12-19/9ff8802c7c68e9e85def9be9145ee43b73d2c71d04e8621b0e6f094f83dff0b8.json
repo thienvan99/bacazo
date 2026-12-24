@@ -1,0 +1,30 @@
+{
+  "away": "Eyüpspor",
+  "day_ict": "2026-12-19",
+  "fixture_id": "r41:9ff8802c7c68e9e85def9be9145ee43b73d2c71d04e8621b0e6f094f83dff0b8",
+  "home": "Konyaspor",
+  "kickoff_utc": "2026-12-19T10:30:00Z",
+  "league_code": "tr.1",
+  "league_name": "Süper Lig",
+  "observed_utc": "2026-12-24T02:36:01Z",
+  "schema": "BALL20V2_RESULT_ROW_V1",
+  "score90": [
+    1,
+    0
+  ],
+  "season": "2026-27",
+  "source_refs": [
+    {
+      "event_id": "401888217",
+      "name": "ESPN",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261219"
+    },
+    {
+      "event_id": "2527861",
+      "name": "TheSportsDB",
+      "url": "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-12-19&l=4339"
+    }
+  ],
+  "status": "FINAL_90",
+  "verification": "TWO_INDEPENDENT_PUBLIC_SOURCES"
+}
